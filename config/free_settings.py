@@ -1,9 +1,12 @@
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-SECRET_KEY = "issa-free-render"
+SECRET_KEY = os.environ.get("ISSA_SECRET_KEY") or ("development-only-not-for-production" if not os.environ.get("RENDER") else None)
+if not SECRET_KEY:
+    raise RuntimeError("ISSA_SECRET_KEY is required when RENDER is set")
 DEBUG = False
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = [host.strip() for host in os.environ.get("ALLOWED_HOSTS", ".onrender.com,localhost,127.0.0.1").split(",") if host.strip()]
 ROOT_URLCONF = "config.free_urls"
 INSTALLED_APPS = ["django.contrib.staticfiles"]
 MIDDLEWARE = ["free_limits.FreeLimitsMiddleware"]

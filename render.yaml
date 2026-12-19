@@ -9,5 +9,11 @@ services:
     envVars:
       - key: DJANGO_SETTINGS_MODULE
         value: config.free_settings
+      - key: RENDER
+        value: "1"
+      - key: ISSA_SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
       - key: PYTHONUNBUFFERED
         value: "1"
