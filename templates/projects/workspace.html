@@ -31,6 +31,9 @@
       {% if bootstrap.migration_blocked %}<p data-legacy-migration-blocked role="alert">{{ bootstrap.access.read_only_reason }} <a data-legacy-draft-export href="{{ bootstrap.urls.legacy_export }}" download="legacy-draft.json">导出保留的旧草稿</a></p>{% endif %}
       <button class="ui-help-button" type="button" data-cad-shortcuts-open>?</button>
       <button id="workspace-save" type="button"{% if bootstrap.read_only %} disabled{% endif %}>{% include 'shared/icon.html' with name='save' %}保存模型</button>
+      <button id="issa-free-export" type="button">导出 JSON</button>
+      <button id="issa-free-import" type="button">导入 JSON</button>
+      <input id="issa-free-import-file" type="file" accept=".json,application/json" hidden>
     </header>
     <nav class="ux-stage-nav" data-ux-stage-nav aria-label="学习阶段">
       <button type="button" data-ux-stage-target="build" aria-current="step">建模</button>
@@ -244,6 +247,32 @@
     const state = createWorkspaceState(bootstrap);
     renderWorkspace(canvas, state.draft, state);
     const canvasController = bindCanvasInteractions(canvas, state, renderWorkspace);
+    document.getElementById("issa-free-export")?.addEventListener("click", () => {
+      const draft = canvasController.getState().draft;
+      const blob = new Blob([JSON.stringify(draft, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "issa-free-model.json";
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+    document.getElementById("issa-free-import")?.addEventListener("click", () => document.getElementById("issa-free-import-file")?.click());
+    document.getElementById("issa-free-import-file")?.addEventListener("change", async (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const imported = JSON.parse(await file.text());
+        if (!imported || imported.schema_version !== "physical-draft-v2" || !Array.isArray(imported.nodes)) throw new Error("不是有效的 ISSA physical-draft-v2 JSON");
+        const current = canvasController.getState();
+        canvasController.replaceState({ ...current, draft: imported, draftVersion: imported.version || 1, history: { past: [], future: [], checkpoint: JSON.stringify(imported) }, dirty: true });
+        renderWorkspace(canvas, imported, canvasController.getState());
+      } catch (error) {
+        showError(error);
+      } finally {
+        event.target.value = "";
+      }
+    });
     const studentShell = bindStudentShell({ root: document.getElementById("workspace-root"), canvasController });
     canvasController.dispatchViewEvent({ type: "FIT_VIEW", worldBounds: workspaceWorldBounds(state.draft), viewport: workspaceFitViewport(canvas,readCoordinateSpace(canvas,state.viewTransform)) });
     const fitCanvas = () => {
@@ -424,10 +453,10 @@
       let refreshing = false;
       status.textContent = `正在分析草稿 v${current.draftVersion}…`; button.disabled = true;
       try {
-        const result = await resultsWorkspace.analyze(current.draftVersion, predictionWorkspace.predictionForAnalyze());
+        const result = await resultsWorkspace.analyze(current.draftVersion, predictionWorkspace.predictionForAnalyze(), current.draft);
         if (epoch !== selectedRunEpoch) return;
         refreshing = true;
-        const refreshed = await runContext.refreshRuns({ selectRunId: result.run.analysis_run_id });
+        const refreshed = await runContext.refreshRuns({ selectRunId: result.run.analysis_run_id, runsOverride: [{ ...result.run, status: "SUCCESS", free_data: result.data }] });
         if (refreshed === null) return;
         status.textContent = "分析已完成。"; studentShell.selectStage("understanding"); errorPanel.hidden = true;
       }

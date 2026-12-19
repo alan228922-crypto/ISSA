@@ -74,10 +74,17 @@ export function createResultsWorkspace({ urls, post = postJson, get = requestJso
   let current = { run: null, data: null, predictionId: null };
   const state = () => Object.freeze({ ...current });
   return Object.freeze({
-    async analyze(version, predictionId) {
+    async analyze(version, predictionId, draft) {
       const bound = Number.isInteger(predictionId) ? predictionId : null;
-      const started = await post(urls.analyze, { expected_draft_version: version, prediction_id: bound });
+      const started = await post(urls.analyze, { expected_draft_version: version, prediction_id: bound, draft });
       if (!started.response.ok || !started.body?.ok || started.body.status !== "SUCCESS") throw failed(started.body);
+      if (started.body.result_data) {
+        const data = started.body.result_data;
+        const run = { ...started.body, analysis_run_id: started.body.analysis_run_id, predictionId: bound, source_draft_version: version, free_data: data };
+        current = { run, data, predictionId: bound };
+        onChange(state());
+        return state();
+      }
       const data = await get(urlFromTemplate(urls.resultTemplate, { run_id: started.body.analysis_run_id }));
       if (!data.response.ok || !data.body?.ok || data.body.status !== "SUCCESS") throw failed(data.body);
       current = { run: { ...started.body, analysis_run_id: started.body.analysis_run_id, predictionId: bound, source_draft_version: version }, data: data.body, predictionId: bound };

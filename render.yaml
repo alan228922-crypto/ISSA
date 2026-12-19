@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: issa-free
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-free.txt
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --chdir /opt/render/project/src --env DJANGO_SETTINGS_MODULE=config.free_settings --workers 1 --threads 2 --timeout 30
+    healthCheckPath: /healthz
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.free_settings
+      - key: PYTHONUNBUFFERED
+        value: "1"

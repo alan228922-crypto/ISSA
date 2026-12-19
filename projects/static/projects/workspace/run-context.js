@@ -107,6 +107,22 @@ export function createRunContext({ urls, select, editable = true, get = requestJ
       await onSelect(payload, token);
       return payload;
     }
+    if (metadata.free_data) {
+      const payload = Object.freeze({
+        metadata,
+        status: "SUCCESS",
+        data: metadata.free_data,
+        comparison: null,
+        explanation: null,
+        report: metadata.free_data,
+        reasoning: null,
+        reflection: null,
+      });
+      if (current.selectionToken !== token) return null;
+      current = Object.freeze({ ...current, payload });
+      await onSelect(payload, token);
+      return payload;
+    }
     const obsolete = () => current.selectionToken !== token || current.currentRunId !== id || deniedToken===token;
     if(visualizationEnabled)emitVisualization('LOADING',metadata,token);
     let data; let comparison; let explanation; let report; let reasoning; let reflection;
@@ -129,12 +145,12 @@ export function createRunContext({ urls, select, editable = true, get = requestJ
     await onSelect(payload, token);
     return payload;
   };
-  const refreshRuns = async ({ selectRunId = null } = {}) => {
+  const refreshRuns = async ({ selectRunId = null, runsOverride = null } = {}) => {
     const generation = ++refreshGeneration;
     // Clear synchronously, before requesting a new list; don't keep obsolete panels visible.
     const clearing = selectRun(null);
     const token = current.selectionToken;
-    const request = required(get, urls.runs);
+    const request = runsOverride === null ? required(get, urls.runs) : Promise.resolve({ ok: true, runs: runsOverride });
     const obsolete = () => generation !== refreshGeneration || token !== current.selectionToken;
     let result;
     try {
