@@ -1,4 +1,5 @@
 import json
+import hashlib
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_GET
@@ -35,11 +36,11 @@ def free_workspace(request):
     base = "/free"
     bootstrap = {
         "schema_version": "workspace-bootstrap-v1",
-        "project": {"id": project_id, "name": "ISSA Free · 临时模型", "analysis_type": "TRUSS_2D"},
+        "project": {"id": project_id, "name": "ISSA", "analysis_type": "TRUSS_2D"},
         "draft": empty_draft(),
         "read_only": False,
         "migration_blocked": False,
-        "access": {"current_user": {"id": None, "username": "Free", "role": "FREE"}, "owner": {"id": None, "username": "Free"}, "event": {"id": None, "name": "免登录单次使用"}, "editable": True, "read_only_reason": ""},
+        "access": {"current_user": {"id": None, "username": "ISSA", "role": "USER"}, "owner": {"id": None, "username": "ISSA"}, "event": {"id": None, "name": "结构分析工作区"}, "editable": True, "read_only_reason": ""},
         "materials": MATERIALS,
         "sections": SECTIONS,
         "urls": {
@@ -80,7 +81,7 @@ def free_prediction_current(request):
 
 
 def free_prediction_stub(request, prediction_id=None):
-    return JsonResponse({"ok": False, "error": {"code": "FREE_FEATURE_UNAVAILABLE", "message": "此免费版不提供预测功能。"}}, status=404)
+    return JsonResponse({"ok": False, "error": {"code": "FEATURE_UNAVAILABLE", "message": "此功能未提供。"}}, status=404)
 
 
 def _json(request):
@@ -102,12 +103,33 @@ def free_check(request):
     payload = _json(request)
     if not isinstance(payload, dict):
         return JsonResponse({"ok": False, "error": {"code": "INVALID_JSON"}}, status=400)
-    return JsonResponse({"ok": True, "issues": [], "valid": True})
+    draft = payload.get("draft")
+    if not isinstance(draft, dict):
+        return JsonResponse({"ok": False, "error": {"code": "MODEL_REQUIRED"}}, status=400)
+    issues = []
+    nodes = {row.get("client_key") for row in draft.get("nodes", [])}
+    members = draft.get("physical_members", [])
+    for member in members:
+        if member.get("start_node_client_key") not in nodes or member.get("end_node_client_key") not in nodes:
+            issues.append({"code": "MEMBER_ENDPOINT_MISSING", "message": "构件端点不完整。"})
+        if not member.get("material_id") or not member.get("section_id"):
+            issues.append({"code": "MEMBER_PROPERTIES_REQUIRED", "message": "构件未指定材料和截面。"})
+    if not nodes:
+        issues.append({"code": "NO_NODES", "message": "模型没有节点。"})
+    if not members:
+        issues.append({"code": "NO_MEMBERS", "message": "模型没有构件。"})
+    if not draft.get("supports"):
+        issues.append({"code": "NO_SUPPORT", "message": "模型没有支座。"})
+    if not draft.get("node_loads"):
+        issues.append({"code": "NO_LOAD", "message": "模型没有荷载。"})
+    return JsonResponse({"ok": True, "issues": issues, "valid": not issues})
 
 
 def snapshot_from_draft(draft):
     materials = {row["id"]: row for row in MATERIALS}
+    materials.update({row["id"]: row for row in draft.get("custom_materials", [])})
     sections = {row["id"]: row for row in SECTIONS}
+    sections.update({row["id"]: row for row in draft.get("custom_sections", [])})
     snapshot = {
         "schema_version": "physical-snapshot-v2",
         "nodes": [{"id": row["client_key"], "x_mm": row["x_mm"], "y_mm": row["y_mm"]} for row in draft.get("nodes", [])],
@@ -155,6 +177,8 @@ def free_analyze(request):
     draft = payload.get("draft")
     if not isinstance(draft, dict):
         return JsonResponse({"ok": False, "error": {"code": "MODEL_REQUIRED"}}, status=400)
+    if len(draft.get("nodes", [])) > 500 or len(draft.get("physical_members", [])) > 1000:
+        return JsonResponse({"ok": False, "error": {"code": "MODEL_TOO_LARGE", "message": "模型规模超过免费运行限制（最多 500 个节点、1000 根构件）。"}}, status=413)
     try:
         snapshot = snapshot_from_draft(draft)
         ideal = idealize(snapshot)
@@ -162,7 +186,8 @@ def free_analyze(request):
         result = result_from_solver(ideal.model, solved, ideal.analysis_member_to_physical, snapshot)
     except (IdealizationError, MechanicsError, ValueError, KeyError) as exc:
         return JsonResponse({"ok": False, "status": "FAILED", "error": {"code": "ANALYSIS_FAILED", "message": str(exc)}}, status=400)
-    data = {"ok": True, "result_schema_version": "truss2d-result-v1", "source_draft_version": draft.get("version"), "model_hash": "browser-snapshot", "solver_version": Truss2DSolver.version, "input_schema_version": "truss2d-input-v1", "status": "SUCCESS", "result_json": result}
+    canonical = json.dumps(draft, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+    data = {"ok": True, "result_schema_version": "truss2d-result-v1", "source_draft_version": draft.get("version"), "model_hash": hashlib.sha256(canonical).hexdigest(), "solver_version": Truss2DSolver.version, "input_schema_version": "truss2d-input-v1", "status": "SUCCESS", "result_json": result}
     return JsonResponse({
         "ok": True,
         "analysis_run_id": 1,

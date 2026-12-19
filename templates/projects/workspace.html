@@ -12,6 +12,11 @@
   <link rel="stylesheet" href="{% static 'projects/workspace/workspace-ui.css' %}">
   <link rel="stylesheet" href="{% static 'projects/workspace/results-ui.css' %}">
   <link rel="stylesheet" href="{% static 'projects/workspace/learning-ui.css' %}">
+  <style>
+    [data-ux-stage-target="prediction"], [data-workflow-step="prediction"], [data-workflow-step="reflection"],
+    #workspace-prediction, [data-ux-summary-target="reflection"], [data-ux-summary-target="history"],
+    #workspace-reflection, #workspace-history { display: none !important; }
+  </style>
 </head>
 <body class="issa-workspace">
   {% include "shared/product_header.html" %}
@@ -25,23 +30,46 @@
         <button type="button" data-delete-impact-choice="cancel">取消</button>
       </div>
     </dialog>
+    <dialog id="issa-library-dialog" aria-label="材料与截面管理">
+      <form method="dialog">
+        <h2>材料与截面</h2>
+        <section>
+          <h3>自定义材料</h3>
+          <label>名称 <input id="issa-material-name" required></label>
+          <label>弹性模量 E (MPa) <input id="issa-material-e" type="number" min="0.000001" step="any" required></label>
+          <label>密度 (g/mm³) <input id="issa-material-density" type="number" min="0" step="any" value="0.00000785"></label>
+          <button type="button" id="issa-add-material">添加材料</button>
+          <div id="issa-material-list"></div>
+        </section>
+        <section>
+          <h3>自定义截面</h3>
+          <label>名称 <input id="issa-section-name" required></label>
+          <label>类型
+            <select id="issa-section-type"><option value="RECTANGLE">矩形</option><option value="COMPOSITE">组合截面（面积之和）</option></select>
+          </label>
+          <label>面积 A (mm²) <input id="issa-section-a" type="number" min="0.000001" step="any" required></label>
+          <label>附加组合面积 A (mm²，可选) <input id="issa-section-a2" type="number" min="0" step="any" value="0"></label>
+          <button type="button" id="issa-add-section">添加截面</button>
+          <div id="issa-section-list"></div>
+        </section>
+        <div><button value="close">关闭</button></div>
+      </form>
+    </dialog>
     <header id="workspace-project-header">
-      <div><p class="ux-eyebrow">WORKSPACE / 结构学习 · {{ bootstrap.access.event.name }}</p><h1>{{ bootstrap.project.name }}</h1></div>
+      <div><p class="ux-eyebrow">结构分析工作区 · {{ bootstrap.access.event.name }}</p><h1>ISSA</h1></div>
       <p id="workspace-read-only"{% if not bootstrap.read_only %} hidden{% endif %}>只读查看</p>
       {% if bootstrap.migration_blocked %}<p data-legacy-migration-blocked role="alert">{{ bootstrap.access.read_only_reason }} <a data-legacy-draft-export href="{{ bootstrap.urls.legacy_export }}" download="legacy-draft.json">导出保留的旧草稿</a></p>{% endif %}
       <button class="ui-help-button" type="button" data-cad-shortcuts-open>?</button>
       <button id="workspace-save" type="button"{% if bootstrap.read_only %} disabled{% endif %}>{% include 'shared/icon.html' with name='save' %}保存模型</button>
-      <button id="issa-free-export" type="button">导出 JSON</button>
-      <button id="issa-free-import" type="button">导入 JSON</button>
+      <button id="issa-import" type="button">导入模型</button>
+      <button id="issa-manage-library" type="button">材料与截面</button>
       <input id="issa-free-import-file" type="file" accept=".json,application/json" hidden>
     </header>
     <nav class="ux-stage-nav" data-ux-stage-nav aria-label="学习阶段">
       <button type="button" data-ux-stage-target="build" aria-current="step">建模</button>
       <button type="button" data-ux-stage-target="check">检查</button>
-      <button type="button" data-ux-stage-target="prediction">预测（可选）</button>
       <button type="button" data-ux-stage-target="analyze">分析</button>
       <button type="button" data-ux-stage-target="understanding">理解</button>
-      <button type="button" data-ux-stage-target="summary">总结</button>
     </nav>
     <p data-cad-shortcut-notice role="status" aria-live="polite" hidden></p>
     <div class="ux-stage-heading"><div><p data-ux-current-stage>当前：建模</p><p data-ux-next-task>下一步：选择「构件」，点击起点，再点击终点，绘制第一根构件。</p></div><span data-ux-save-indicator role="status" aria-live="polite" aria-atomic="true">已保存</span></div>
@@ -136,7 +164,7 @@
               </select>
             </label>
           </fieldset>{% endif %}
-        {% if not bootstrap.read_only %}<a class="ux-material-link" href="{{ bootstrap.urls.materials }}">管理材料与截面</a>{% endif %}
+        {% if not bootstrap.read_only %}<button type="button" class="ux-material-link" id="issa-manage-library-inline">材料与截面管理</button>{% endif %}
         <button class="ui-primary" id="workspace-model-check" type="button"{% if bootstrap.read_only %} disabled{% endif %}>{% include 'shared/icon.html' with name='check' %}检查模型</button>
         <section id="workspace-check-issues" aria-live="polite"></section>
         <div class="ux-legacy-progress" hidden>
@@ -245,27 +273,34 @@
     document.addEventListener('keyup',isolateResultsKeys);
     const canvas = document.getElementById("workspace-canvas");
     const state = createWorkspaceState(bootstrap);
+    Object.assign(state.draft, { custom_materials: state.draft.custom_materials || [], custom_sections: state.draft.custom_sections || [] });
     renderWorkspace(canvas, state.draft, state);
     const canvasController = bindCanvasInteractions(canvas, state, renderWorkspace);
-    document.getElementById("issa-free-export")?.addEventListener("click", () => {
+    const downloadDraft = () => {
       const draft = canvasController.getState().draft;
       const blob = new Blob([JSON.stringify(draft, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = "issa-free-model.json";
+      link.download = "issa-model.json";
       link.click();
       URL.revokeObjectURL(url);
-    });
-    document.getElementById("issa-free-import")?.addEventListener("click", () => document.getElementById("issa-free-import-file")?.click());
+    };
+    document.getElementById("issa-import")?.addEventListener("click", () => document.getElementById("issa-free-import-file")?.click());
+    document.querySelectorAll("#issa-manage-library,#issa-manage-library-inline").forEach(button => button?.addEventListener("click", () => document.getElementById("issa-library-dialog")?.showModal()));
     document.getElementById("issa-free-import-file")?.addEventListener("change", async (event) => {
       const file = event.target.files?.[0];
       if (!file) return;
       try {
         const imported = JSON.parse(await file.text());
         if (!imported || imported.schema_version !== "physical-draft-v2" || !Array.isArray(imported.nodes)) throw new Error("不是有效的 ISSA physical-draft-v2 JSON");
+        imported.custom_materials = Array.isArray(imported.custom_materials) ? imported.custom_materials : [];
+        imported.custom_sections = Array.isArray(imported.custom_sections) ? imported.custom_sections : [];
         const current = canvasController.getState();
         canvasController.replaceState({ ...current, draft: imported, draftVersion: imported.version || 1, history: { past: [], future: [], checkpoint: JSON.stringify(imported) }, dirty: true });
+        for (const material of imported.custom_materials) if (!bootstrap.materials.some(row => row.id === material.id)) bootstrap.materials.push(material);
+        for (const section of imported.custom_sections) if (!bootstrap.sections.some(row => row.id === section.id)) bootstrap.sections.push(section);
+        syncLibrarySelects();
         renderWorkspace(canvas, imported, canvasController.getState());
       } catch (error) {
         showError(error);
@@ -273,6 +308,46 @@
         event.target.value = "";
       }
     });
+    const syncLibrarySelects = () => {
+      for (const [selector, choices, valueKey] of [["[data-member-material]", bootstrap.materials, "E_MPa"], ["[data-member-section]", bootstrap.sections, "A_mm2"]]) {
+        document.querySelectorAll(selector).forEach(select => {
+          const previous = select.value;
+          select.replaceChildren();
+          choices.forEach(choice => {
+            const option = document.createElement("option");
+            option.value = choice.id;
+            option.textContent = `${choice.name}${valueKey === "E_MPa" ? ` · E=${choice[valueKey]} MPa` : ` · A=${choice[valueKey]} mm²`}`;
+            select.append(option);
+          });
+          if ([...select.options].some(option => option.value === previous)) select.value = previous;
+        });
+      }
+    };
+    const nextId = (rows) => Math.max(1000, ...rows.map(row => Number(row.id) || 0)) + 1;
+    document.getElementById("issa-add-material")?.addEventListener("click", () => {
+      const name = document.getElementById("issa-material-name").value.trim();
+      const E = Number(document.getElementById("issa-material-e").value);
+      const density = Number(document.getElementById("issa-material-density").value);
+      if (!name || !(E > 0)) return;
+      const current = canvasController.getState();
+      const material = { id: nextId([...bootstrap.materials, ...(current.draft.custom_materials || [])]), name, E_MPa: E, density_g_per_mm3: density || null };
+      current.draft.custom_materials.push(material);
+      bootstrap.materials.push(material);
+      syncLibrarySelects();
+    });
+    document.getElementById("issa-add-section")?.addEventListener("click", () => {
+      const name = document.getElementById("issa-section-name").value.trim();
+      const type = document.getElementById("issa-section-type").value;
+      const a = Number(document.getElementById("issa-section-a").value);
+      const a2 = Number(document.getElementById("issa-section-a2").value);
+      if (!name || !(a > 0)) return;
+      const current = canvasController.getState();
+      const section = { id: nextId([...bootstrap.sections, ...(current.draft.custom_sections || [])]), name, section_type: type, A_mm2: type === "COMPOSITE" ? a + (a2 || 0) : a, Ix_mm4: null, Iy_mm4: null };
+      current.draft.custom_sections.push(section);
+      bootstrap.sections.push(section);
+      syncLibrarySelects();
+    });
+    syncLibrarySelects();
     const studentShell = bindStudentShell({ root: document.getElementById("workspace-root"), canvasController });
     canvasController.dispatchViewEvent({ type: "FIT_VIEW", worldBounds: workspaceWorldBounds(state.draft), viewport: workspaceFitViewport(canvas,readCoordinateSpace(canvas,state.viewTransform)) });
     const fitCanvas = () => {
@@ -343,6 +418,7 @@
       }
       const now = canvasController.getState(); if (!selectedTeachingView || !canLinkCanvas(selectedTeachingView, teachingContext(now))) return; const selected = { kind: "PHYSICAL_MEMBER", clientKey }; canvasController.replaceState({ ...now, selectedObject: selected, selectedObjects: [selected], focusedObject: selected }); canvas.querySelector(`[data-client-key="${CSS.escape(clientKey)}"]`)?.focus(); };
     canvasController.subscribeStateChange((currentState) => {
+      if (currentState.dirty && currentState !== state) void runContext?.refreshRuns({ runsOverride: [] });
       const context = contextualTeachingView();
       if (context) {
         for (const note of document.querySelectorAll('[data-teaching-context],[data-learning-visible-context]')) { note.textContent = teachingContextText(context); if(note.hasAttribute('data-learning-visible-context'))note.dataset.historical=String(Boolean(context.historical)); }
@@ -463,30 +539,13 @@
       catch (error) { if (refreshing || epoch === selectedRunEpoch) { status.textContent = "模型暂时无法完成分析。请检查连接、支座和荷载，也可以返回建模。"; showError(error); } }
       finally { button.disabled = false; }
     });
-    document.getElementById("workspace-save").addEventListener("click", async () => {
-      const button = document.getElementById("workspace-save");
-      if (canvasController.getState().readOnly || document.getElementById("workspace-root").dataset.uxStage !== "build" || button.disabled || !canvasController.getState().dirty) return;
-      const epoch = selectedRunEpoch;
-      let refreshing = false;
-      button.disabled = true; button.setAttribute("aria-busy", "true"); studentShell.setSaveState("保存中");
-      try {
-        const submittedDraft = canvasController.getState().draft;
-        const response = await workflow.saveDraft(submittedDraft);
-        const next = applyWorkspaceSaveSuccess(canvasController.getState(), response, submittedDraft);
-        canvasController.replaceState({ ...next, resultOverlay: null, analysisResult: null });
-        const ownsSelection = epoch === selectedRunEpoch;
-        workflowProgress.project(ownsSelection ? { draft: next.draft, selectedRun: null, reflection: null } : { draft: next.draft });
-        if (ownsSelection) resultsRoot.replaceChildren();
-        await predictionWorkspace.refreshDraft(next.draft);
-        let refreshed = null;
-        if (epoch === selectedRunEpoch) { refreshing = true; refreshed = await runContext.refreshRuns(); }
-        document.getElementById("workspace-draft-version").textContent = `当前草稿 v${next.draftVersion}`;
-        document.getElementById("workspace-save-status").textContent = next.dirty ? "未保存修改：有" : "未保存修改：无";
-        studentShell.setSaveState(next.dirty ? "有未保存修改" : "已保存");
-        if (refreshed !== null) errorPanel.hidden = true;
-      }
-      catch (error) { studentShell.setSaveState("保存失败"); if (refreshing || epoch === selectedRunEpoch) showError(error); }
-      finally { button.removeAttribute("aria-busy"); button.disabled = canvasController.getState().readOnly || document.getElementById("workspace-root").dataset.uxStage !== "build"; }
+    document.getElementById("workspace-save").addEventListener("click", () => {
+      const current = canvasController.getState();
+      downloadDraft();
+      const next = applyWorkspaceSaveSuccess(current, { draft_version: current.draftVersion }, current.draft);
+      canvasController.replaceState({ ...next, resultOverlay: null, analysisResult: null });
+      document.getElementById("workspace-save-status").textContent = "已下载模型文件；此页面不会持久保存到服务器。";
+      studentShell.setSaveState("模型已下载");
     });
     const recoveryGuidance = document.querySelector("[data-check-recovery-guidance]");
     function recoverCheckIssue(issue, presentation) {
@@ -508,7 +567,7 @@
       const current = canvasController.getState();
       if (current.dirty) { showError({ code: "UNSAVED_DRAFT", message: "本地修改尚未保存，服务器无法检查这些修改。" }); return; }
       try {
-        const result = await workflow.checkModel(current.draftVersion); errorPanel.hidden = true; issuePanel.replaceChildren(); recoveryGuidance.hidden = true;
+        const result = await workflow.checkModel(current.draftVersion, current.draft); errorPanel.hidden = true; issuePanel.replaceChildren(); recoveryGuidance.hidden = true;
         if (result.ok) { issuePanel.textContent = "模型检查通过。下一步可以预测，也可以直接分析。"; return; }
         const grouped = groupDraftCheckIssues(current.draft, result.issues || []);
         if (grouped.objects.length) {

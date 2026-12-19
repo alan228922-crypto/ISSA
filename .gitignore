@@ -4,7 +4,10 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+.venv-free/
 venv/
+.venv*/
+*.log
 .env
 .env.*
 !.env.example

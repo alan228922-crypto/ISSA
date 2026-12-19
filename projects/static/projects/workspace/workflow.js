@@ -50,8 +50,8 @@ export function createWorkspaceWorkflow({ urls, request = postJson, get = reques
       if (!result.response.ok || !result.body?.ok) throw failed(result.body);
       return result.body;
     },
-    async checkModel(version) {
-      const result = await request(urls.check, { expected_draft_version: version });
+    async checkModel(version, draft) {
+      const result = await request(urls.check, { expected_draft_version: version, draft });
       if (!result.response.ok) throw failed(result.body);
       return result.body;
     },
