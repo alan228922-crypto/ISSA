@@ -35,8 +35,52 @@ export function createRunContext({ urls, select, editable = true, get = requestJ
     current=Object.freeze({...current,payload:null});await onSelect(null,token);
     if(selectionOwns(metadata,token))emitVisualization('DENIED',metadata,token);
   };
+  const freeVisualizationProjection=(metadata,data)=>{
+    const report=data?.report;
+    const geometry=report?.geometry_connectivity;
+    if(!geometry||!Array.isArray(geometry.nodes)||!Array.isArray(geometry.physical_members)||!Array.isArray(geometry.analysis_segments)||!data?.result_json)return null;
+    const nodes=geometry.nodes.map((node,index)=>({
+      analysis_node_id:String(node.id),
+      x_mm:Number(node.x_mm),
+      y_mm:Number(node.y_mm),
+      displacement:(data.result_json.node_displacements||[]).find(row=>row.analysis_node_id===node.id)||null,
+    }));
+    const nodeIds=new Set(nodes.map(node=>node.analysis_node_id));
+    const segments=geometry.analysis_segments.map(segment=>({
+      analysis_segment_id:segment.analysis_segment_id,
+      physical_member_id:segment.physical_member_id,
+      start_analysis_node_id:String(segment.start_analysis_node_id),
+      end_analysis_node_id:String(segment.end_analysis_node_id),
+    })).filter(segment=>nodeIds.has(segment.start_analysis_node_id)&&nodeIds.has(segment.end_analysis_node_id));
+    if(!segments.length)return null;
+    const forceBySegment=new Map((data.result_json.member_results||[]).map(row=>[row.analysis_member_id,row.axial_force_N]));
+    for(const segment of segments) segment.axial_force_N=forceBySegment.get(segment.analysis_segment_id);
+    const supports=(report.supports_loads?.supports||[]).map((support,index)=>({
+      support_id:`support-${index+1}`, analysis_node_id:String(support.node_id),
+      support_type:support.support_type, restrained_axis:support.restrained_axis||null,
+    })).filter(support=>nodeIds.has(support.analysis_node_id));
+    const loads=(report.supports_loads?.loads||[]).map((load,index)=>({
+      load_id:`load-${index+1}`, analysis_node_id:String(load.node_id), fx_N:Number(load.fx_N||0), fy_N:Number(load.fy_N||0),
+    })).filter(load=>nodeIds.has(load.analysis_node_id));
+    const reactions=(data.result_json.support_reactions||[]).map(row=>({
+      analysis_node_id:String(row.analysis_node_id), rx_N:Number(row.rx_N), ry_N:Number(row.ry_N),
+    })).filter(row=>nodeIds.has(row.analysis_node_id));
+    const ready=()=>Object.freeze({status:"READY"});
+    return {
+      schema_version:"analysis-visualization-v1",status:"READY",
+      provenance:{
+        project_id:projectId,analysis_run_id:metadata.analysis_run_id,model_revision_id:metadata.model_revision_id,
+        source_draft_version:metadata.source_draft_version,physical_snapshot_schema_version:"physical-snapshot-v2",
+        input_schema_version:data.input_schema_version,result_schema_version:data.result_schema_version,
+        model_hash:data.model_hash,input_hash:data.input_hash,readonly:true,
+      },
+      capabilities:{geometry:ready(),loads:ready(),reactions:ready(),axial_forces:ready(),deformation:ready()},
+      label_source:{nodes:nodes.map(row=>({id:row.analysis_node_id,label:""})),physical_members:geometry.physical_members.map(row=>({id:row.id,label:""})),connections:[],supports:supports.map(row=>({id:row.support_id})),node_loads:loads.map(row=>({id:row.load_id,label:""})),analysis_member_mapping:geometry.analysis_member_mapping},
+      nodes,segments,supports,loads,reactions,
+    };
+  };
   const dataAnchor=(metadata,data)=>{
-    if(!Number.isInteger(projectId)||projectId<=0||data?.status!=='SUCCESS'
+    if(!((typeof projectId==='string'&&projectId.length)|| (Number.isInteger(projectId)&&projectId>0))||data?.status!=='SUCCESS'
       ||data.analysis_run_id!==metadata.analysis_run_id||data.model_revision_id!==metadata.model_revision_id
       ||data.source_draft_version!==metadata.source_draft_version
       ||![metadata.analysis_run_id,metadata.model_revision_id,metadata.source_draft_version].every(Number.isInteger)
@@ -108,19 +152,30 @@ export function createRunContext({ urls, select, editable = true, get = requestJ
       return payload;
     }
     if (metadata.free_data) {
+      const data=metadata.free_data;
       const payload = Object.freeze({
         metadata,
         status: "SUCCESS",
-        data: metadata.free_data,
-        comparison: null,
-        explanation: null,
-        report: metadata.free_data,
+        data,
+        comparison: data.comparison,
+        explanation: data.explanation,
+        report: { report: data.report },
         reasoning: null,
         reflection: null,
       });
       if (current.selectionToken !== token) return null;
       current = Object.freeze({ ...current, payload });
       await onSelect(payload, token);
+      if(visualizationEnabled){
+        const anchor=dataAnchor(metadata,data);
+        if(anchor){
+          visualizationAnchor=anchor;
+          emitVisualization('LOADING',metadata,token);
+          const projection=freeVisualizationProjection(metadata,data);
+          if(projection&&selectionOwns(metadata,token))emitVisualization('READY',metadata,token,{expectedContext:anchor,projection});
+          else if(selectionOwns(metadata,token))emitVisualization('UNAVAILABLE',metadata,token);
+        }else if(selectionOwns(metadata,token))emitVisualization('UNAVAILABLE',metadata,token);
+      }
       return payload;
     }
     const obsolete = () => current.selectionToken !== token || current.currentRunId !== id || deniedToken===token;

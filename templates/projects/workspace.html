@@ -72,7 +72,7 @@
       <button type="button" data-ux-stage-target="understanding">理解</button>
     </nav>
     <p data-cad-shortcut-notice role="status" aria-live="polite" hidden></p>
-    <div class="ux-stage-heading"><div><p data-ux-current-stage>当前：建模</p><p data-ux-next-task>下一步：选择「构件」，点击起点，再点击终点，绘制第一根构件。</p></div><span data-ux-save-indicator role="status" aria-live="polite" aria-atomic="true">已保存</span></div>
+    <div class="ux-stage-heading"><div><p data-ux-current-stage>当前：建模</p><p data-ux-next-task>下一步：选择「构件」，点击起点，再点击终点，绘制第一根构件。</p></div><span data-ux-save-indicator role="status" aria-live="polite" aria-atomic="true">未下载修改</span></div>
     <section class="workspace-layout" aria-label="结构学习工作区">
       <aside id="workspace-modeling-panel" aria-label="建模工具">
         <h2 class="ui-rail-heading">绘图</h2>
@@ -186,12 +186,12 @@
           <button type="button" data-prediction-complete>完成预测</button>
           <button type="button" data-prediction-skip>跳过预测，直接分析</button></div>
         </section>
-        <section class="ui-analysis-assumptions"><h3>分析范围</h3><p>将使用已保存模型。当前为二维桁架、轴向构件与节点集中力假定；分析完成不等于工程安全合格。</p></section><p data-ux-analyze-context>将分析当前已保存模型。</p>
+        <section class="ui-analysis-assumptions"><h3>分析范围</h3><p>将使用当前草稿模型。当前为二维桁架、轴向构件与节点集中力假定；分析完成不等于工程安全合格。独立部署不会在服务器保存模型。</p></section><p data-ux-analyze-context>将分析当前草稿模型。</p>
         <p data-ux-analyze-status role="status" aria-live="polite"></p>
         <button class="ui-primary" id="workspace-analyze" type="button"{% if bootstrap.read_only %} disabled{% endif %}>开始分析</button>
         <button type="button" data-ux-back-to-build>返回建模</button>
         <section id="workspace-results" aria-label="分析结果"></section>
-        <section class="ui-results-empty"><h2>尚未选定分析记录</h2><p>请在「总结」选择已保存分析，或回到建模保存并分析。</p></section>
+        <section class="ui-results-empty"><h2>尚未选定分析记录</h2><p>请在「总结」选择本次会话中的分析，或回到建模下载并分析；刷新页面后需重新分析。</p></section>
         <details id="workspace-engineering-details"><summary>技术数据</summary><section data-engineering-content></section></details>
       </aside>
     </section>
@@ -212,7 +212,7 @@
       <section id="workspace-report-view" aria-live="polite"></section>
       {% if not bootstrap.read_only %}<section id="workspace-report-reasoning" aria-label="我的设计说明"></section>{% endif %}
       <section id="workspace-reflection" aria-label="反思（可选）"></section>
-      <section id="workspace-history" aria-label="历史分析记录"></section></div></div>
+      <section id="workspace-history" aria-label="本次会话分析记录"></section></div></div>
     </section>
     <footer id="workspace-status-bar" role="status" aria-label="建模状态" aria-live="polite" aria-atomic="false">
       {% if not bootstrap.read_only %}<div class="workspace-drafting-status" role="toolbar" aria-label="绘图辅助">

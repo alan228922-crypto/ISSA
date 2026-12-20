@@ -170,6 +170,150 @@ def result_from_solver(model, solved, mapping, snapshot):
     return {"schema_version": "truss2d-result-v1", "node_displacements": [{"analysis_node_id": row.node_id, "ux_mm": row.ux_mm, "uy_mm": row.uy_mm} for row in solved.node_displacements], "support_reactions": [{"analysis_node_id": row.node_id, "rx_N": row.rx_N, "ry_N": row.ry_N} for row in solved.support_reactions], "member_results": results, "total_mass_g": total_mass_g(masses), "diagnostics": solved.diagnostics.__dict__}
 
 
+def _teaching_state(force, maximum_abs_force):
+    threshold = max(1e-6, 0.001 * maximum_abs_force)
+    if abs(force) <= threshold:
+        return "ZERO_FORCE"
+    return "TENSION" if force > threshold else "COMPRESSION"
+
+
+def build_free_contract(draft, snapshot, ideal, result, model_hash, input_hash):
+    run_id = 1
+    revision_id = 1
+    version = draft.get("version")
+    project_id = "free"
+    analysis_segments = [
+        {
+            "id": member.id,
+            "analysis_segment_id": member.id,
+            "physical_member_id": ideal.analysis_member_to_physical[member.id],
+            "start_analysis_node_id": member.node_i,
+            "end_analysis_node_id": member.node_j,
+        }
+        for member in ideal.model.members
+    ]
+    analysis_member_mapping = {
+        segment["analysis_segment_id"]: segment["physical_member_id"]
+        for segment in analysis_segments
+    }
+    report = {
+        "metadata": {
+            "project_id": project_id,
+            "project_name": "ISSA",
+            "event_id": None,
+            "event_code": None,
+            "analysis_run_id": run_id,
+            "analysis_status": "SUCCESS",
+            "model_revision_id": revision_id,
+            "source_draft_version": version,
+            "model_hash": model_hash,
+            "solver_version": Truss2DSolver.version,
+            "input_schema_version": "truss2d-input-v1",
+            "result_schema_version": "truss2d-result-v1",
+            "generated_at": None,
+        },
+        "assumptions": {
+            "analysis_type": "TRUSS_2D",
+            "kinematics": "2D_LINEAR_ELASTIC_SMALL_DISPLACEMENT",
+            "joint_model": "PIN_JOINTED",
+            "member_behavior": "AXIAL_ONLY",
+            "degrees_of_freedom": ["ux", "uy"],
+            "load_model": "NODAL_FX_FY",
+            "units": {"length": "mm", "force": "N", "stress": "MPa", "mass": "g"},
+        },
+        "geometry_connectivity": {
+            "status": "READY",
+            "nodes": snapshot["nodes"],
+            "physical_members": snapshot["physical_members"],
+            "analysis_member_mapping": analysis_member_mapping,
+            "analysis_segments": analysis_segments,
+            "member_joint_incidences": snapshot["member_joint_incidences"],
+        },
+        "supports_loads": {"status": "READY", "supports": snapshot["supports"], "loads": snapshot["node_loads"]},
+        "node_results": {"status": "READY", "items": result["node_displacements"], "support_reactions": result["support_reactions"]},
+        "member_results": {"status": "READY", "items": result["member_results"]},
+        "provenance": {
+            "analysis_run_id": run_id,
+            "model_revision_id": revision_id,
+            "source_draft_version": version,
+            "current_draft_version": version,
+            "model_hash": model_hash,
+            "input_hash": input_hash,
+            "solver_version": Truss2DSolver.version,
+            "is_stale": False,
+        },
+    }
+    forces = [row["axial_force_N"] for row in result["member_results"]]
+    maximum_abs_force = max((abs(force) for force in forces), default=0.0)
+    evidence = {}
+    for row in result["member_results"]:
+        evidence.setdefault(row["physical_member_id"], []).append({
+            "analysis_member_id": row["analysis_member_id"],
+            "axial_force_N": row["axial_force_N"],
+            "teaching_state": _teaching_state(row["axial_force_N"], maximum_abs_force),
+        })
+    member_blocks = []
+    for physical_id in sorted(evidence):
+        segments = evidence[physical_id]
+        states = {segment["teaching_state"] for segment in segments}
+        actual = next(iter(states)) if len(states) == 1 else "MIXED"
+        member_blocks.append({
+            "type": "MEMBER_FORCE_STATE",
+            "subject": {"kind": "PHYSICAL_MEMBER", "physical_member_client_key": physical_id},
+            "facts": {"actual_state": actual, "segments": segments},
+            "message_zh_CN": {"level_1": f"该构件的分析结果状态为{actual}。", "level_2": "可结合各分析段的真实轴力数值进一步观察。", "level_3": "轴力符号和大小来自本次求解。"},
+            "professional_values": {"segments": [
+                {"analysis_member_id": segment["analysis_member_id"], "axial_force_N": segment["axial_force_N"], "teaching_state": segment["teaching_state"]}
+                for segment in segments
+            ]},
+        })
+    displacements = result["node_displacements"]
+    candidates = []
+    if displacements:
+        maximum = max((row["ux_mm"] ** 2 + row["uy_mm"] ** 2) ** 0.5 for row in displacements)
+        tolerance = max(1e-9, 1e-9 * maximum)
+        candidates = [row for row in displacements if maximum - (row["ux_mm"] ** 2 + row["uy_mm"] ** 2) ** 0.5 <= tolerance]
+        candidate_ids = sorted(row["analysis_node_id"] for row in candidates)
+    else:
+        maximum = 0.0
+        tolerance = 1e-9
+        candidate_ids = []
+    maximum_block = {
+        "type": "MAXIMUM_DISPLACEMENT",
+        "subject": {"kind": "ANALYSIS_NODE_SET", "analysis_node_ids": candidate_ids},
+        "facts": {"maximum_displacement_mm": maximum, "tie_tolerance_mm": tolerance, "candidate_analysis_node_ids": candidate_ids},
+        "message_zh_CN": {"level_1": f"最大位移出现在 {'、'.join(candidate_ids)}，大小为 {maximum} mm。", "level_2": "可以观察该位置和相邻构件的变形关系。", "level_3": "专业数值保留最大位移、候选节点的 ux、uy 和位移大小。"},
+        "professional_values": {"maximum_displacement_mm": maximum, "tie_tolerance_mm": tolerance, "candidates": [
+            {"analysis_node_id": row["analysis_node_id"], "ux_mm": row["ux_mm"], "uy_mm": row["uy_mm"], "displacement_mm": (row["ux_mm"] ** 2 + row["uy_mm"] ** 2) ** 0.5}
+            for row in candidates
+        ]},
+    }
+    comparison = {
+        "schema_version": "comparison-v1",
+        "project_id": project_id,
+        "analysis_run_id": run_id,
+        "model_revision_id": revision_id,
+        "source_draft_version": version,
+        "comparison_available": False,
+        "comparison_reason": "NO_PREDICTION",
+        "member_comparisons": [],
+        "load_path_evidence": [],
+        "maximum_displacement": None,
+    }
+    explanation = {
+        "schema_version": "explanation-v1",
+        "explanation_available": True,
+        "project_id": project_id,
+        "analysis_run_id": run_id,
+        "model_revision_id": revision_id,
+        "source_draft_version": version,
+        "comparison_available": False,
+        "comparison_reason": "NO_PREDICTION",
+        "blocks": member_blocks + [maximum_block],
+    }
+    return {"report": report, "comparison": comparison, "explanation": explanation}
+
+
 def free_analyze(request):
     payload = _json(request)
     if not isinstance(payload, dict):
@@ -187,7 +331,26 @@ def free_analyze(request):
     except (IdealizationError, MechanicsError, ValueError, KeyError) as exc:
         return JsonResponse({"ok": False, "status": "FAILED", "error": {"code": "ANALYSIS_FAILED", "message": str(exc)}}, status=400)
     canonical = json.dumps(draft, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
-    data = {"ok": True, "result_schema_version": "truss2d-result-v1", "source_draft_version": draft.get("version"), "model_hash": hashlib.sha256(canonical).hexdigest(), "solver_version": Truss2DSolver.version, "input_schema_version": "truss2d-input-v1", "status": "SUCCESS", "result_json": result}
+    model_hash = hashlib.sha256(canonical).hexdigest()
+    input_hash = hashlib.sha256(json.dumps({"nodes": ideal.model.nodes, "members": ideal.model.members}, sort_keys=True, default=str).encode()).hexdigest()
+    contract = build_free_contract(draft, snapshot, ideal, result, model_hash, input_hash)
+    data = {
+        "ok": True,
+        "project_id": "free",
+        "analysis_run_id": 1,
+        "model_revision_id": 1,
+        "result_schema_version": "truss2d-result-v1",
+        "source_draft_version": draft.get("version"),
+        "model_hash": model_hash,
+        "input_hash": input_hash,
+        "solver_version": Truss2DSolver.version,
+        "input_schema_version": "truss2d-input-v1",
+        "status": "SUCCESS",
+        "result_json": result,
+        "report": contract["report"],
+        "comparison": contract["comparison"],
+        "explanation": contract["explanation"],
+    }
     return JsonResponse({
         "ok": True,
         "analysis_run_id": 1,
