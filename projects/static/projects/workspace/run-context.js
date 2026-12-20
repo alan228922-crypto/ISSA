@@ -39,11 +39,11 @@ export function createRunContext({ urls, select, editable = true, get = requestJ
     const report=data?.report;
     const geometry=report?.geometry_connectivity;
     if(!geometry||!Array.isArray(geometry.nodes)||!Array.isArray(geometry.physical_members)||!Array.isArray(geometry.analysis_segments)||!data?.result_json)return null;
-    const nodes=geometry.nodes.map((node,index)=>({
-      analysis_node_id:String(node.id),
+    const nodes=geometry.nodes.map((node)=>({
+      analysis_node_id:`node:${node.id}`,
       x_mm:Number(node.x_mm),
       y_mm:Number(node.y_mm),
-      displacement:(data.result_json.node_displacements||[]).find(row=>row.analysis_node_id===node.id)||null,
+      displacement:(data.result_json.node_displacements||[]).find(row=>row.analysis_node_id===`node:${node.id}`)||null,
     }));
     const nodeIds=new Set(nodes.map(node=>node.analysis_node_id));
     const segments=geometry.analysis_segments.map(segment=>({
@@ -56,11 +56,11 @@ export function createRunContext({ urls, select, editable = true, get = requestJ
     const forceBySegment=new Map((data.result_json.member_results||[]).map(row=>[row.analysis_member_id,row.axial_force_N]));
     for(const segment of segments) segment.axial_force_N=forceBySegment.get(segment.analysis_segment_id);
     const supports=(report.supports_loads?.supports||[]).map((support,index)=>({
-      support_id:`support-${index+1}`, analysis_node_id:String(support.node_id),
+      support_id:`support-${index+1}`, analysis_node_id:`node:${support.node_id}`,
       support_type:support.support_type, restrained_axis:support.restrained_axis||null,
     })).filter(support=>nodeIds.has(support.analysis_node_id));
     const loads=(report.supports_loads?.loads||[]).map((load,index)=>({
-      load_id:`load-${index+1}`, analysis_node_id:String(load.node_id), fx_N:Number(load.fx_N||0), fy_N:Number(load.fy_N||0),
+      load_id:`load-${index+1}`, analysis_node_id:`node:${load.node_id}`, fx_N:Number(load.fx_N||0), fy_N:Number(load.fy_N||0),
     })).filter(load=>nodeIds.has(load.analysis_node_id));
     const reactions=(data.result_json.support_reactions||[]).map(row=>({
       analysis_node_id:String(row.analysis_node_id), rx_N:Number(row.rx_N), ry_N:Number(row.ry_N),
