@@ -11,7 +11,7 @@ function numeric(form, name) {
 
 function showProperties(target, values) {
   target.replaceChildren();
-  for (const [label,key,unit] of [["面积 A","A_mm2","mm²"],["形心 X","centroid_x_mm","mm"],["形心 Y","centroid_y_mm","mm"],["Ix","Ix_mm4","mm⁴"],["Iy","Iy_mm4","mm⁴"],["线质量","mass_per_length_g_per_mm","g/mm"],["强轴","strong_axis",""],["弱轴","weak_axis",""]]) {
+  for (const [label,key,unit] of [["面積 A","A_mm2","mm²"],["形心 X","centroid_x_mm","mm"],["形心 Y","centroid_y_mm","mm"],["Ix","Ix_mm4","mm⁴"],["Iy","Iy_mm4","mm⁴"],["線質量","mass_per_length_g_per_mm","g/mm"],["強軸","strong_axis",""],["弱軸","weak_axis",""]]) {
     const dt = document.createElement("dt"), dd = document.createElement("dd");
     dt.textContent = label;
     dd.textContent = `${values[key]} ${unit}`.trim();
@@ -58,7 +58,7 @@ function bindRows(root, form, update) {
     const wrapper = document.createElement("div");
     wrapper.innerHTML = template.innerHTML.replaceAll("__prefix__", String(index));
     const row = wrapper.firstElementChild;
-    row.querySelector("legend").textContent = `矩形组件 ${index + 1}`;
+    row.querySelector("legend").textContent = `矩形元件 ${index + 1}`;
     container.append(row);
     total.value = String(index + 1);
     if (values) {
@@ -102,7 +102,7 @@ export function bindSectionDesigner(root) {
     svg.replaceChildren();
     geometry=null;currentProperties=null;
     status.dataset.state='loading';
-    status.textContent='输入已修改，正在更新预览…';
+    status.textContent='輸入已修改，正在更新預覽…';
     timer = setTimeout(update, 180);
   }
   async function update() {
@@ -110,23 +110,23 @@ export function bindSectionDesigner(root) {
     properties.replaceChildren();
     svg.replaceChildren();
     const definition = root.dataset.sectionDesigner === "composite" ? compositeDefinition(root) : rectangleDefinition(form);
-    if (!definition) { geometry=null;currentProperties=null;status.dataset.state='error';status.textContent = "请输入有效的正数尺寸和非负密度。"; return; }
+    if (!definition) { geometry=null;currentProperties=null;status.dataset.state='error';status.textContent = "請輸入有效的正數尺寸和非負密度。"; return; }
     geometry={rectangles:definition.type === "composite" ? definition.components : [definition],rectangle:definition.type === "rectangle"};
     currentProperties=null;
     renderGeometry();
     status.dataset.state='loading';
-    status.textContent = "正在计算截面属性…";
+    status.textContent = "正在計算截面屬性…";
     try {
       const response = await fetch(root.dataset.previewUrl, { method:"POST", credentials:"same-origin", headers:{ "Content-Type":"application/json", "X-CSRFToken":form.elements.namedItem("csrfmiddlewaretoken").value }, body:JSON.stringify(definition) });
       const result = await response.json();
       if (current !== token) return;
-      if (!response.ok || !result.ok) { status.dataset.state='error';status.textContent = result.error?.message || "截面预览失败，请检查输入。"; return; }
+      if (!response.ok || !result.ok) { status.dataset.state='error';status.textContent = result.error?.message || "截面預覽失敗，請檢查輸入。"; return; }
       currentProperties=result.properties;
       renderGeometry();
       showProperties(properties,result.properties);
       status.dataset.state='ready';
-      status.textContent = "截面属性已更新；尚未保存。";
-    } catch (_) { if (current === token) { status.dataset.state='error';status.textContent = "无法取得截面预览，请稍后重试。"; } }
+      status.textContent = "截面屬性已更新；尚未儲存。";
+    } catch (_) { if (current === token) { status.dataset.state='error';status.textContent = "無法取得截面預覽，請稍後重試。"; } }
   }
   form.addEventListener("input",schedule);
   form.addEventListener("change",schedule);

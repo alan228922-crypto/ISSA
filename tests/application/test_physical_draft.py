@@ -16,7 +16,7 @@ def context(db):
     from projects.models import Project
 
     owner = User.objects.create_user("physical-owner")
-    event = CompetitionEvent.objects.create(name="赛事", event_code="PD", competition_date=date(2026, 11, 7), starts_at=timezone.now() - timedelta(days=1), ends_at=timezone.now() + timedelta(days=1))
+    event = CompetitionEvent.objects.create(name="賽事", event_code="PD", competition_date=date(2026, 11, 7), starts_at=timezone.now() - timedelta(days=1), ends_at=timezone.now() + timedelta(days=1))
     EventMembership.objects.create(user=owner, event=event, membership_type=EventMembership.Type.PARTICIPANT)
     project = Project.objects.create(event=event, owner_user=owner, name="物理草稿", draft_schema_version="physical-draft-v1")
     material = Material.objects.create(owner_user=owner, name="竹材", E_MPa=Decimal("2000"), density_g_per_mm3=Decimal("0.0007"), source_type="MEASURED")
@@ -31,7 +31,7 @@ def valid_payload(material, section, *, version=0):
         "physical_members": [{"client_key": "m1", "start_node_client_key": "n1", "end_node_client_key": "n2", "material_id": material.id, "section_id": section.id, "label": "杆件", "is_active": True}],
         "connections": [{"client_key": "c1", "geometry_node_client_key": "n1", "participating_member_client_keys": ["m1"]}],
         "supports": [{"client_key": "s1", "target_connection_client_key": "c1", "support_type": "PINNED", "restrained_axis": None}],
-        "node_loads": [{"client_key": "l1", "target_connection_client_key": "c1", "fx_N": 0.0, "fy_N": -100.0, "label": "荷载"}],
+        "node_loads": [{"client_key": "l1", "target_connection_client_key": "c1", "fx_N": 0.0, "fy_N": -100.0, "label": "荷載"}],
     }
 
 
@@ -54,12 +54,12 @@ def test_physical_member_rejects_foreign_or_zero_length_references(context):
     owner, project, material, section = context
     n1 = GeometryNode.objects.create(project=project, client_key="n1", x_mm=0, y_mm=0, label="A")
     n2 = GeometryNode.objects.create(project=project, client_key="n2", x_mm=0, y_mm=0, label="B")
-    zero = PhysicalMember(project=project, client_key="m1", start_geometry_node=n1, end_geometry_node=n2, material=material, section=section, label="零长")
+    zero = PhysicalMember(project=project, client_key="m1", start_geometry_node=n1, end_geometry_node=n2, material=material, section=section, label="零長")
     with pytest.raises(ValidationError): zero.full_clean()
     other = User.objects.create_user("foreign-owner")
     foreign_project = Project.objects.create(event=project.event, owner_user=other, name="其他")
     foreign_node = GeometryNode.objects.create(project=foreign_project, client_key="x", x_mm=1, y_mm=1, label="X")
-    foreign = PhysicalMember(project=project, client_key="m2", start_geometry_node=n1, end_geometry_node=foreign_node, material=material, section=section, label="跨项目")
+    foreign = PhysicalMember(project=project, client_key="m2", start_geometry_node=n1, end_geometry_node=foreign_node, material=material, section=section, label="跨專案")
     with pytest.raises(ValidationError): foreign.full_clean()
     assert "solver_member_id" not in {field.name for field in PhysicalMember._meta.fields}
 
@@ -86,7 +86,7 @@ def test_connection_and_node_load_reject_cross_project_references(context):
     owner, project, material, section = context
     local = GeometryNode.objects.create(project=project, client_key="local", x_mm=0, y_mm=0, label="本地")
     other = User.objects.create_user("other-project-owner")
-    foreign_project = Project.objects.create(event=project.event, owner_user=other, name="其他项目")
+    foreign_project = Project.objects.create(event=project.event, owner_user=other, name="其他專案")
     foreign = GeometryNode.objects.create(project=foreign_project, client_key="foreign", x_mm=1, y_mm=0, label="外部")
     connection = Connection(project=project, client_key="foreign-connection", geometry_node=foreign)
     with pytest.raises(ValidationError): connection.full_clean()

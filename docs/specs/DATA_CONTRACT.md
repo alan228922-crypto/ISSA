@@ -1,10 +1,10 @@
 # DATA_CONTRACT.md
 
-## 0. 文件狀態
+## 0. 檔案狀態
 
-- 文件角色：Operational persistence、immutable revision snapshot、solver I/O、analysis result、research derived data 的資料契約。
+- 檔案角色：Operational persistence、immutable revision snapshot、solver I/O、analysis result、research derived data 的資料契約。
 - 階段：Truss-first P0 Data Baseline。
-- 本文件不等同 Django migration；欄位名稱可在實作時微調，但語意、ownership、immutability、retention 與 versioning 不得被破壞。
+- 本檔案不等同 Django migration；欄位名稱可在實作時微調，但語意、ownership、immutability、retention 與 versioning 不得被破壞。
 - Source of Truth：MASTER_SPEC.md v1.3；本 Data Contract 已完成 reconciliation。
 
 ### 狀態標記
@@ -159,7 +159,7 @@ User
 
 - 初始密碼來源為隊長學號【Confirmed】。
 - provisioning service 只在建立帳號當下 transiently 使用隊長學號呼叫 password hashing。
-- **不得**另建 `captain_student_id_plaintext` 或 `initial_password` 欄位長期保存。
+- **不得**另建 `captain_student_id_plaintext` 或 `initial_password` 欄位長期儲存。
 - Audit log 不記錄密碼或隊長學號 plaintext。
 
 ### 4.2 CompetitionEvent
@@ -209,7 +209,7 @@ Project
 - updated_at
 ```
 
-`FRAME_2D`【Future】只作可擴展 enum/value，不在 P0 UI 提供。
+`FRAME_2D`【Future】只作可擴充套件 enum/value，不在 P0 UI 提供。
 
 ### 4.5 Material
 
@@ -339,7 +339,7 @@ Support
 - restrained_axis                  null for PINNED; X | Y for ROLLER
 ```
 
-【Confirmed】不支持 angle 或 local support coordinate system。
+【Confirmed】不支援 angle 或 local support coordinate system。
 
 ### 4.12 NodeLoad
 
@@ -568,7 +568,7 @@ P0 result payload：
 
 ### 10.1 Precision rule
 
-- persistence 保存未經 UI rounding 的 float。
+- persistence 儲存未經 UI rounding 的 float。
 - display rounding 只在 presentation layer。
 - hash 不使用 display-formatted number。
 
@@ -594,7 +594,7 @@ ValidationLog
 
 【Recommended】
 
-學生可見文字不必永久複製到 log；保存穩定 `code` + context，比保存易改版文案更有研究與測試價值。
+學生可見文字不必永久複製到 log；儲存穩定 `code` + context，比儲存易改版文案更有研究與測試價值。
 
 ---
 
@@ -785,7 +785,7 @@ Purge 後不得保留：
 
 - 產生 random opaque `research_team_key`。
 - Operational 階段可以有暫時 mapping 供研究 extraction。
-- purge 完成後刪除 username/team identity → research key 對照，使 retained dataset 不再可由平台直接回推出隊伍帳號。
+- purge 完成後刪除 username/team identity → research key 對照，使 retained dataset 不再可由平臺直接回推出隊伍帳號。
 
 若研究倫理要求改採 pseudonymization、保留 re-identification key，這是新的 Data Governance 決策，不可自行改寫方案 B。
 
@@ -922,7 +922,7 @@ Future migration 至 PostgreSQL 時，核心 mechanics 與 domain contract 不�
 
 ### Resolved — Roller orientation representation（Master O-002）
 
-PINNED 的 restrained_axis 必须为 null；ROLLER 必须为 X 或 Y。
+PINNED 的 restrained_axis 必須為 null；ROLLER 必須為 X 或 Y。
 
 ### OD-DATA-02 — Event purge 後 User account lifecycle
 

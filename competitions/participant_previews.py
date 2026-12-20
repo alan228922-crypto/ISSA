@@ -1,4 +1,4 @@
-"""独立 DB Session 行存储；不使用管理员 auth Session 或客户端签名凭证。"""
+"""獨立 DB Session 行儲存；不使用管理員 auth Session 或客戶端簽名憑證。"""
 from datetime import datetime, timezone as dt_timezone
 import re
 import secrets

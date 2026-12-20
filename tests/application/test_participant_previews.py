@@ -20,7 +20,7 @@ SECRET = 'SYNTHETIC-M8-CREDENTIAL-CANARY'
 @pytest.fixture
 def context(db):
     now = timezone.now()
-    event = CompetitionEvent.objects.create(name='预览', event_code='PREVIEW', competition_date=now.date(),
+    event = CompetitionEvent.objects.create(name='預覽', event_code='PREVIEW', competition_date=now.date(),
                                             starts_at=now, ends_at=now + timedelta(days=1))
     actor = User.objects.create_user('manager', role='MANAGER')
     EventMembership.objects.create(user=actor, event=event, membership_type='MANAGER')
@@ -72,7 +72,7 @@ def test_preview_binding_rejects_tampering_without_consuming(context, tamper):
     if tamper == 'actor':
         actor = User.objects.create_user('other-dev', role='DEVELOPER')
     elif tamper == 'event':
-        event = CompetitionEvent.objects.create(name='另一场', event_code='OTHER', competition_date=event.competition_date,
+        event = CompetitionEvent.objects.create(name='另一場', event_code='OTHER', competition_date=event.competition_date,
                                                 starts_at=event.starts_at, ends_at=event.ends_at)
         EventMembership.objects.create(user=actor, event=event, membership_type='MANAGER')
     elif tamper == 'operation':

@@ -47,7 +47,7 @@ def test_prediction_authoring_and_real_analyze_keeps_saved_run_contract(public_p
     predict(page)
     assert page.locator('[data-prediction-choice]:enabled').count()==0
     page.locator('[data-ux-stage-target=analyze]').click()
-    assert '二维桁架' in page.locator('.ui-analysis-assumptions').text_content()
+    assert '二維桁架' in page.locator('.ui-analysis-assumptions').text_content()
     with page.expect_response('**/analyze/') as response:
         page.locator('#workspace-analyze').click()
     payload=response.value.json()

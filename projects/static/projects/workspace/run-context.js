@@ -118,12 +118,12 @@ export function createRunContext({ urls, select, editable = true, get = requestJ
     select.replaceChildren();
     const placeholder = document.createElement("option");
     placeholder.value = "";
-    placeholder.textContent = "请选择分析记录";
+    placeholder.textContent = "請選擇分析記錄";
     select.append(placeholder);
     for (const run of runs) {
       const option = document.createElement("option");
       option.value = String(run.analysis_run_id);
-      option.textContent = `第 ${chronological.findIndex(item => item.analysis_run_id === run.analysis_run_id) + 1} 次分析 · ${run.status === "SUCCESS" ? "已完成" : "未完成"}${run.is_stale ? " · 较早模型" : ""}`;
+      option.textContent = `第 ${chronological.findIndex(item => item.analysis_run_id === run.analysis_run_id) + 1} 次分析 · ${run.status === "SUCCESS" ? "已完成" : "未完成"}${run.is_stale ? " · 較早模型" : ""}`;
       select.append(option);
     }
   };
@@ -138,7 +138,7 @@ export function createRunContext({ urls, select, editable = true, get = requestJ
       return null;
     }
     const metadata = current.runs.find((run) => run.analysis_run_id === id);
-    if (!metadata) throw Object.assign(new Error("请选择列表中的分析记录。"), { code: "RUN_NOT_DISCOVERED" });
+    if (!metadata) throw Object.assign(new Error("請選擇列表中的分析記錄。"), { code: "RUN_NOT_DISCOVERED" });
     resetVisualization();
     const token = current.selectionToken + 1;
     current = Object.freeze({ ...current, currentRunId: id, selectionToken: token, payload: null });

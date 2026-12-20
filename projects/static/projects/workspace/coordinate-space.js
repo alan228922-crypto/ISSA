@@ -1,6 +1,6 @@
 // All viewport conversions live here. Browser client pixels are never world mm.
 export class CoordinateSpaceError extends Error {
-  constructor() { super('无法读取画布坐标，请重新选择绘图点。'); this.code = 'INVALID_COORDINATE_SPACE'; }
+  constructor() { super('無法讀取畫布座標，請重新選擇繪圖點。'); this.code = 'INVALID_COORDINATE_SPACE'; }
 }
 const fields = ['a','b','c','d','e','f'];
 function matrix(value) {

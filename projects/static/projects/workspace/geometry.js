@@ -31,7 +31,7 @@ export function resolvePointerPoint(input) {
   const list=(input.candidates||[]).map(normalize).filter(Boolean).filter(c=>!axis||c.worldPoint[axis==='HORIZONTAL'?'y':'x']===origin[axis==='HORIZONTAL'?'y':'x']);
   for(const kinds of [['NODE','ENDPOINT'],['INTERSECTION']]){
     const hits=list.filter(c=>kinds.includes(c.kind)).map(c=>{const p=worldToClient(c.worldPoint,coordinates);return {...c,d:Math.hypot(p.x-client.x,p.y-client.y)}}).filter(c=>c.d<=(legacy?12:10)).sort((a,b)=>a.d-b.d||key(a).localeCompare(key(b)));
-    if(hits.length){const c=hits[0];if(!legacy&&c.kind==='NODE'&&hits.some(other=>other.nodeClientKey!==c.nodeClientKey&&other.worldPoint.x===c.worldPoint.x&&other.worldPoint.y===c.worldPoint.y)){const e=new Error('这里有多个位置相同的旧模型节点，请明确选择节点。');e.code='AMBIGUOUS_NODE_IDENTITY';throw e;}return result(c.kind==='ENDPOINT'?'NODE':c.kind,c.worldPoint,c);}
+    if(hits.length){const c=hits[0];if(!legacy&&c.kind==='NODE'&&hits.some(other=>other.nodeClientKey!==c.nodeClientKey&&other.worldPoint.x===c.worldPoint.x&&other.worldPoint.y===c.worldPoint.y)){const e=new Error('這裡有多個位置相同的舊模型節點，請明確選擇節點。');e.code='AMBIGUOUS_NODE_IDENTITY';throw e;}return result(c.kind==='ENDPOINT'?'NODE':c.kind,c.worldPoint,c);}
   }
   if(gridEnabled){if(axis!=='VERTICAL')point.x=gridNearest(point.x);if(axis!=='HORIZONTAL')point.y=gridNearest(point.y);return result('GRID',point);}
   return result('FREE',point);

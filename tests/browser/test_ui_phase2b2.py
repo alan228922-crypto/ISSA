@@ -36,7 +36,7 @@ def test_saved_results_canvas_and_evidence_rail_fit_viewport(saved_context,works
 @pytest.mark.parametrize('value,shown',[(1.2e-12,'1.2e-12'),(0,'0')])
 def test_level_one_displacement_does_not_turn_tiny_nonzero_into_zero(av01_page,value,shown):
     page=av01_page
-    page.evaluate("""async value=>{const {renderLevelOne}=await import('/static/projects/workspace/results.js');renderLevelOne(document.querySelector('[data-mount]'),{members:[],maximum:{maximum_displacement_mm:value,displayCandidateLabels:['节点 1']}})}""",value)
+    page.evaluate("""async value=>{const {renderLevelOne}=await import('/static/projects/workspace/results.js');renderLevelOne(document.querySelector('[data-mount]'),{members:[],maximum:{maximum_displacement_mm:value,displayCandidateLabels:['節點 1']}})}""",value)
     assert page.locator('[data-student-rounded-value]').inner_text()==shown+' mm'
 
 
@@ -75,6 +75,6 @@ def test_empty_results_do_not_present_current_draft_as_saved_result(context,work
     page=workspace_page(user=owner,project=project)
     page.locator('[data-ux-stage-target=understanding]').click()
     expect(page.locator('.ui-results-empty')).to_be_visible()
-    expect(page.locator('.ui-results-empty')).to_contain_text('选择已保存分析')
+    expect(page.locator('.ui-results-empty')).to_contain_text('選擇已儲存分析')
     assert not page.locator('#workspace-canvas').is_visible()
     assert page.locator('[data-av01-canvas]').count()==0

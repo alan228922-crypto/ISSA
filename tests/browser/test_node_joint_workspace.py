@@ -125,7 +125,7 @@ def test_member_endpoint_on_existing_member_previews_new_joint_before_commit(con
         page.mouse.click(point['x'], point['y'])
     assert page.locator('[data-object-kind="PhysicalMember"]').count() == 2
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     draft = page.evaluate("""() => JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft""")
     candidates = [node for node in draft['nodes'] if abs(node['x_mm'] - 500) < 1e-6 and abs(node['y_mm']) < 1e-6]
@@ -185,7 +185,7 @@ def test_real_pointer_crossing_click_persists_explicit_incidences(context, works
     point = page.evaluate("""() => { const matrix=document.querySelector('[data-world-layer]').getScreenCTM(); const point=new DOMPoint(0,0).matrixTransform(matrix); return {x:point.x,y:point.y}; }""")
     page.mouse.move(point["x"], point["y"])
     instruction = page.locator('[data-modeling-instruction]').text_content()
-    assert f"{member_count} 条构件" in instruction
+    assert f"{member_count} 條構件" in instruction
     assert "horizontal" in instruction and "vertical" in instruction
     if member_count == 3:
         assert "diagonal" in instruction
@@ -196,7 +196,7 @@ def test_real_pointer_crossing_click_persists_explicit_incidences(context, works
     evidence.mkdir(parents=True, exist_ok=True)
     page.screenshot(path=str(evidence / f'v2-{member_count}-member-joint.png'))
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     incidences = page.evaluate("""() => JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft.member_joint_incidences""")
     assert {(row["member_client_key"], row["node_client_key"]) for row in incidences} == {(key, "node-1") for key in (["horizontal", "vertical", "diagonal"][:member_count])}

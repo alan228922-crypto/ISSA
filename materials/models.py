@@ -6,7 +6,7 @@ from django.db import models
 
 
 class Material(models.Model):
-    # Material 保存材料名稱、彈性模數和密度，之後會被截面與分析模型使用。
+    # Material 儲存材料名稱、彈性模數和密度，之後會被截面與分析模型使用。
     owner_user=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name='materials')
     name=models.CharField(max_length=200)
     E_MPa=models.DecimalField(max_digits=18,decimal_places=6,validators=[MinValueValidator(Decimal('0.000001'))])
@@ -31,12 +31,12 @@ class Strip(models.Model):
     def clean(self):
         super().clean()
         if self.material_id and self.owner_user_id and self.material.owner_user_id!=self.owner_user_id:
-            raise ValidationError({'material':'条材只能引用所属用户自己的材料。'})
+            raise ValidationError({'material':'條材只能引用所屬使用者自己的材料。'})
 
 
 class Section(models.Model):
-    """持久化截面定义和由纯 Python 引擎计算出的性质。"""
-    # definition_json 保存使用者輸入，properties_json 保存計算後的截面結果，方便日後追查。
+    """持久化截面定義和由純 Python 引擎計算出的性質。"""
+    # definition_json 儲存使用者輸入，properties_json 儲存計算後的截面結果，方便日後追查。
     owner_user=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name='sections')
     name=models.CharField(max_length=200)
     section_type=models.CharField(max_length=32)

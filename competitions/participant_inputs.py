@@ -1,4 +1,4 @@
-"""仅在处理栈中解析凭证；输出只包含服务端可用 hash。"""
+"""僅在處理棧中解析憑證；輸出只包含服務端可用 hash。"""
 import csv
 from io import StringIO
 import re

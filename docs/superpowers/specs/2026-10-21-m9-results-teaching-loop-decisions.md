@@ -93,7 +93,7 @@ Preserve the prior internal-disclosure boundary at **all three levels**: no raw 
 
 Present the linked Prediction judgment beside the existing actual PhysicalMember teaching state and supplied segment evidence. Reuse backend O-007 classification; do not duplicate its threshold or reclassify forces in JavaScript. Keep real segment axial forces visible at the appropriate depth.
 
-- MATCH / MISMATCH: "和预测一致 / 和预测不同", not correct/incorrect or pass/fail.
+- MATCH / MISMATCH: "和預測一致 / 和預測不同", not correct/incorrect or pass/fail.
 - UNSURE is a **student prediction choice**, not a Solver state or an error.
 - ZERO_FORCE is the approved teaching classification, not mathematical proof of exact zero.
 - MIXED preserves all differing segment facts; do not select the largest segment as the PhysicalMember truth.
@@ -117,7 +117,7 @@ Use existing server-derived maximum magnitude, complete candidate set, tie polic
 
 ## 8. Force-path hypothesis boundary
 
-Always label the representative path as the **student's hypothesis**, with the associated supplied axial-force/state/segment evidence. Suitable prompt: "这些结果是否支持你的判断？" Never say the Solver calculated the unique true path, grade the path, generate an actual_load_path, or claim its mechanical correctness.
+Always label the representative path as the **student's hypothesis**, with the associated supplied axial-force/state/segment evidence. Suitable prompt: "這些結果是否支援你的判斷？" Never say the Solver calculated the unique true path, grade the path, generate an actual_load_path, or claim its mechanical correctness.
 
 Without a linked Prediction, do not fabricate a path. Explain's existing no-Prediction member/displacement flow remains legal. UNSURE remains student uncertainty, not a numerical force classification.
 
@@ -127,7 +127,7 @@ Existing authoritative stress (`N/A`) and mass (`rho A L`) may support the selec
 
 Keep Solver / postprocess / numerical result contracts, units mm/N/MPa/g, Node-as-Joint, Draft Independence, Delete Impact, validation and immutable history unchanged. No new force classification thresholds, stiffness calculation, axial-force recovery or support assumptions.
 
-Explicitly excluded: Euler critical loads/ratios, stability risk bands, K recommendation and controlling-axis inference. O-001 remains OPEN — MECHANICS REVIEW REQUIRED. "该构件主要受压" is permitted; "该构件有屈曲危险" is not an authorized deterministic conclusion. Existing explicit-input Euler helper does not authorize screening.
+Explicitly excluded: Euler critical loads/ratios, stability risk bands, K recommendation and controlling-axis inference. O-001 remains OPEN — MECHANICS REVIEW REQUIRED. "該構件主要受壓" is permitted; "該構件有屈曲危險" is not an authorized deterministic conclusion. Existing explicit-input Euler helper does not authorize screening.
 
 ## 10. Reflection handoff and permissions
 

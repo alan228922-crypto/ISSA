@@ -13,10 +13,10 @@ def av01_page(live_server):
     browser = runtime.chromium.launch()
     page = browser.new_page(viewport={'width': 1280, 'height': 800}, has_touch=True)
     # This intercepted test document is not a production URL or a permission bypass.
-    html = '''<!doctype html><meta charset="utf-8"><title>AV-01 独立组件测试</title>
+    html = '''<!doctype html><meta charset="utf-8"><title>AV-01 獨立元件測試</title>
     <link rel="stylesheet" href="/static/projects/workspace/analysis-visualization.css">
     <style>body{margin:0;padding:12px;font-family:system-ui;background:#f7f9fc}h1{font-size:16px;margin:0 0 8px}.carrier{max-width:1400px;margin:auto}</style>
-    <main class="carrier"><h1 data-case-origin>受控保存事实 · 独立 Renderer 验证（未接入正式 Results）</h1><div data-mount></div></main>'''
+    <main class="carrier"><h1 data-case-origin>受控儲存事實 · 獨立 Renderer 驗證（未接入正式 Results）</h1><div data-mount></div></main>'''
     page.route('**/__av01_component__', lambda route: route.fulfill(status=200, content_type='text/html', body=html))
     page.route('**/favicon.ico', lambda route: route.fulfill(status=204, body=''))
     page.goto(live_server.url + '/__av01_component__')
@@ -33,7 +33,7 @@ def projection_fixture():
           'physical_snapshot_schema_version':'physical-snapshot-v2','input_schema_version':'truss2d-input-v1',
           'result_schema_version':'truss2d-result-v1','model_hash':'a'*64,'input_hash':'b'*64,'readonly':True},
         'capabilities':{k:{'status':'READY','reason':None} for k in ['geometry','loads','reactions','axial_forces','deformation']},
-        'label_source':{'nodes':[{'id':'n1','label':'左支座','x_mm':0,'y_mm':0},{'id':'n2','label':'右节点','x_mm':1000,'y_mm':0}],
+        'label_source':{'nodes':[{'id':'n1','label':'左支座','x_mm':0,'y_mm':0},{'id':'n2','label':'右節點','x_mm':1000,'y_mm':0}],
           'physical_members':[{'id':'m1','label':'主杆','start_node_id':'n1','end_node_id':'n2'}],
           'connections':[],'supports':[{'id':'s1'},{'id':'s2'}],
           'node_loads':[{'id':'l1','label':'外力'}],'analysis_member_mapping':{'m1':['m1:1']}},

@@ -31,7 +31,7 @@ def completed_prediction_for(project, owner, source_draft_version, **overrides):
 
 
 def save_bt01_draft(owner, project, material, section, *, fx_N=100.0):
-    """建立手算 B/T01 水平轴向杆，期望值不依赖生产 Solver。"""
+    """建立手算 B/T01 水平軸向杆，期望值不依賴生產 Solver。"""
     from modeling.services import save_physical_draft
 
     payload = valid_payload(material, section, version=project.draft_version)
@@ -53,11 +53,11 @@ def save_bt01_draft(owner, project, material, section, *, fx_N=100.0):
 
 
 def save_singular_draft(owner, project, material, section):
-    """中间连接点保留无刚度 uy 自由度，预校验后由 Solver 识别奇异性。"""
+    """中間連線點保留無剛度 uy 自由度，預校驗後由 Solver 識別奇異性。"""
     from modeling.services import save_physical_draft
 
     payload = valid_payload(material, section, version=project.draft_version)
-    payload['nodes'].append({'client_key': 'nmid', 'x_mm': 400.0, 'y_mm': 0.0, 'label': '中点'})
+    payload['nodes'].append({'client_key': 'nmid', 'x_mm': 400.0, 'y_mm': 0.0, 'label': '中點'})
     payload['connections'].extend([
         {
             'client_key': 'cmid', 'geometry_node_client_key': 'nmid',
@@ -303,7 +303,7 @@ def test_analyze_hides_cross_project_or_missing_prediction_before_creating_histo
 
     owner, project, material, section = context
     save_bt01_draft(owner, project, material, section)
-    other_project = Project.objects.create(event=project.event, owner_user=owner, name="其他分析项目")
+    other_project = Project.objects.create(event=project.event, owner_user=owner, name="其他分析專案")
     foreign = completed_prediction_for(other_project, owner, 1)
     before = (ModelRevision.objects.count(), AnalysisRun.objects.count())
 
@@ -404,7 +404,7 @@ def test_split_member_persists_segment_mass_without_physical_member_double_count
     owner, project, material, section = context
     from modeling.services import save_physical_draft
     payload = valid_payload(material, section)
-    payload['nodes'].append({'client_key': 'nmid', 'x_mm': 400.0, 'y_mm': 0.0, 'label': '中点'})
+    payload['nodes'].append({'client_key': 'nmid', 'x_mm': 400.0, 'y_mm': 0.0, 'label': '中點'})
     payload['connections'].extend([
         {'client_key': 'cmid', 'geometry_node_client_key': 'nmid', 'participating_member_client_keys': ['m1']},
         {'client_key': 'c2', 'geometry_node_client_key': 'n2', 'participating_member_client_keys': ['m1']},
@@ -502,7 +502,7 @@ def test_model_check_connection_off_member_maps_to_chinese_without_persistence(c
 
     owner, project, material, section = context
     payload = valid_payload(material, section)
-    payload['nodes'].append({'client_key': 'noff', 'x_mm': 500.0, 'y_mm': 1.0, 'label': '偏离'})
+    payload['nodes'].append({'client_key': 'noff', 'x_mm': 500.0, 'y_mm': 1.0, 'label': '偏離'})
     payload['connections'].append({'client_key': 'coff', 'geometry_node_client_key': 'noff', 'participating_member_client_keys': ['m1']})
     save_physical_draft(actor=owner, project=project, payload=payload)
     project.refresh_from_db()

@@ -221,6 +221,6 @@ def test_exact_historical_a_b_a_does_not_follow_latest_draft(saved_context,clien
 def test_run_from_other_existing_project_and_post_are_rejected(saved_context,client):
     from projects.models import Project
     owner,project,run,_,_=saved_context;client.force_login(owner)
-    other=Project.objects.create(event=project.event,owner_user=owner,name='另一个合成项目')
+    other=Project.objects.create(event=project.event,owner_user=owner,name='另一個合成專案')
     assert client.get(url(other,run)).status_code==404
     assert client.post(url(project,run),data={}).status_code==405

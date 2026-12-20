@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ bootstrap.project.name }} · ISSA 工作区</title>
+  <title>{{ bootstrap.project.name }} · ISSA 工作區</title>
   <meta name="csrf-token" content="{{ csrf_token }}">
   <link rel="stylesheet" href="{% static 'projects/workspace/workspace.css' %}">
   <link rel="stylesheet" href="{% static 'projects/workspace/ux-v2.css' %}">
@@ -21,201 +21,201 @@
   {% include "shared/product_header.html" %}
   <main class="ui-controls" id="workspace-root" data-read-only="{{ bootstrap.read_only|yesno:'true,false' }}" data-ux-stage="build">
     <dialog data-delete-impact-dialog aria-labelledby="delete-impact-title" aria-describedby="delete-impact-description">
-      <h2 id="delete-impact-title">删除会影响其他物件</h2>
+      <h2 id="delete-impact-title">刪除會影響其他物件</h2>
       <div id="delete-impact-description" data-delete-impact-content></div>
       <div class="delete-impact-actions">
-        <button type="button" data-delete-impact-choice="keep">保留并重新指定</button>
-        <button type="button" data-delete-impact-choice="related">一起删除相关物件</button>
+        <button type="button" data-delete-impact-choice="keep">保留並重新指定</button>
+        <button type="button" data-delete-impact-choice="related">一起刪除相關物件</button>
         <button type="button" data-delete-impact-choice="cancel">取消</button>
       </div>
     </dialog>
-    <dialog id="issa-library-dialog" aria-label="材料与截面管理">
+    <dialog id="issa-library-dialog" aria-label="材料與截面管理">
       <form method="dialog">
-        <h2>材料与截面</h2>
+        <h2>材料與截面</h2>
         <section>
-          <h3>自定义材料</h3>
-          <label>名称 <input id="issa-material-name" required></label>
-          <label>弹性模量 E (MPa) <input id="issa-material-e" type="number" min="0.000001" step="any" required></label>
+          <h3>自定義材料</h3>
+          <label>名稱 <input id="issa-material-name" required></label>
+          <label>彈性模量 E (MPa) <input id="issa-material-e" type="number" min="0.000001" step="any" required></label>
           <label>密度 (g/mm³) <input id="issa-material-density" type="number" min="0" step="any" value="0.00000785"></label>
-          <button type="button" id="issa-add-material">添加材料</button>
+          <button type="button" id="issa-add-material">新增材料</button>
           <div id="issa-material-list"></div>
         </section>
         <section>
-          <h3>自定义截面</h3>
-          <label>名称 <input id="issa-section-name" required></label>
-          <label>类型
-            <select id="issa-section-type"><option value="RECTANGLE">矩形</option><option value="COMPOSITE">组合截面（面积之和）</option></select>
+          <h3>自定義截面</h3>
+          <label>名稱 <input id="issa-section-name" required></label>
+          <label>型別
+            <select id="issa-section-type"><option value="RECTANGLE">矩形</option><option value="COMPOSITE">組合截面（面積之和）</option></select>
           </label>
-          <label>面积 A (mm²) <input id="issa-section-a" type="number" min="0.000001" step="any" required></label>
-          <label>附加组合面积 A (mm²，可选) <input id="issa-section-a2" type="number" min="0" step="any" value="0"></label>
-          <button type="button" id="issa-add-section">添加截面</button>
+          <label>面積 A (mm²) <input id="issa-section-a" type="number" min="0.000001" step="any" required></label>
+          <label>附加組合面積 A (mm²，可選) <input id="issa-section-a2" type="number" min="0" step="any" value="0"></label>
+          <button type="button" id="issa-add-section">新增截面</button>
           <div id="issa-section-list"></div>
         </section>
-        <div><button value="close">关闭</button></div>
+        <div><button value="close">關閉</button></div>
       </form>
     </dialog>
     <header id="workspace-project-header">
-      <div><p class="ux-eyebrow">结构分析工作区 · {{ bootstrap.access.event.name }}</p><h1>ISSA</h1></div>
-      <p id="workspace-read-only"{% if not bootstrap.read_only %} hidden{% endif %}>只读查看</p>
-      {% if bootstrap.migration_blocked %}<p data-legacy-migration-blocked role="alert">{{ bootstrap.access.read_only_reason }} <a data-legacy-draft-export href="{{ bootstrap.urls.legacy_export }}" download="legacy-draft.json">导出保留的旧草稿</a></p>{% endif %}
+      <div><p class="ux-eyebrow">結構分析工作區 · {{ bootstrap.access.event.name }}</p><h1>ISSA</h1></div>
+      <p id="workspace-read-only"{% if not bootstrap.read_only %} hidden{% endif %}>只讀檢視</p>
+      {% if bootstrap.migration_blocked %}<p data-legacy-migration-blocked role="alert">{{ bootstrap.access.read_only_reason }} <a data-legacy-draft-export href="{{ bootstrap.urls.legacy_export }}" download="legacy-draft.json">匯出保留的舊草稿</a></p>{% endif %}
       <button class="ui-help-button" type="button" data-cad-shortcuts-open>?</button>
-      <button id="workspace-save" type="button"{% if bootstrap.read_only %} disabled{% endif %}>{% include 'shared/icon.html' with name='save' %}保存模型</button>
-      <button id="issa-import" type="button">导入模型</button>
-      <button id="issa-manage-library" type="button">材料与截面</button>
+      <button id="workspace-save" type="button"{% if bootstrap.read_only %} disabled{% endif %}>{% include 'shared/icon.html' with name='save' %}儲存模型</button>
+      <button id="issa-import" type="button">匯入模型</button>
+      <button id="issa-manage-library" type="button">材料與截面</button>
       <input id="issa-free-import-file" type="file" accept=".json,application/json" hidden>
     </header>
-    <nav class="ux-stage-nav" data-ux-stage-nav aria-label="学习阶段">
+    <nav class="ux-stage-nav" data-ux-stage-nav aria-label="學習階段">
       <button type="button" data-ux-stage-target="build" aria-current="step">建模</button>
-      <button type="button" data-ux-stage-target="check">检查</button>
+      <button type="button" data-ux-stage-target="check">檢查</button>
       <button type="button" data-ux-stage-target="analyze">分析</button>
       <button type="button" data-ux-stage-target="understanding">理解</button>
     </nav>
     <p data-cad-shortcut-notice role="status" aria-live="polite" hidden></p>
-    <div class="ux-stage-heading"><div><p data-ux-current-stage>当前：建模</p><p data-ux-next-task>下一步：选择「构件」，点击起点，再点击终点，绘制第一根构件。</p></div><span data-ux-save-indicator role="status" aria-live="polite" aria-atomic="true">未下载修改</span></div>
-    <section class="workspace-layout" aria-label="结构学习工作区">
+    <div class="ux-stage-heading"><div><p data-ux-current-stage>當前：建模</p><p data-ux-next-task>下一步：選擇「構件」，點選起點，再點選終點，繪製第一根構件。</p></div><span data-ux-save-indicator role="status" aria-live="polite" aria-atomic="true">未下載修改</span></div>
+    <section class="workspace-layout" aria-label="結構學習工作區">
       <aside id="workspace-modeling-panel" aria-label="建模工具">
-        <h2 class="ui-rail-heading">绘图</h2>
+        <h2 class="ui-rail-heading">繪圖</h2>
         {% if not bootstrap.read_only %}
-          <div class="workspace-tool-list" role="toolbar" aria-label="绘图工具">
-            <button type="button" data-workspace-tool="SELECT" aria-pressed="true"><span data-tool-icon aria-hidden="true">{% include 'shared/icon.html' with name='select' %}</span>选择</button>
-            <button type="button" data-workspace-tool="NODE" aria-pressed="false"><span data-tool-icon aria-hidden="true">{% include 'shared/icon.html' with name='node' %}</span>节点</button>
-            <button type="button" data-workspace-tool="MEMBER" aria-pressed="false"><span data-tool-icon aria-hidden="true">{% include 'shared/icon.html' with name='member' %}</span>构件</button>
+          <div class="workspace-tool-list" role="toolbar" aria-label="繪圖工具">
+            <button type="button" data-workspace-tool="SELECT" aria-pressed="true"><span data-tool-icon aria-hidden="true">{% include 'shared/icon.html' with name='select' %}</span>選擇</button>
+            <button type="button" data-workspace-tool="NODE" aria-pressed="false"><span data-tool-icon aria-hidden="true">{% include 'shared/icon.html' with name='node' %}</span>節點</button>
+            <button type="button" data-workspace-tool="MEMBER" aria-pressed="false"><span data-tool-icon aria-hidden="true">{% include 'shared/icon.html' with name='member' %}</span>構件</button>
             <button type="button" data-workspace-tool="SUPPORT" aria-pressed="false"><span data-tool-icon aria-hidden="true">{% include 'shared/icon.html' with name='support' %}</span>支座</button>
-            <button type="button" data-workspace-tool="LOAD" aria-pressed="false"><span data-tool-icon aria-hidden="true">{% include 'shared/icon.html' with name='load' %}</span>荷载</button>
+            <button type="button" data-workspace-tool="LOAD" aria-pressed="false"><span data-tool-icon aria-hidden="true">{% include 'shared/icon.html' with name='load' %}</span>荷載</button>
           </div>
 
 
         {% endif %}
 
-        {% if not bootstrap.read_only %}<div data-cad-transform-toolbar role="toolbar" aria-label="编辑工具"><h2 class="ui-rail-heading">编辑</h2>
-          <button type="button" data-cad-copy>{% include 'shared/icon.html' with name='copy' %}<span>复制</span></button><button type="button" data-cad-paste disabled>{% include 'shared/icon.html' with name='copy' %}<span>粘贴</span></button>
-          <button type="button" data-cad-move disabled>{% include 'shared/icon.html' with name='move' %}<span>移动</span></button><button type="button" data-cad-rotate disabled>{% include 'shared/icon.html' with name='rotate' %}<span>旋转</span></button>
-          <button type="button" data-cad-stretch disabled>{% include 'shared/icon.html' with name='stretch' %}<span>拉伸</span></button><button type="button" data-cad-length disabled>{% include 'shared/icon.html' with name='length' %}<span>修改长度</span></button>
-          <button type="button" data-cad-clear-selection>{% include 'shared/icon.html' with name='close' %}<span>清除选择</span></button>
+        {% if not bootstrap.read_only %}<div data-cad-transform-toolbar role="toolbar" aria-label="編輯工具"><h2 class="ui-rail-heading">編輯</h2>
+          <button type="button" data-cad-copy>{% include 'shared/icon.html' with name='copy' %}<span>複製</span></button><button type="button" data-cad-paste disabled>{% include 'shared/icon.html' with name='copy' %}<span>貼上</span></button>
+          <button type="button" data-cad-move disabled>{% include 'shared/icon.html' with name='move' %}<span>移動</span></button><button type="button" data-cad-rotate disabled>{% include 'shared/icon.html' with name='rotate' %}<span>旋轉</span></button>
+          <button type="button" data-cad-stretch disabled>{% include 'shared/icon.html' with name='stretch' %}<span>拉伸</span></button><button type="button" data-cad-length disabled>{% include 'shared/icon.html' with name='length' %}<span>修改長度</span></button>
+          <button type="button" data-cad-clear-selection>{% include 'shared/icon.html' with name='close' %}<span>清除選擇</span></button>
 
 
         </div>{% endif %}
       </aside>
-      <section class="workspace-center" aria-label="结构画布"><div class="ui-canvas-heading"><span>模型几何 · mm</span>        <div class="workspace-view-controls" role="toolbar" aria-label="画布视图">
-          <button type="button" data-cad-zoom-in aria-label="放大画布">{% include 'shared/icon.html' with name='zoomIn' %}<span>放大 +</span></button>
-          <button type="button" data-cad-zoom-out aria-label="缩小画布">{% include 'shared/icon.html' with name='zoomOut' %}<span>缩小 −</span></button>
-          <button type="button" data-cad-fit aria-label="显示全图">{% include 'shared/icon.html' with name='fit' %}<span>Fit 全图</span></button>
+      <section class="workspace-center" aria-label="結構畫布"><div class="ui-canvas-heading"><span>模型幾何 · mm</span>        <div class="workspace-view-controls" role="toolbar" aria-label="畫布檢視">
+          <button type="button" data-cad-zoom-in aria-label="放大畫布">{% include 'shared/icon.html' with name='zoomIn' %}<span>放大 +</span></button>
+          <button type="button" data-cad-zoom-out aria-label="縮小畫布">{% include 'shared/icon.html' with name='zoomOut' %}<span>縮小 −</span></button>
+          <button type="button" data-cad-fit aria-label="顯示全圖">{% include 'shared/icon.html' with name='fit' %}<span>Fit 全圖</span></button>
         </div></div>
-        {% if not bootstrap.read_only %}<div data-cad-input-reserve><div data-cad-dynamic-overlay hidden aria-label="动态精确输入">
+        {% if not bootstrap.read_only %}<div data-cad-input-reserve><div data-cad-dynamic-overlay hidden aria-label="動態精確輸入">
           <div data-cad-xy-fields><label>X (mm)<input type="number" step="any" data-cad-x></label><label>Y (mm)<input type="number" step="any" data-cad-y></label></div>
-          <div data-cad-polar-fields hidden><label>长度 (mm)<input type="number" step="any" min="0" data-cad-dynamic-length></label><label>角度 (°)<input type="number" step="any" data-cad-dynamic-angle></label></div>
+          <div data-cad-polar-fields hidden><label>長度 (mm)<input type="number" step="any" min="0" data-cad-dynamic-length></label><label>角度 (°)<input type="number" step="any" data-cad-dynamic-angle></label></div>
           <div data-cad-relative-fields hidden><label>ΔX (mm)<input type="number" step="any" data-cad-dynamic-dx></label><label>ΔY (mm)<input type="number" step="any" data-cad-dynamic-dy></label></div>
         </div><p id="cad-node-input-error" data-cad-node-input-error role="status" aria-live="polite" aria-atomic="true" hidden></p></div>{% endif %}
-        <svg id="workspace-canvas" role="img" tabindex="0" aria-label="结构画布；使用方向键平移，使用放大、缩小和全图按钮调整视图" aria-describedby="workspace-canvas-keyboard-help" viewBox="0 0 1000 600"></svg>
-        {% if not bootstrap.read_only %}<div data-ux-empty-state class="ux-empty-state"{% if bootstrap.draft.nodes %} hidden{% endif %}><h2>开始绘制结构</h2><p>选择「构件」，点击起点，再点击终点，绘制第一根构件。</p>{% if not bootstrap.materials or not bootstrap.sections %}<p>绘制前，请在右侧「管理材料与截面」准备并选择材料与截面。</p>{% endif %}<button type="button" data-ux-start-modeling>开始建模</button></div>{% endif %}
-        <p id="workspace-canvas-keyboard-help" class="visually-hidden">画布取得焦点后，可使用方向键平移；使用放大、缩小和全图按钮调整视图。</p>
-        {% if not bootstrap.read_only %}<div class="ui-command-dock">          <p data-modeling-instruction role="status" aria-live="polite">选择工具已启用。</p><div class="ui-command-fields">          <label class="workspace-command"><span data-cad-command-label>坐标命令</span>
+        <svg id="workspace-canvas" role="img" tabindex="0" aria-label="結構畫布；使用方向鍵平移，使用放大、縮小和全圖按鈕調整檢視" aria-describedby="workspace-canvas-keyboard-help" viewBox="0 0 1000 600"></svg>
+        {% if not bootstrap.read_only %}<div data-ux-empty-state class="ux-empty-state"{% if bootstrap.draft.nodes %} hidden{% endif %}><h2>開始繪製結構</h2><p>選擇「構件」，點選起點，再點選終點，繪製第一根構件。</p>{% if not bootstrap.materials or not bootstrap.sections %}<p>繪製前，請在右側「管理材料與截面」準備並選擇材料與截面。</p>{% endif %}<button type="button" data-ux-start-modeling>開始建模</button></div>{% endif %}
+        <p id="workspace-canvas-keyboard-help" class="visually-hidden">畫布取得焦點後，可使用方向鍵平移；使用放大、縮小和全圖按鈕調整檢視。</p>
+        {% if not bootstrap.read_only %}<div class="ui-command-dock">          <p data-modeling-instruction role="status" aria-live="polite">選擇工具已啟用。</p><div class="ui-command-fields">          <label class="workspace-command"><span data-cad-command-label>座標命令</span>
             <input type="text" data-cad-command-input inputmode="decimal" autocomplete="off" placeholder="1000,500 / @1000,0 / 1000&lt;30">
-          </label>          <label class="cad-transform-command">命令 / 数值<input type="text" data-cad-transform-command autocomplete="off" spellcheck="false" placeholder="CO / M / RO / ST / LEN，Enter 确认"></label></div></div>{% endif %}
-        <p class="ui-canvas-note">交叉不自动连接 · 荷载箭头为显示尺度，请以数值为准</p>
+          </label>          <label class="cad-transform-command">命令 / 數值<input type="text" data-cad-transform-command autocomplete="off" spellcheck="false" placeholder="CO / M / RO / ST / LEN，Enter 確認"></label></div></div>{% endif %}
+        <p class="ui-canvas-note">交叉不自動連線 · 荷載箭頭為顯示尺度，請以數值為準</p>
       </section>
-      <aside id="workspace-workflow-panel" aria-label="当前阶段与对象">
-        <h2 data-ux-panel-title>现在做什么</h2>
-        <p data-ux-panel-guidance>选择「构件」，点击起点，再点击终点，绘制第一根构件。</p>
+      <aside id="workspace-workflow-panel" aria-label="當前階段與物件">
+        <h2 data-ux-panel-title>現在做什麼</h2>
+        <p data-ux-panel-guidance>選擇「構件」，點選起點，再點選終點，繪製第一根構件。</p>
         <p data-check-recovery-guidance role="status" hidden></p>
-        {% if not bootstrap.read_only %}          <div class="sketch-tool-palette" data-support-palette hidden aria-label="选择支座形式">
+        {% if not bootstrap.read_only %}          <div class="sketch-tool-palette" data-support-palette hidden aria-label="選擇支座形式">
             <p>支座形式</p>
-            <button type="button" data-support-choice="PINNED" aria-pressed="true"><span class="sketch-support-icon" data-icon-support="pinned" aria-hidden="true">{% include 'shared/support_symbol.html' with kind='pinned' %}</span><span>铰支座</span></button>
-            <button type="button" data-support-choice="ROLLER_Y" aria-pressed="false"><span class="sketch-support-icon" data-icon-support="roller-y" aria-hidden="true">{% include 'shared/support_symbol.html' with kind='roller-y' %}</span><span>滚动支座<br><small>限制竖向移动</small></span></button>
-            <button type="button" data-support-choice="ROLLER_X" aria-pressed="false"><span class="sketch-support-icon" data-icon-support="roller-x" aria-hidden="true">{% include 'shared/support_symbol.html' with kind='roller-x' %}</span><span>滚动支座<br><small>限制水平移动</small></span></button>
+            <button type="button" data-support-choice="PINNED" aria-pressed="true"><span class="sketch-support-icon" data-icon-support="pinned" aria-hidden="true">{% include 'shared/support_symbol.html' with kind='pinned' %}</span><span>鉸支座</span></button>
+            <button type="button" data-support-choice="ROLLER_Y" aria-pressed="false"><span class="sketch-support-icon" data-icon-support="roller-y" aria-hidden="true">{% include 'shared/support_symbol.html' with kind='roller-y' %}</span><span>滾動支座<br><small>限制豎向移動</small></span></button>
+            <button type="button" data-support-choice="ROLLER_X" aria-pressed="false"><span class="sketch-support-icon" data-icon-support="roller-x" aria-hidden="true">{% include 'shared/support_symbol.html' with kind='roller-x' %}</span><span>滾動支座<br><small>限制水平移動</small></span></button>
           </div>
           <div class="sketch-tool-palette" data-load-palette hidden aria-label="集中力工具">
             <p>{% include 'shared/icon.html' with name='load' %} 集中力</p>
-            <small>点击构件节点放置；在右侧输入水平力 Fx 和竖向力 Fy（N）。</small>
+            <small>點選構件節點放置；在右側輸入水平力 Fx 和豎向力 Fy（N）。</small>
           </div>
-          <p data-transform-status role="status" aria-live="polite"></p>          <details class="ux-precision"><summary>精确绘制</summary>
+          <p data-transform-status role="status" aria-live="polite"></p>          <details class="ux-precision"><summary>精確繪製</summary>
 
-          <div class="workspace-dynamic-input" aria-label="构件动态输入">
-            <label>距离 (mm)<input type="number" step="any" min="0" data-cad-distance disabled></label>
+          <div class="workspace-dynamic-input" aria-label="構件動態輸入">
+            <label>距離 (mm)<input type="number" step="any" min="0" data-cad-distance disabled></label>
             <label>角度 (°)<input type="number" step="any" data-cad-angle disabled></label>
           </div>
-          <div class="workspace-relative-input" aria-label="相对坐标">
+          <div class="workspace-relative-input" aria-label="相對座標">
             <label>ΔX (mm)<input type="number" step="any" data-cad-relative-x></label>
             <label>ΔY (mm)<input type="number" step="any" data-cad-relative-y></label>
-            <button type="button" data-cad-relative-place>放置相对点</button>
+            <button type="button" data-cad-relative-place>放置相對點</button>
           </div>
-          <p data-cad-command-help>节点或构件工具中输入绝对、相对或极坐标；构件也可输入距离和角度。Enter 确认，Tab 切换，Esc 取消。</p></details>{% endif %}
+          <p data-cad-command-help>節點或構件工具中輸入絕對、相對或極座標；構件也可輸入距離和角度。Enter 確認，Tab 切換，Esc 取消。</p></details>{% endif %}
         {% if not bootstrap.read_only %}
-        <fieldset data-transform-panel hidden><legend data-transform-title>操作预览</legend>
+        <fieldset data-transform-panel hidden><legend data-transform-title>操作預覽</legend>
           <div data-transform-translate hidden><label>ΔX (mm)<input type="number" step="any" data-transform-dx></label><label>ΔY (mm)<input type="number" step="any" data-transform-dy></label></div>
           <div data-transform-rotate hidden><label>角度 (°)<input type="number" step="any" data-transform-angle></label></div>
-          <p data-transform-attachments></p><label data-transform-ack-label hidden><input type="checkbox" data-transform-ack>已了解附件随节点移动，方向和数值不变</label>
-          <button type="button" data-transform-preview-button hidden>预览</button>
-          <button type="button" data-transform-apply>应用</button><button type="button" data-transform-cancel>取消</button>
+          <p data-transform-attachments></p><label data-transform-ack-label hidden><input type="checkbox" data-transform-ack>已瞭解附件隨節點移動，方向和數值不變</label>
+          <button type="button" data-transform-preview-button hidden>預覽</button>
+          <button type="button" data-transform-apply>應用</button><button type="button" data-transform-cancel>取消</button>
         </fieldset>{% endif %}
-        <section id="workspace-properties-panel" aria-label="对象属性"><p>选择对象后可在这里查看属性。</p></section>
+        <section id="workspace-properties-panel" aria-label="物件屬性"><p>選擇物件後可在這裡檢視屬性。</p></section>
         {% if not bootstrap.read_only %}<fieldset class="workspace-member-properties">
-            <legend>新构件属性</legend>
-            {% if not bootstrap.materials or not bootstrap.sections %}<p data-member-prerequisite>绘制前，请通过「管理材料与截面」准备并选择材料与截面，再点击起点与终点。</p>{% endif %}
+            <legend>新構件屬性</legend>
+            {% if not bootstrap.materials or not bootstrap.sections %}<p data-member-prerequisite>繪製前，請透過「管理材料與截面」準備並選擇材料與截面，再點選起點與終點。</p>{% endif %}
             <label>材料
               <select data-member-material>
-                {% for material in bootstrap.materials %}<option value="{{ material.id }}">{{ material.name }}</option>{% empty %}<option value="">请先创建材料</option>{% endfor %}
+                {% for material in bootstrap.materials %}<option value="{{ material.id }}">{{ material.name }}</option>{% empty %}<option value="">請先建立材料</option>{% endfor %}
               </select>
             </label>
             <label>截面
               <select data-member-section>
-                {% for section in bootstrap.sections %}<option value="{{ section.id }}">{{ section.name }}</option>{% empty %}<option value="">请先创建截面</option>{% endfor %}
+                {% for section in bootstrap.sections %}<option value="{{ section.id }}">{{ section.name }}</option>{% empty %}<option value="">請先建立截面</option>{% endfor %}
               </select>
             </label>
           </fieldset>{% endif %}
-        {% if not bootstrap.read_only %}<button type="button" class="ux-material-link" id="issa-manage-library-inline">材料与截面管理</button>{% endif %}
-        <button class="ui-primary" id="workspace-model-check" type="button"{% if bootstrap.read_only %} disabled{% endif %}>{% include 'shared/icon.html' with name='check' %}检查模型</button>
+        {% if not bootstrap.read_only %}<button type="button" class="ux-material-link" id="issa-manage-library-inline">材料與截面管理</button>{% endif %}
+        <button class="ui-primary" id="workspace-model-check" type="button"{% if bootstrap.read_only %} disabled{% endif %}>{% include 'shared/icon.html' with name='check' %}檢查模型</button>
         <section id="workspace-check-issues" aria-live="polite"></section>
         <div class="ux-legacy-progress" hidden>
         <ol id="workspace-workflow-steps">
           <li data-workflow-step="model">① 建模</li><li data-workflow-step="analysis">② 分析</li><li data-workflow-step="understanding">③ 理解</li>
         </ol>
         </div>
-        <section class="ui-analysis-assumptions"><h3>分析范围</h3><p>将使用当前草稿模型。当前为二维桁架、轴向构件与节点集中力假定；分析完成不等于工程安全合格。独立部署不会在服务器保存模型。</p></section><p data-ux-analyze-context>将分析当前草稿模型。</p>
+        <section class="ui-analysis-assumptions"><h3>分析範圍</h3><p>將使用當前草稿模型。當前為二維桁架、軸向構件與節點集中力假定；分析完成不等於工程安全合格。獨立部署不會在伺服器儲存模型。</p></section><p data-ux-analyze-context>將分析當前草稿模型。</p>
         <p data-ux-analyze-status role="status" aria-live="polite"></p>
-        <button class="ui-primary" id="workspace-analyze" type="button"{% if bootstrap.read_only %} disabled{% endif %}>开始分析</button>
+        <button class="ui-primary" id="workspace-analyze" type="button"{% if bootstrap.read_only %} disabled{% endif %}>開始分析</button>
         <button type="button" data-ux-back-to-build>返回建模</button>
-        <section id="workspace-results" aria-label="分析结果"></section>
-        <section class="ui-results-empty"><h2>尚未选定分析记录</h2><p>请在「总结」选择本次会话中的分析，或回到建模下载并分析；刷新页面后需重新分析。</p></section>
-        <details id="workspace-engineering-details"><summary>技术数据</summary><section data-engineering-content></section></details>
+        <section id="workspace-results" aria-label="分析結果"></section>
+        <section class="ui-results-empty"><h2>尚未選定分析記錄</h2><p>請在「總結」選擇本次會話中的分析，或回到建模下載並分析；重新整理頁面後需重新分析。</p></section>
+        <details id="workspace-engineering-details"><summary>技術資料</summary><section data-engineering-content></section></details>
       </aside>
     </section>
-    <section id="workspace-report" data-run-selected="false" data-ux-summary-view="report" aria-label="总结">
-      <div class="learning-page-heading"><p class="learning-kicker">证据 → 说明 → 反思</p><h2>总结这次分析</h2></div>
-      <p>选择一次分析，再查看计算依据、填写自己的说明，或稍后反思。</p>
-      <div class="learning-summary-grid"><aside class="learning-run-sidebar"><h3>{% include "shared/icon.html" with name="history" %}分析记录</h3><label for="workspace-run-select">当前分析</label>
-      <select id="workspace-run-select"><option value="">请选择分析记录</option></select>
-      <p data-learning-run-context role="status" aria-live="polite">尚未选定分析记录。</p>{% if bootstrap.read_only %}<p class="learning-notice">当前为只读查看，保留已有学习记录。</p>{% endif %}</aside><div class="learning-summary-main">
-      <nav class="ux-summary-nav" role="tablist" aria-label="总结内容">
-        <button type="button" role="tab" data-ux-summary-target="report" aria-selected="true">{% include "shared/icon.html" with name="book" %}计算依据</button>
-        {% if not bootstrap.read_only %}<button type="button" role="tab" data-ux-summary-target="reasoning" aria-selected="false">{% include "shared/icon.html" with name="member" %}我的设计说明</button>{% endif %}
-        <button type="button" role="tab" data-ux-summary-target="reflection" aria-selected="false">{% include "shared/icon.html" with name="reflect" %}反思（可选）</button>
-        <button type="button" role="tab" data-ux-summary-target="history" aria-selected="false">{% include "shared/icon.html" with name="history" %}历史记录</button>
+    <section id="workspace-report" data-run-selected="false" data-ux-summary-view="report" aria-label="總結">
+      <div class="learning-page-heading"><p class="learning-kicker">證據 → 說明 → 反思</p><h2>總結這次分析</h2></div>
+      <p>選擇一次分析，再檢視計算依據、填寫自己的說明，或稍後反思。</p>
+      <div class="learning-summary-grid"><aside class="learning-run-sidebar"><h3>{% include "shared/icon.html" with name="history" %}分析記錄</h3><label for="workspace-run-select">當前分析</label>
+      <select id="workspace-run-select"><option value="">請選擇分析記錄</option></select>
+      <p data-learning-run-context role="status" aria-live="polite">尚未選定分析記錄。</p>{% if bootstrap.read_only %}<p class="learning-notice">當前為只讀檢視，保留已有學習記錄。</p>{% endif %}</aside><div class="learning-summary-main">
+      <nav class="ux-summary-nav" role="tablist" aria-label="總結內容">
+        <button type="button" role="tab" data-ux-summary-target="report" aria-selected="true">{% include "shared/icon.html" with name="book" %}計算依據</button>
+        {% if not bootstrap.read_only %}<button type="button" role="tab" data-ux-summary-target="reasoning" aria-selected="false">{% include "shared/icon.html" with name="member" %}我的設計說明</button>{% endif %}
+        <button type="button" role="tab" data-ux-summary-target="reflection" aria-selected="false">{% include "shared/icon.html" with name="reflect" %}反思（可選）</button>
+        <button type="button" role="tab" data-ux-summary-target="history" aria-selected="false">{% include "shared/icon.html" with name="history" %}歷史記錄</button>
       </nav>
-      <p data-ux-summary-empty>请先选择一次分析。</p>
-      <button id="workspace-report-open" type="button" disabled>查看计算依据</button>
+      <p data-ux-summary-empty>請先選擇一次分析。</p>
+      <button id="workspace-report-open" type="button" disabled>檢視計算依據</button>
       <section id="workspace-report-view" aria-live="polite"></section>
-      {% if not bootstrap.read_only %}<section id="workspace-report-reasoning" aria-label="我的设计说明"></section>{% endif %}
-      <section id="workspace-reflection" aria-label="反思（可选）"></section>
-      <section id="workspace-history" aria-label="本次会话分析记录"></section></div></div>
+      {% if not bootstrap.read_only %}<section id="workspace-report-reasoning" aria-label="我的設計說明"></section>{% endif %}
+      <section id="workspace-reflection" aria-label="反思（可選）"></section>
+      <section id="workspace-history" aria-label="本次會話分析記錄"></section></div></div>
     </section>
-    <footer id="workspace-status-bar" role="status" aria-label="建模状态" aria-live="polite" aria-atomic="false">
-      {% if not bootstrap.read_only %}<div class="workspace-drafting-status" role="toolbar" aria-label="绘图辅助">
-        <button type="button" data-cad-grid-visible aria-pressed="true">{% include 'shared/icon.html' with name='grid' %}<span>网格</span></button>
-        <button type="button" data-cad-snap aria-pressed="true">{% include 'shared/icon.html' with name='snap' %}<span>网格吸附 · 1 mm</span></button>
-        <button type="button" data-cad-object-snap aria-pressed="true">{% include 'shared/icon.html' with name='snap' %}<span>物件捕捉 · 节点/交点</span></button>
-        <button type="button" data-cad-ortho aria-pressed="false">{% include 'shared/icon.html' with name='ortho' %}<span>正交 · 仅水平/竖直</span></button>
-        <button type="button" data-cad-tracking aria-pressed="true">{% include 'shared/icon.html' with name='track' %}<span>追踪</span></button>
-        <button type="button" data-cad-dynamic-input aria-pressed="true">{% include 'shared/icon.html' with name='dynamic' %}<span>动态输入</span></button>
-        <button type="button" data-cad-undo disabled>{% include 'shared/icon.html' with name='undo' %}<span>撤销</span></button>
+    <footer id="workspace-status-bar" role="status" aria-label="建模狀態" aria-live="polite" aria-atomic="false">
+      {% if not bootstrap.read_only %}<div class="workspace-drafting-status" role="toolbar" aria-label="繪圖輔助">
+        <button type="button" data-cad-grid-visible aria-pressed="true">{% include 'shared/icon.html' with name='grid' %}<span>網格</span></button>
+        <button type="button" data-cad-snap aria-pressed="true">{% include 'shared/icon.html' with name='snap' %}<span>網格吸附 · 1 mm</span></button>
+        <button type="button" data-cad-object-snap aria-pressed="true">{% include 'shared/icon.html' with name='snap' %}<span>物件捕捉 · 節點/交點</span></button>
+        <button type="button" data-cad-ortho aria-pressed="false">{% include 'shared/icon.html' with name='ortho' %}<span>正交 · 僅水平/豎直</span></button>
+        <button type="button" data-cad-tracking aria-pressed="true">{% include 'shared/icon.html' with name='track' %}<span>追蹤</span></button>
+        <button type="button" data-cad-dynamic-input aria-pressed="true">{% include 'shared/icon.html' with name='dynamic' %}<span>動態輸入</span></button>
+        <button type="button" data-cad-undo disabled>{% include 'shared/icon.html' with name='undo' %}<span>撤銷</span></button>
         <button type="button" data-cad-redo disabled>{% include 'shared/icon.html' with name='redo' %}<span>重做</span></button>
       </div>{% endif %}
       <span id="workspace-pointer-x">X: —</span><span id="workspace-pointer-y">Y: —</span><span id="workspace-delta-length">ΔL: —</span><span id="workspace-angle">Angle: —</span>
-      <span id="workspace-snap-indicator">ORTHO: 关 · SNAP: 开 · 捕捉: 无</span>
-      <span class="visually-hidden" id="workspace-save-status">未保存修改：无</span><span id="workspace-draft-version">当前草稿 v{{ bootstrap.draft.version }}</span>
+      <span id="workspace-snap-indicator">ORTHO: 關 · SNAP: 開 · 捕捉: 無</span>
+      <span class="visually-hidden" id="workspace-save-status">未儲存修改：無</span><span id="workspace-draft-version">當前草稿 v{{ bootstrap.draft.version }}</span>
     </footer>
     <section id="workspace-error" hidden aria-live="polite"></section>
-    {% if phase2c_review %}<small class="ui-review-marker">Phase 2C 私人展示环境 · 保存分析与学习记录／独立数据库</small>{% elif phase2b2_review %}<small class="ui-review-marker">Phase 2B-2 私人展示环境 · 保存分析／独立数据库</small>{% elif phase2b1_review %}<small class="ui-review-marker">Phase 2B-1 私人展示环境 · 真实后端／独立数据库</small>{% endif %}
+    {% if phase2c_review %}<small class="ui-review-marker">Phase 2C 私人展示環境 · 儲存分析與學習記錄／獨立資料庫</small>{% elif phase2b2_review %}<small class="ui-review-marker">Phase 2B-2 私人展示環境 · 儲存分析／獨立資料庫</small>{% elif phase2b1_review %}<small class="ui-review-marker">Phase 2B-1 私人展示環境 · 真實後端／獨立資料庫</small>{% endif %}
   </main>
   {{ bootstrap|json_script:"workspace-bootstrap" }}
   <script type="module">
@@ -382,7 +382,7 @@
       onStart: () => { if (epoch === selectedRunEpoch) renderReflectionView({ status: "DRAFT", original_reasoning: "", unexpected_results: "", next_iteration_intent: "" }); },
       onSave: async (fields) => { if (epoch !== selectedRunEpoch) return; try { const saved = await reflectionWorkspace.saveReflection(fields); if (epoch !== selectedRunEpoch || !saved) return; renderReflectionView(saved); errorPanel.hidden = true; } catch (error) { if (epoch === selectedRunEpoch) showError(error); } },
       onComplete: async () => { if (epoch !== selectedRunEpoch) return; try { const completed = await reflectionWorkspace.completeReflection(); if (epoch !== selectedRunEpoch || !completed) return; renderReflectionView(completed); errorPanel.hidden = true; } catch (error) { if (epoch === selectedRunEpoch) showError(error); } },
-      onSkip: () => { if (epoch !== selectedRunEpoch) return; reflectionRoot.replaceChildren(); const note = document.createElement("p"); note.textContent = "已跳过反思，之后仍可继续编辑或分析。"; reflectionRoot.append(note); },
+      onSkip: () => { if (epoch !== selectedRunEpoch) return; reflectionRoot.replaceChildren(); const note = document.createElement("p"); note.textContent = "已跳過反思，之後仍可繼續編輯或分析。"; reflectionRoot.append(note); },
     }); };
     renderReflectionView(null);
     const resultsRoot = document.getElementById("workspace-results");
@@ -407,8 +407,8 @@
         for (const note of document.querySelectorAll('[data-teaching-context],[data-learning-visible-context]')) { note.textContent = teachingContextText(context); if(note.hasAttribute('data-learning-visible-context'))note.dataset.historical=String(Boolean(context.historical)); }
         const notice = resultsRoot.querySelector('[data-result-context]');
         if (notice) notice.textContent = context.historical
-          ? (currentState.dirty ? "模型已有未保存修改；以下证据仍属于所选分析，不代表当前草稿。" : "这份分析结果对应较早的模型版本，不能代表当前草稿。请重新分析当前模型，才能得到当前结果。")
-          : "分析已完成，对应当前模型版本。";
+          ? (currentState.dirty ? "模型已有未儲存修改；以下證據仍屬於所選分析，不代表當前草稿。" : "這份分析結果對應較早的模型版本，不能代表當前草稿。請重新分析當前模型，才能得到當前結果。")
+          : "分析已完成，對應當前模型版本。";
       }
       for (const item of resultsRoot.querySelectorAll("[data-teaching-focused]")) item.removeAttribute("data-teaching-focused");
       if (!selectedTeachingView || !canLinkCanvas(selectedTeachingView, teachingContext(currentState))) {
@@ -430,7 +430,7 @@
       const runNumber=[...runContext.state().runs].sort((a,b)=>a.analysis_run_id-b.analysis_run_id).findIndex(run=>run.analysis_run_id===id)+1;
       attachAnalysisVisualization(resultsRoot,visualizationMount,{runNumber,onTechnical:()=>{
         const details=document.getElementById('workspace-engineering-details');details.open=true;
-        const content=details.querySelector('[data-engineering-content]');if(!content.textContent)content.textContent='仍可在结论的结构视图展开完整保存数值。';
+        const content=details.querySelector('[data-engineering-content]');if(!content.textContent)content.textContent='仍可在結論的結構檢視展開完整儲存數值。';
       }});
     };
     const renderSelectedRun = (payload, epoch) => {
@@ -454,14 +454,14 @@
       const previous = canvasController.getState();
       if (previous.resultOverlay) canvasController.replaceState({ ...previous, resultOverlay: null });
       if (!payload) return;
-      if (payload.status !== "SUCCESS") { const note = document.createElement("p"); note.textContent = "这次分析未完成，没有可展示的结果。请检查模型后重试。"; resultsRoot.append(note); return; }
+      if (payload.status !== "SUCCESS") { const note = document.createElement("p"); note.textContent = "這次分析未完成，沒有可展示的結果。請檢查模型後重試。"; resultsRoot.append(note); return; }
       const runId = payload.metadata.analysis_run_id;
       const current = canvasController.getState();
       const snapshot = payload.report?.report?.geometry_connectivity || {};
       const labels = createStudentLabelResolver(snapshot);
       const runNumber = [...runContext.state().runs].sort((left, right) => left.analysis_run_id - right.analysis_run_id).findIndex(run => run.analysis_run_id === runId) + 1;
       selectedTeachingView = buildTeachingView({ payload, runNumber, workspace: teachingContext(current) });
-      if (!selectedTeachingView.available) { attachVisualization();resultVisualization?.useTeachingView(selectedTeachingView,epoch);const note = document.createElement("p"); note.textContent = "这次分析的证据暂不可用，请重新选择分析记录后重试。"; resultsRoot.append(note);restorePresentation(); return; }
+      if (!selectedTeachingView.available) { attachVisualization();resultVisualization?.useTeachingView(selectedTeachingView,epoch);const note = document.createElement("p"); note.textContent = "這次分析的證據暫不可用，請重新選擇分析記錄後重試。"; resultsRoot.append(note);restorePresentation(); return; }
       selectedRunReady = true;
       const openReflection = () => { if (epoch !== selectedRunEpoch) return; studentShell.selectStage("summary"); reportRoot.querySelector('[data-ux-summary-target="reflection"]').click(); };
       const view = showLevelOne(selectedTeachingView);
@@ -473,14 +473,14 @@
       renderEngineeringDetails(document.querySelector("[data-engineering-content]"), showEngineeringDetails(payload.data.result_json), view.stale, snapshot, selectedTeachingView.labels);
       attachVisualization();resultVisualization?.useTeachingView(selectedTeachingView,epoch);
       restorePresentation();
-      const overlay = Object.fromEntries(Object.entries(view.overlay).map(([key, memberState]) => [key, { state: memberState, label: memberState === "TENSION" ? "受拉" : memberState === "COMPRESSION" ? "受压" : memberState === "MIXED" ? "混合状态" : "近似零力", color: memberState === "TENSION" ? "#b91c1c" : memberState === "COMPRESSION" ? "#1d4ed8" : memberState === "MIXED" ? "#7c3aed" : "#6b7280", dash: memberState === "TENSION" ? "none" : memberState === "COMPRESSION" ? "10 5" : memberState === "MIXED" ? "14 5 3 5" : "2 4" }]));
+      const overlay = Object.fromEntries(Object.entries(view.overlay).map(([key, memberState]) => [key, { state: memberState, label: memberState === "TENSION" ? "受拉" : memberState === "COMPRESSION" ? "受壓" : memberState === "MIXED" ? "混合狀態" : "近似零力", color: memberState === "TENSION" ? "#b91c1c" : memberState === "COMPRESSION" ? "#1d4ed8" : memberState === "MIXED" ? "#7c3aed" : "#6b7280", dash: memberState === "TENSION" ? "none" : memberState === "COMPRESSION" ? "10 5" : memberState === "MIXED" ? "14 5 3 5" : "2 4" }]));
       // Painting result colors must not notify Draft-selection focus subscribers.
       canvasController.replaceState({ ...current, resultOverlay: overlay }, false);
       renderReport(reportView, payload.report, { runNumber });
       reasoningWorkspace?.render(runId, payload.reasoning);
       reflectionWorkspace.useReflection(runId, payload.reflection, epoch);
       renderReflectionView(payload.reflection);
-      if (discardedReflectionNotice) { const note = document.createElement("p"); note.textContent = "已切换分析记录；反思内容不会带入此记录，切换不会自动保存。若已提交保存，请返回上一记录确认结果。"; reflectionRoot.append(note); discardedReflectionNotice = false; }
+      if (discardedReflectionNotice) { const note = document.createElement("p"); note.textContent = "已切換分析記錄；反思內容不會帶入此記錄，切換不會自動儲存。若已提交儲存，請返回上一記錄確認結果。"; reflectionRoot.append(note); discardedReflectionNotice = false; }
       errorPanel.hidden = true;
     };
     const runContext = createRunContext({ projectId:bootstrap.project.id, urls: { visualizationTemplate:bootstrap.urls.visualization_template, runs: bootstrap.urls.analysis_runs, resultTemplate: bootstrap.urls.result_template, comparisonTemplate: bootstrap.urls.comparison_template, explanationTemplate: bootstrap.urls.explanation_template, reportTemplate: bootstrap.urls.report_template, reasoningTemplate: bootstrap.urls.reasoning_template, reflectionTemplate: bootstrap.urls.reflection_template }, select: reportSelect, editable: !bootstrap.read_only, onSelect: renderSelectedRun, onVisualization:event=>{
@@ -500,12 +500,12 @@
     reportSelect.addEventListener("change", async () => { try { if (!reportSelect.value) { resultsRoot.replaceChildren(); reportView.replaceChildren(); document.getElementById("workspace-report-reasoning")?.replaceChildren(); reflectionRoot.replaceChildren(); } await runContext.selectRun(reportSelect.value ? Number(reportSelect.value) : null); } catch (error) { showError(error); } });
     reportOpen.addEventListener("click", () => document.getElementById("workspace-report").scrollIntoView({ behavior: "smooth", block: "start" }));
     document.querySelector("[data-ux-back-to-build]")?.addEventListener("click", () => studentShell.selectStage("build"));
-    runContext.refreshRuns().then((runs) => { if (runs !== null && !runs.some((run) => run.status === "SUCCESS")) reportView.textContent = "还没有可用的计算书资料。请先完成一次成功分析。"; }).catch(showError);
+    runContext.refreshRuns().then((runs) => { if (runs !== null && !runs.some((run) => run.status === "SUCCESS")) reportView.textContent = "還沒有可用的計算書資料。請先完成一次成功分析。"; }).catch(showError);
     document.getElementById("workspace-analyze").addEventListener("click", async () => {
       const status = document.querySelector("[data-ux-analyze-status]");
       const button = document.getElementById("workspace-analyze");
       const current = canvasController.getState();
-      if (current.dirty) { status.textContent = "请先保存模型，再开始分析。"; return; }
+      if (current.dirty) { status.textContent = "請先儲存模型，再開始分析。"; return; }
       const epoch = selectedRunEpoch;
       let refreshing = false;
       status.textContent = `正在分析草稿 v${current.draftVersion}…`; button.disabled = true;
@@ -517,7 +517,7 @@
         if (refreshed === null) return;
         status.textContent = "分析已完成。"; studentShell.selectStage("understanding"); errorPanel.hidden = true;
       }
-      catch (error) { if (refreshing || epoch === selectedRunEpoch) { status.textContent = "模型暂时无法完成分析。请检查连接、支座和荷载，也可以返回建模。"; showError(error); } }
+      catch (error) { if (refreshing || epoch === selectedRunEpoch) { status.textContent = "模型暫時無法完成分析。請檢查連線、支座和荷載，也可以返回建模。"; showError(error); } }
       finally { button.disabled = false; }
     });
     document.getElementById("workspace-save").addEventListener("click", () => {
@@ -525,8 +525,8 @@
       downloadDraft();
       const next = applyWorkspaceSaveSuccess(current, { draft_version: current.draftVersion }, current.draft);
       canvasController.replaceState({ ...next, resultOverlay: null, analysisResult: null });
-      document.getElementById("workspace-save-status").textContent = "已下载模型文件；此页面不会持久保存到服务器。";
-      studentShell.setSaveState("模型已下载");
+      document.getElementById("workspace-save-status").textContent = "已下載模型檔案；此頁面不會持久儲存到伺服器。";
+      studentShell.setSaveState("模型已下載");
     });
     const recoveryGuidance = document.querySelector("[data-check-recovery-guidance]");
     function recoverCheckIssue(issue, presentation) {
@@ -546,20 +546,20 @@
     }
     document.getElementById("workspace-model-check").addEventListener("click", async () => {
       const current = canvasController.getState();
-      if (current.dirty) { showError({ code: "UNSAVED_DRAFT", message: "本地修改尚未保存，服务器无法检查这些修改。" }); return; }
+      if (current.dirty) { showError({ code: "UNSAVED_DRAFT", message: "本地修改尚未儲存，伺服器無法檢查這些修改。" }); return; }
       try {
         const result = await workflow.checkModel(current.draftVersion, current.draft); errorPanel.hidden = true; issuePanel.replaceChildren(); recoveryGuidance.hidden = true;
-        if (result.ok) { issuePanel.textContent = "模型检查通过，可以直接进行分析。"; return; }
+        if (result.ok) { issuePanel.textContent = "模型檢查透過，可以直接進行分析。"; return; }
         const grouped = groupDraftCheckIssues(current.draft, result.issues || []);
         if (grouped.objects.length) {
           const summary = document.createElement("section"); summary.dataset.incompleteCheckSummary = "";
-          const title = document.createElement("h3"); title.textContent = `发现 ${grouped.objects.length} 个未完成物件`; summary.append(title);
+          const title = document.createElement("h3"); title.textContent = `發現 ${grouped.objects.length} 個未完成物件`; summary.append(title);
           const counts = new Map();
           for (const object of grouped.objects) counts.set(object.kind, (counts.get(object.kind) || 0) + 1);
-          const kindNames = { PHYSICAL_MEMBER: "构件", CONNECTION: "连接", SUPPORT: "支座", NODE_LOAD: "荷载" };
-          const breakdown = document.createElement("p"); breakdown.textContent = [...counts].map(([kind, count]) => `${count} 个${kindNames[kind]}`).join(" · "); summary.append(breakdown);
-          const explanation = document.createElement("p"); explanation.textContent = "无真实位置的物件不会显示；有真实位置的部分仍可能显示，但缺漏补齐前不能分析。"; summary.append(explanation);
-          const resolve = document.createElement("button"); resolve.type = "button"; resolve.textContent = "处理未完成物件";
+          const kindNames = { PHYSICAL_MEMBER: "構件", CONNECTION: "連線", SUPPORT: "支座", NODE_LOAD: "荷載" };
+          const breakdown = document.createElement("p"); breakdown.textContent = [...counts].map(([kind, count]) => `${count} 個${kindNames[kind]}`).join(" · "); summary.append(breakdown);
+          const explanation = document.createElement("p"); explanation.textContent = "無真實位置的物件不會顯示；有真實位置的部分仍可能顯示，但缺漏補齊前不能分析。"; summary.append(explanation);
+          const resolve = document.createElement("button"); resolve.type = "button"; resolve.textContent = "處理未完成物件";
           resolve.addEventListener("click", () => { studentShell.selectStage("build"); document.querySelector("[data-incomplete-inventory]").open = true; document.querySelector("[data-incomplete-inventory]").scrollIntoView({ block: "nearest" }); }); summary.append(resolve);
           issuePanel.append(summary);
           for (const object of grouped.objects) {
@@ -580,7 +580,7 @@
           const objectName = issue.physical_object ? createStudentLabelResolver(current.draft).label(issue.physical_object.kind, issue.physical_object.client_key) : null;
           const title = document.createElement("h3"); title.textContent = objectName ? `${objectName}：${presentation.title}` : presentation.title;
           const message = document.createElement("p"); message.textContent = presentation.explanation;
-          const next = document.createElement("p"); next.textContent = "下一步：回到建模，检查连接、支座和荷载，再保存并重新检查。";
+          const next = document.createElement("p"); next.textContent = "下一步：回到建模，檢查連線、支座和荷載，再儲存並重新檢查。";
           card.append(title, message, next);
           if (presentation.actionLabel) {
             const recover = document.createElement("button"); recover.type = "button"; recover.textContent = presentation.actionLabel;
@@ -588,7 +588,7 @@
           }
           const target = focusWorkspaceIssue(canvasController.getState(), issue);
           if (target !== canvasController.getState() && canvas.querySelector(`[data-client-key="${CSS.escape(target.focusedObject.clientKey)}"]`)) {
-            const locate = document.createElement("button"); locate.type = "button"; locate.textContent = "在画布中查看";
+            const locate = document.createElement("button"); locate.type = "button"; locate.textContent = "在畫布中檢視";
             locate.addEventListener("click", () => { studentShell.selectStage("build"); canvasController.replaceState(focusWorkspaceIssue(canvasController.getState(), issue)); });
             card.append(locate);
           }

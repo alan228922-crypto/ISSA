@@ -35,7 +35,7 @@ def test_copy_group_paste_repeat_undo_save(public_page,width,height):
     p,_,_=public_page;p.set_viewport_size({'width':width,'height':height})
     member(p,(200,-100),(400,-100));member(p,(400,-100),(400,-250))
     select_members(p,[(300,-100),(400,-175)])
-    p.locator('[data-cad-copy]').click();expect(p.locator('[data-transform-status]')).to_contain_text('不包含支座和荷载')
+    p.locator('[data-cad-copy]').click();expect(p.locator('[data-transform-status]')).to_contain_text('不包含支座和荷載')
     p.locator('[data-cad-paste]').click();expect(p.locator('[data-object-kind="PhysicalMember"]')).to_have_count(2)
     shot(p,f'paste-{width}-preview');apply_preview(p);expect(p.locator('[data-object-kind="PhysicalMember"]')).to_have_count(4)
     expect(p.locator('[data-object-kind="PhysicalMember"][data-selected="true"]')).to_have_count(2)
@@ -59,13 +59,13 @@ def test_numeric_move_preview_cancel_and_identity(public_page,width,height):
 
 
 def test_move_shared_node_is_blocked(public_page):
-    p,_,_=public_page;member(p,(200,-100),(400,-100));member(p,(400,-100),(400,-250));select_members(p,[(300,-100)]);expect(p.locator('[data-cad-move]')).to_be_enabled(timeout=1000);p.locator('[data-cad-move]').click();expect(p.locator('[data-transform-status]')).to_contain_text('相邻');expect(p.locator('[data-transform-panel]')).to_be_hidden();shot(p,'move-shared-blocked')
+    p,_,_=public_page;member(p,(200,-100),(400,-100));member(p,(400,-100),(400,-250));select_members(p,[(300,-100)]);expect(p.locator('[data-cad-move]')).to_be_enabled(timeout=1000);p.locator('[data-cad-move]').click();expect(p.locator('[data-transform-status]')).to_contain_text('相鄰');expect(p.locator('[data-transform-panel]')).to_be_hidden();shot(p,'move-shared-blocked')
 
 
 def test_move_drag_attachment_notice_and_pan(public_page):
     from tests.browser.test_cad_core_drawing import client_point
     p,_,_=public_page;member(p,(200,-100),(400,-100));p.locator('[data-workspace-tool="SUPPORT"]').click();move_world(p,200,-100,click=True);p.locator('[data-workspace-tool="LOAD"]').click();move_world(p,400,-100,click=True);p.locator('[data-property-fy]').fill('-20');p.locator('[data-property-fy]').press('Tab');original=save_reload(p)
-    select_members(p,[(300,-100)]);expect(p.locator('[data-cad-move]')).to_be_enabled(timeout=1000);p.locator('[data-cad-move]').click();expect(p.locator('[data-transform-attachments]')).to_contain_text('支座 1，荷载 1');p.locator('[data-transform-ack]').check()
+    select_members(p,[(300,-100)]);expect(p.locator('[data-cad-move]')).to_be_enabled(timeout=1000);p.locator('[data-cad-move]').click();expect(p.locator('[data-transform-attachments]')).to_contain_text('支座 1，荷載 1');p.locator('[data-transform-ack]').check()
     a=client_point(p,300,-100);b=client_point(p,310.5,-120.25);p.mouse.move(a['x'],a['y']);p.mouse.down();p.mouse.move(b['x'],b['y'],steps=4);shot(p,'move-drag-preview');p.mouse.up();shot(p,'move-drag-committed');expect(p.locator('[data-transform-panel]')).to_be_hidden()
     saved=save_reload(p)
     for n,old in zip(saved['nodes'],original['nodes']):assert (n['x_mm'],n['y_mm'])==pytest.approx((old['x_mm']+10.5,old['y_mm']-20.25),abs=1e-5)  # Browser pointer/CTM round-trip, numeric command is tested at exact precision.
@@ -110,7 +110,7 @@ def test_keyboard_clipboard_scope_cancel_and_transform_pipeline(public_page):
 def test_transform_invalid_values_acknowledgement_and_pointer_cancel(public_page):
     from tests.browser.test_cad_core_drawing import client_point
     p,_,_=public_page;member(p,(200,-100),(400,-100));p.locator('[data-workspace-tool="SUPPORT"]').click();move_world(p,200,-100,click=True);select_members(p,[(300,-100)]);before=p.locator('[data-object-kind="GeometryNode"] circle').evaluate_all('(els)=>els.map(e=>[e.getAttribute("cx"),e.getAttribute("cy")])')
-    p.locator('[data-cad-rotate]').click();p.locator('[data-transform-angle]').fill('90');apply_preview(p);expect(p.locator('[data-transform-status]')).to_contain_text('请先确认');assert p.locator('[data-object-kind="GeometryNode"] circle').evaluate_all('(els)=>els.map(e=>[e.getAttribute("cx"),e.getAttribute("cy")])')==before
+    p.locator('[data-cad-rotate]').click();p.locator('[data-transform-angle]').fill('90');apply_preview(p);expect(p.locator('[data-transform-status]')).to_contain_text('請先確認');assert p.locator('[data-object-kind="GeometryNode"] circle').evaluate_all('(els)=>els.map(e=>[e.getAttribute("cx"),e.getAttribute("cy")])')==before
     p.locator('[data-transform-angle]').fill('');expect(p.locator('[data-transform-apply]')).to_be_disabled();p.keyboard.press('Escape')
     p.locator('[data-cad-move]').click();p.locator('[data-transform-ack]').check();a=client_point(p,300,-100);b=client_point(p,310,-110);p.mouse.move(a['x'],a['y']);p.mouse.down();p.mouse.move(b['x'],b['y']);p.locator('#workspace-canvas').dispatch_event('pointercancel');p.mouse.up();expect(p.locator('[data-transform-panel]')).to_be_hidden();assert p.locator('[data-object-kind="GeometryNode"] circle').evaluate_all('(els)=>els.map(e=>[e.getAttribute("cx"),e.getAttribute("cy")])')==before
     p.locator('[data-cad-copy]').click();p.locator('[data-cad-paste]').click();apply_preview(p);saved=save_reload(p);assert len(saved['supports'])==1 and len(saved['nodes'])==4
@@ -129,17 +129,17 @@ def test_transform_historical_run_isolation_and_public_analyze(public_page):
     p.locator('[data-ux-stage-target="build"]').click();select_members(p,[(300,-50),(500,-50),(400,-100)])
     p.locator('[data-cad-move]').click();p.locator('[data-transform-ack]').check();p.locator('[data-transform-dx]').fill('10');p.locator('[data-transform-dy]').fill('-20');apply_preview(p);save_reload(p);assert check(p)['ok'];b=analyze(p);assert b!=a
     assert p.context.request.get(base+'/explanation/').json()==historical
-    p.locator('[data-ux-stage-target="summary"]').click();p.locator('#workspace-run-select').select_option(str(a));p.locator('[data-ux-stage-target="understanding"]').click();p.get_by_role('tab',name='为什么',exact=True).click();expect(p.locator('[data-teaching-level="1"]')).to_be_visible();expect(p.locator('[data-cad-transform-toolbar]')).to_be_hidden();shot(p,'historical-results-after-move')
+    p.locator('[data-ux-stage-target="summary"]').click();p.locator('#workspace-run-select').select_option(str(a));p.locator('[data-ux-stage-target="understanding"]').click();p.get_by_role('tab',name='為什麼',exact=True).click();expect(p.locator('[data-teaching-level="1"]')).to_be_visible();expect(p.locator('[data-cad-transform-toolbar]')).to_be_hidden();shot(p,'historical-results-after-move')
 
 
 @pytest.mark.parametrize('operation',['paste','move','rotate'])
 def test_transform_updates_visible_dirty_indicator(public_page,operation):
-    p,_,_=public_page;member(p,(200,-100),(400,-100));save_reload(p);select_members(p,[(300,-100)]);expect(p.locator('#workspace-save-status')).to_have_text('未保存修改：无')
+    p,_,_=public_page;member(p,(200,-100),(400,-100));save_reload(p);select_members(p,[(300,-100)]);expect(p.locator('#workspace-save-status')).to_have_text('未儲存修改：無')
     if operation=='paste':p.locator('[data-cad-copy]').click();p.locator('[data-cad-paste]').click()
     elif operation=='move':p.locator('[data-cad-move]').click();p.locator('[data-transform-dx]').fill('10');p.locator('[data-transform-dy]').fill('0')
     else:p.locator('[data-cad-rotate]').click();p.locator('[data-transform-angle]').fill('90')
-    apply_preview(p);shot(p,f'dirty-{operation}-applied');expect(p.locator('#workspace-save-status')).to_have_text('未保存修改：有',timeout=1000)
-    p.locator('[data-cad-undo]').click();expect(p.locator('#workspace-save-status')).to_have_text('未保存修改：无');p.locator('[data-cad-redo]').click();expect(p.locator('#workspace-save-status')).to_have_text('未保存修改：有')
+    apply_preview(p);shot(p,f'dirty-{operation}-applied');expect(p.locator('#workspace-save-status')).to_have_text('未儲存修改：有',timeout=1000)
+    p.locator('[data-cad-undo]').click();expect(p.locator('#workspace-save-status')).to_have_text('未儲存修改：無');p.locator('[data-cad-redo]').click();expect(p.locator('#workspace-save-status')).to_have_text('未儲存修改：有')
 
 
 def test_transform_meta_shortcuts_and_input_ime_guards(public_page):

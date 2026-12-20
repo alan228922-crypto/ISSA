@@ -14,12 +14,12 @@ def shared_resources(context):
     project.event.status = 'ACTIVE'
     project.event.save()
     from tests.endpoints.test_event_landing import make_event
-    closed = make_event(name='历史赛事', code='M7-HISTORY')
+    closed = make_event(name='歷史賽事', code='M7-HISTORY')
     closed.status = 'FINISHED_GRACE'
     closed.save()
-    readonly = Project.objects.create(owner_user=owner, event=closed, name='历史模型')
+    readonly = Project.objects.create(owner_user=owner, event=closed, name='歷史模型')
     PhysicalMember.objects.create(project=readonly, client_key='member-4', material=material, section=section)
-    strip = Strip.objects.create(owner_user=owner, material=material, name='条材', width_mm=2, thickness_mm=1)
+    strip = Strip.objects.create(owner_user=owner, material=material, name='條材', width_mm=2, thickness_mm=1)
     section.definition_json['strip_id'] = strip.pk
     section.save()
     return owner, project, material, section, strip, readonly
@@ -45,7 +45,7 @@ def test_direct_mutation_cannot_touch_readonly_referenced_resources(shared_resou
         if operation.startswith('delete'):
             services.delete_resource(actor=owner, resource=material if operation.endswith('material') else section)
         elif operation == 'update_section':
-            services.update_section(actor=owner, section=section, name='新名称', definition=section.definition_json)
+            services.update_section(actor=owner, section=section, name='新名稱', definition=section.definition_json)
         elif operation == 'update_material':
             services.update_material(actor=owner, material=material, fields={'name':'新材料'})
         else:
@@ -61,7 +61,7 @@ def test_active_context_cannot_delete_or_edit_readonly_referenced_resource(share
     obj = material if kind == 'material' else section
     base = f'/projects/{active.pk}/{kind}s/{obj.pk}'
     assert client.post(f'{base}/delete/').status_code == 403
-    fields = {'name':'新名称','E_MPa':'3500','source_type':'MEASURED','width_mm':'3','height_mm':'4','density_g_per_mm3':'0.001'}
+    fields = {'name':'新名稱','E_MPa':'3500','source_type':'MEASURED','width_mm':'3','height_mm':'4','density_g_per_mm3':'0.001'}
     assert client.post(f'{base}/edit/', fields).status_code == 403
     assert resource_state() == before
 

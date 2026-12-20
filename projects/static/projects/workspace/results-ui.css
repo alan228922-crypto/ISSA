@@ -1,4 +1,4 @@
-/* 正式Results呈现：沿用Workspace/SSR token，所有数据与事件保持原来源。 */
+/* 正式Results呈現：沿用Workspace/SSR token，所有資料與事件保持原來源。 */
 #workspace-root[data-ux-stage="understanding"] .workspace-layout:has([data-av01-root]){height:0;min-height:0;flex:1;display:block;overflow:hidden}
 #workspace-root[data-ux-stage="understanding"] .workspace-layout:has([data-av01-root])>#workspace-workflow-panel{height:100%;padding:0;min-height:0;overflow:auto}
 #workspace-root[data-ux-stage="understanding"] #workspace-workflow-panel>:is([data-ux-panel-title],[data-ux-panel-guidance]){display:none}

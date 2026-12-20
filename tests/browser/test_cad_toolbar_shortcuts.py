@@ -10,7 +10,7 @@ from tests.browser.test_cad_transform_tools import select_members
 
 pytestmark = [pytest.mark.browser, pytest.mark.django_db(transaction=True)]
 OUT = Path('.superpowers/sdd/2026-11-09-cad-ux04-kb01/screenshots')
-AIDS = [('grid-visible','F7','GRID','网格'),('snap','F9','GSNAP','网格吸附'),('object-snap','F3','OSNAP','物件捕捉'),('ortho','F8','ORTHO','正交'),('tracking','F11','TRACK','追踪'),('dynamic-input','F12','DYN','动态输入')]
+AIDS = [('grid-visible','F7','GRID','網格'),('snap','F9','GSNAP','網格吸附'),('object-snap','F3','OSNAP','物件捕捉'),('ortho','F8','ORTHO','正交'),('tracking','F11','TRACK','追蹤'),('dynamic-input','F12','DYN','動態輸入')]
 
 
 def svg(p):
@@ -33,8 +33,8 @@ def test_function_keys_use_same_toolbar_actions_and_status(public_page):
         before=button.get_attribute('aria-pressed')
         svg(p).focus();p.keyboard.press(key)
         expect(button).to_have_attribute('aria-pressed','false' if before=='true' else 'true',timeout=1200)
-        status_label={'snap':'SNAP','object-snap':'对象捕捉','ortho':'ORTHO'}.get(suffix,label)
-        expect(p.locator('#workspace-snap-indicator')).to_contain_text(status_label+': '+('关' if before=='true' else '开'))
+        status_label={'snap':'SNAP','object-snap':'物件捕捉','ortho':'ORTHO'}.get(suffix,label)
+        expect(p.locator('#workspace-snap-indicator')).to_contain_text(status_label+': '+('關' if before=='true' else '開'))
         button.click();expect(button).to_have_attribute('aria-pressed',before)
 
 
@@ -72,8 +72,8 @@ def test_save_shortcut_persists_committed_draft_from_text_field(public_page,modi
     field=p.locator('[data-cad-transform-command]');field.fill('unsubmitted text');field.focus()
     with p.expect_response('**/model/save/',timeout=2500) as response:p.keyboard.press(modifier+'+s')
     assert response.value.ok
-    expect(p.locator('[data-ux-save-indicator]')).to_have_text('已保存')
-    expect(p.locator('#workspace-save-status')).to_contain_text('无')
+    expect(p.locator('[data-ux-save-indicator]')).to_have_text('已儲存')
+    expect(p.locator('#workspace-save-status')).to_contain_text('無')
     expect(field).to_be_focused();expect(field).to_have_value('unsubmitted text')
     p.reload();assert points(p)==[[200,-100],[400,-100]]
 
@@ -83,11 +83,11 @@ def test_save_shortcut_does_not_apply_transform_preview(public_page):
     svg(p).focus();p.keyboard.type('M');p.keyboard.press('Enter');p.keyboard.type('100,-50')
     expect(p.locator('[data-transform-preview]')).to_have_count(1)
     pending=[];p.route('**/model/save/',lambda route:pending.append(route))
-    p.keyboard.press('Control+s');expect(p.locator('[data-cad-shortcut-notice]')).to_contain_text('预览不会保存')
+    p.keyboard.press('Control+s');expect(p.locator('[data-cad-shortcut-notice]')).to_contain_text('預覽不會儲存')
     p.wait_for_timeout(50)
     with p.expect_response('**/model/save/') as response:pending[0].continue_()
     assert response.value.ok
-    expect(p.locator('[data-ux-save-indicator]')).to_have_text('已保存')
+    expect(p.locator('[data-ux-save-indicator]')).to_have_text('已儲存')
     expect(p.locator('[data-cad-shortcut-notice]')).not_to_be_visible()
     p.reload();assert points(p)==[[200,-100],[400,-100]]
 
@@ -95,28 +95,28 @@ def test_save_shortcut_does_not_apply_transform_preview(public_page):
 def test_save_shortcut_inflight_and_repeat_only_save_once(public_page):
     p,_,_=public_page;member(p,(200,-100),(400,-100));p.locator('[data-workspace-tool="SELECT"]').click();svg(p).focus()
     pending=[];p.route('**/model/save/',lambda route:pending.append(route))
-    p.keyboard.press('Control+s');expect(p.locator('[data-ux-save-indicator]')).to_have_text('保存中',timeout=1500)
+    p.keyboard.press('Control+s');expect(p.locator('[data-ux-save-indicator]')).to_have_text('儲存中',timeout=1500)
     p.keyboard.press('Meta+s');svg(p).evaluate("el=>el.dispatchEvent(new KeyboardEvent('keydown',{key:'s',ctrlKey:true,repeat:true,bubbles:true,cancelable:true}))")
     p.wait_for_timeout(100);assert len(pending)==1
     with p.expect_response('**/model/save/') as response:pending[0].continue_()
-    assert response.value.ok;expect(p.locator('[data-ux-save-indicator]')).to_have_text('已保存')
+    assert response.value.ok;expect(p.locator('[data-ux-save-indicator]')).to_have_text('已儲存')
     p.keyboard.press('Control+s');p.wait_for_timeout(100);assert len(pending)==1
-    expect(p.locator('[data-cad-shortcut-notice]')).to_contain_text('没有未保存修改')
+    expect(p.locator('[data-cad-shortcut-notice]')).to_contain_text('沒有未儲存修改')
 
 
 @pytest.mark.parametrize('status,code',[(403,'PROJECT_READ_ONLY'),(500,'REQUEST_FAILED')])
 def test_save_shortcut_keeps_original_error_and_dirty_contract(public_page,status,code):
     p,_,_=public_page;member(p,(200,-100),(400,-100));p.locator('[data-workspace-tool="SELECT"]').click();svg(p).focus()
-    p.route('**/model/save/',lambda route:route.fulfill(status=status,json={'ok':False,'error':{'code':code,'message':'测试保存被拒绝','details':{}}}))
+    p.route('**/model/save/',lambda route:route.fulfill(status=status,json={'ok':False,'error':{'code':code,'message':'測試儲存被拒絕','details':{}}}))
     with p.expect_response('**/model/save/',timeout=2500) as response:p.keyboard.press('Control+s')
     assert response.value.status==status
-    expect(p.locator('[data-ux-save-indicator]')).to_have_text('保存失败')
+    expect(p.locator('[data-ux-save-indicator]')).to_have_text('儲存失敗')
     expect(p.locator('#workspace-save-status')).to_contain_text('有')
     expect(p.locator('#workspace-error')).to_be_visible()
     expect(p.locator('#workspace-error')).to_contain_text('下一步')
     p.unroute('**/model/save/');svg(p).focus()
     with p.expect_response('**/model/save/') as response:p.keyboard.press('Control+s')
-    assert response.value.ok;expect(p.locator('[data-ux-save-indicator]')).to_have_text('已保存')
+    assert response.value.ok;expect(p.locator('[data-ux-save-indicator]')).to_have_text('已儲存')
 
 
 @pytest.mark.parametrize('width,height',[(1024,768),(1280,800),(1440,900)])
@@ -124,13 +124,13 @@ def test_tooltip_and_shortcut_help_visible_in_desktop_viewports(public_page,widt
     p,_,_=public_page;p.set_viewport_size({'width':width,'height':height})
     button=p.locator('[data-cad-grid-visible]');button.focus();button.hover()
     tooltip=p.locator('[data-cad-toolbar-tooltip]');expect(tooltip).to_be_visible(timeout=1500)
-    expect(tooltip).to_contain_text('网格');expect(tooltip).to_contain_text('F7');expect(tooltip).to_contain_text('开启')
+    expect(tooltip).to_contain_text('網格');expect(tooltip).to_contain_text('F7');expect(tooltip).to_contain_text('開啟')
     assert tooltip.evaluate("el=>getComputedStyle(el).pointerEvents")=='none'
-    p.keyboard.press('F7');expect(tooltip).to_contain_text('关闭');shot(p,f'tooltip-{width}')
+    p.keyboard.press('F7');expect(tooltip).to_contain_text('關閉');shot(p,f'tooltip-{width}')
     bounds=tooltip.bounding_box();assert bounds['x']>=0 and bounds['y']>=0 and bounds['x']+bounds['width']<=width and bounds['y']+bounds['height']<=height
-    p.locator('[data-cad-shortcuts-open]').click();dialog=p.get_by_role('dialog',name='快捷键说明')
+    p.locator('[data-cad-shortcuts-open]').click();dialog=p.get_by_role('dialog',name='快捷鍵說明')
     expect(dialog).to_be_visible()
-    for group in ['建模命令','几何编辑','绘图辅助','撤销／保存','取消／确认']:expect(dialog.get_by_role('heading',name=group,exact=True)).to_be_visible()
+    for group in ['建模命令','幾何編輯','繪圖輔助','撤銷／儲存','取消／確認']:expect(dialog.get_by_role('heading',name=group,exact=True)).to_be_visible()
     expect(dialog).to_contain_text('GRID');expect(dialog).to_contain_text('Fn');expect(dialog).to_contain_text('Ctrl/Cmd+S');shot(p,f'help-{width}')
     b=dialog.bounding_box();assert b['x']>=0 and b['y']>=0 and b['x']+b['width']<=width and b['y']+b['height']<=height
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -143,11 +143,11 @@ def test_shortcuts_protect_native_fields_composition_and_node_question(public_pa
     field=p.locator('[data-cad-transform-command]');field.fill('native');field.focus()
     for suffix,key,_,_ in AIDS:
         b=p.locator(f'[data-cad-{suffix}]');before=b.get_attribute('aria-pressed');p.keyboard.press(key);expect(b).to_have_attribute('aria-pressed',before)
-    p.keyboard.press('?');expect(field).to_have_value('native?');expect(p.get_by_role('dialog',name='快捷键说明')).not_to_be_visible()
+    p.keyboard.press('?');expect(field).to_have_value('native?');expect(p.get_by_role('dialog',name='快捷鍵說明')).not_to_be_visible()
     field.dispatch_event('compositionstart');field.evaluate("el=>el.dispatchEvent(new KeyboardEvent('keydown',{key:'s',ctrlKey:true,isComposing:true,bubbles:true,cancelable:true}))")
     field.evaluate("el=>el.dispatchEvent(new KeyboardEvent('keydown',{key:'F11',isComposing:true,bubbles:true,cancelable:true}))")
     expect(p.locator('[data-cad-tracking]')).to_have_attribute('aria-pressed','true');expect(field).to_have_value('native?');field.dispatch_event('compositionend')
-    p.locator('[data-workspace-tool="NODE"]').click();p.keyboard.press('?');expect(p.locator('[data-cad-command-input]')).to_have_value('?');expect(p.get_by_role('dialog',name='快捷键说明')).not_to_be_visible()
+    p.locator('[data-workspace-tool="NODE"]').click();p.keyboard.press('?');expect(p.locator('[data-cad-command-input]')).to_have_value('?');expect(p.get_by_role('dialog',name='快捷鍵說明')).not_to_be_visible()
     p.keyboard.press('Escape');p.keyboard.type('120,350');p.keyboard.press('Enter');assert points(p)==[[120,350]]
 
 
@@ -161,7 +161,7 @@ def test_shortcuts_do_not_edit_results_or_readonly_workspace(public_page):
     expect(p.locator('#workspace-save')).to_be_disabled()
     db_read(lambda:CompetitionEvent.objects.filter(pk=project.event_id).update(status='FINISHED_GRACE'));p.reload();expect(p.locator('#workspace-save')).to_be_disabled()
     svg(p).focus();handled=svg(p).evaluate("el=>{const e=new KeyboardEvent('keydown',{key:'s',metaKey:true,bubbles:true,cancelable:true});el.dispatchEvent(e);return e.defaultPrevented}");assert not handled
-    p.locator('[data-cad-shortcuts-open]').click();expect(p.get_by_role('dialog',name='快捷键说明')).to_be_visible()
+    p.locator('[data-cad-shortcuts-open]').click();expect(p.get_by_role('dialog',name='快捷鍵說明')).to_be_visible()
 
 
 def test_save_shortcut_uses_real_version_conflict_guard(public_page):
@@ -172,15 +172,15 @@ def test_save_shortcut_uses_real_version_conflict_guard(public_page):
     svg(p).focus()
     with p.expect_response('**/model/save/') as stale:p.keyboard.press('Control+s')
     assert stale.value.status==409 and stale.value.json()['error']['code']=='STALE_DRAFT'
-    expect(p.locator('[data-ux-save-indicator]')).to_have_text('保存失败');expect(p.locator('#workspace-save-status')).to_contain_text('有')
-    expect(p.locator('#workspace-error')).to_contain_text('版本已发生变化');p.reload();assert points(p)==[[120,350]];other.close()
+    expect(p.locator('[data-ux-save-indicator]')).to_have_text('儲存失敗');expect(p.locator('#workspace-save-status')).to_contain_text('有')
+    expect(p.locator('#workspace-error')).to_contain_text('版本已發生變化');p.reload();assert points(p)==[[120,350]];other.close()
 
 
 def test_save_completion_does_not_leave_a_false_saving_notice(public_page):
     p,_,_=public_page;member(p,(200,-100),(400,-100));p.locator('[data-workspace-tool="SELECT"]').click();svg(p).focus()
     with p.expect_response('**/model/save/'):p.keyboard.press('Control+s')
-    expect(p.locator('[data-ux-save-indicator]')).to_have_text('已保存')
-    expect(p.locator('[data-cad-shortcut-notice]')).not_to_contain_text('正在保存')
+    expect(p.locator('[data-ux-save-indicator]')).to_have_text('已儲存')
+    expect(p.locator('[data-cad-shortcut-notice]')).not_to_contain_text('正在儲存')
 
 
 def test_save_inflight_stage_roundtrip_cannot_enable_second_write(public_page):
@@ -190,7 +190,7 @@ def test_save_inflight_stage_roundtrip_cannot_enable_second_write(public_page):
     p.locator('[data-ux-stage-target="understanding"]').click();p.locator('[data-ux-stage-target="build"]').click()
     expect(p.locator('#workspace-save')).to_be_disabled();svg(p).focus();p.keyboard.press('Control+s');p.wait_for_timeout(50);assert len(pending)==1
     with p.expect_response('**/model/save/'):pending[0].continue_()
-    expect(p.locator('[data-ux-save-indicator]')).to_have_text('已保存');expect(p.locator('#workspace-save')).to_be_enabled()
+    expect(p.locator('[data-ux-save-indicator]')).to_have_text('已儲存');expect(p.locator('#workspace-save')).to_be_enabled()
 
 
 def test_composition_guards_apply_on_canvas_and_repeats_do_not_toggle(public_page):
@@ -222,14 +222,14 @@ def test_non_workspace_does_not_consume_browser_save(public_page):
 
 def test_clean_save_advisory_clears_after_new_edit(public_page):
     p,_,_=public_page;svg(p).focus();p.keyboard.press('Control+s')
-    expect(p.locator('[data-cad-shortcut-notice]')).to_contain_text('没有未保存修改')
+    expect(p.locator('[data-cad-shortcut-notice]')).to_contain_text('沒有未儲存修改')
     p.locator('[data-workspace-tool="NODE"]').click();p.keyboard.type('120,350');p.keyboard.press('Enter')
     expect(p.locator('#workspace-save-status')).to_contain_text('有');expect(p.locator('[data-cad-shortcut-notice]')).not_to_be_visible()
 
 
 def test_pending_save_advisory_clears_after_cancel(public_page):
     p,_,_=public_page;p.locator('[data-workspace-tool="NODE"]').click();p.keyboard.press('Control+s')
-    expect(p.locator('[data-cad-shortcut-notice]')).to_contain_text('预览不会保存')
+    expect(p.locator('[data-cad-shortcut-notice]')).to_contain_text('預覽不會儲存')
     p.keyboard.press('Escape');expect(p.locator('[data-cad-shortcut-notice]')).not_to_be_visible()
 
 
@@ -243,7 +243,7 @@ def test_status_feedback_preserves_existing_canvas_edge_hit(public_page,width,he
     info=p.evaluate("([x,y])=>({point:{x,y},hit:document.elementFromPoint(x,y)?.outerHTML.slice(0,250),canvas:document.querySelector('#workspace-canvas').getBoundingClientRect().toJSON(),footer:document.querySelector('#workspace-status-bar').getBoundingClientRect().toJSON(),isCanvas:document.querySelector('#workspace-canvas').contains(document.elementFromPoint(x,y))})",[x,y])
     OUT.mkdir(parents=True,exist_ok=True);(OUT/f'edge-hit-{width}.json').write_text(json.dumps(info,ensure_ascii=False,indent=2));shot(p,f'footer-edge-{width}')
     assert info['isCanvas'],info
-    p.mouse.click(x,y,button='right');expect(p.locator('[data-cad-context-menu]').get_by_role('menuitem',name='适合视窗',exact=True)).to_be_visible()
+    p.mouse.click(x,y,button='right');expect(p.locator('[data-cad-context-menu]').get_by_role('menuitem',name='適合視窗',exact=True)).to_be_visible()
 
 
 @pytest.mark.parametrize('modifier',['Control','Meta'])
@@ -251,8 +251,8 @@ def test_save_shortcut_with_initial_and_unfocused_workspace_body(public_page,mod
     p,_,_=public_page;p.reload();assert p.evaluate('document.activeElement.tagName')=='BODY'
     p.evaluate("window.addEventListener('keydown',e=>{if(e.key==='s'&&(e.ctrlKey||e.metaKey))window.bodySaveEvent=e},true)")
     p.keyboard.press(modifier+'+s');assert p.evaluate('window.bodySaveEvent.defaultPrevented') is True
-    expect(p.locator('[data-cad-shortcut-notice]')).to_contain_text('没有未保存修改')
+    expect(p.locator('[data-cad-shortcut-notice]')).to_contain_text('沒有未儲存修改')
     p.locator('[data-workspace-tool="NODE"]').click();p.keyboard.type('120,350');p.keyboard.press('Enter');svg(p).evaluate('el=>el.blur()')
     assert p.evaluate('document.activeElement.tagName')=='BODY'
     with p.expect_response('**/model/save/') as response:p.keyboard.press(modifier+'+s')
-    assert response.value.ok;expect(p.locator('[data-ux-save-indicator]')).to_have_text('已保存');p.reload();assert points(p)==[[120,350]]
+    assert response.value.ok;expect(p.locator('[data-ux-save-indicator]')).to_have_text('已儲存');p.reload();assert points(p)==[[120,350]]

@@ -30,7 +30,7 @@ The error response includes the safe details `analysis_run_id` and `analysis_sta
 
 ## 1. Goal and user story
 
-After a successful Analyze, a student can open **计算书资料** and:
+After a successful Analyze, a student can open **計算書資料** and:
 
 1. identify exactly which `AnalysisRun` and model revision the material represents;
 2. inspect the frozen assumptions, physical model, inputs, and authoritative results;
@@ -222,6 +222,6 @@ First POC V1 is **POC V1 FRONTEND CONTRACT COMPLETE — MANUAL PRODUCT ACCEPTANC
 
 ## 11. Product reconciliation verification（2026-09-21）
 
-Report Workspace 已统一到一个明确 Run 选择器。选择某个 `analysis_run_id` 时，Result、Compare、Explain、Report、owner Reasoning 与 Reflection 均从该同一 Run 恢复；失败 Run 只显示安全状态，不回退到其他或最新 Run。Analyze 成功后，新 Run 无需 reload 即进入列表并被明确选中。
+Report Workspace 已統一到一個明確 Run 選擇器。選擇某個 `analysis_run_id` 時，Result、Compare、Explain、Report、owner Reasoning 與 Reflection 均從該同一 Run 恢復；失敗 Run 只顯示安全狀態，不回退到其他或最新 Run。Analyze 成功後，新 Run 無需 reload 即進入列表並被明確選中。
 
-两次 Run 的 Reasoning / Reflection 隔离、旧 Run stale 呈现、报告 provenance 与 no-latest 行为均有端点和真实浏览器证据。1024px 报告表格会在所属面板内换行，不造成页面横向溢出。Euler / Stability 自动报告仍为 `UNAVAILABLE`，所有 §8–§9 开放项保持不变。
+兩次 Run 的 Reasoning / Reflection 隔離、舊 Run stale 呈現、報告 provenance 與 no-latest 行為均有端點和真實瀏覽器證據。1024px 報告表格會在所屬面板內換行，不造成頁面橫向溢位。Euler / Stability 自動報告仍為 `UNAVAILABLE`，所有 §8–§9 開放項保持不變。

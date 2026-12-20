@@ -45,7 +45,7 @@ def rectangle_properties(rectangle: Rectangle) -> SectionProperties:
 
 def _overlaps(a: Rectangle, b: Rectangle) -> bool:
     # 分離軸測試僅判斷兩矩形是否有正面積交集，不做 union/subtraction。
-    # 使用相對中心，避免不必要的絕對座標消去。四個局部軸即足以判定矩形分離。
+    # 使用相對中心，避免不必要的絕對座標消去。四個區域性軸即足以判定矩形分離。
     def axes(r: Rectangle) -> tuple[tuple[float, float], tuple[float, float]]:
         c, s = cos(radians(r.angle_deg)), sin(radians(r.angle_deg))
         return ((c, s), (-s, c))

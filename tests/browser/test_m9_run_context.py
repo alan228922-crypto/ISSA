@@ -19,16 +19,16 @@ def sample_payload(*, state="ZERO_FORCE", comparison=True):
     ]
     member = {"type": "MEMBER_FORCE_STATE", "subject": {"kind": "PHYSICAL_MEMBER", "physical_member_client_key": "member-4"},
               "facts": {"actual_state": state, "segments": segments},
-              "message_zh_CN": {"level_1": "该构件为近似零力构件。", "level_2": "近似零力不表示数学上严格等于 0。", "level_3": "对照各分析段真实轴力。"},
+              "message_zh_CN": {"level_1": "該構件為近似零力構件。", "level_2": "近似零力不表示數學上嚴格等於 0。", "level_3": "對照各分析段真實軸力。"},
               "professional_values": {"segments": deepcopy(segments)}}
     maximum = {"type": "MAXIMUM_DISPLACEMENT", "subject": {"kind": "ANALYSIS_NODE_SET", "analysis_node_ids": ["node:node-2", "node:node-3"]},
                "facts": {"maximum_displacement_mm": 0.5, "tie_tolerance_mm": 1e-9, "candidate_analysis_node_ids": ["node:node-2", "node:node-3"]},
-               "message_zh_CN": {"level_1": "最大位移出现在 node:node-2、node:node-3。", "level_2": "观察该位置和相邻构件的变形关系。", "level_3": "保留 ux、uy 与真实位移大小。"},
+               "message_zh_CN": {"level_1": "最大位移出現在 node:node-2、node:node-3。", "level_2": "觀察該位置和相鄰構件的變形關係。", "level_3": "保留 ux、uy 與真實位移大小。"},
                "professional_values": {"maximum_displacement_mm": 0.5, "candidates": [
                    {"analysis_node_id": "node:node-2", "ux_mm": 0.3, "uy_mm": 0.4, "displacement_mm": 0.5},
                    {"analysis_node_id": "node:node-3", "ux_mm": -0.3, "uy_mm": 0.4, "displacement_mm": 0.5}]}}
     snapshot = {"nodes": [{"id": "node-2", "x_mm": 0, "y_mm": 0, "label": ""}, {"id": "node-3", "x_mm": 100, "y_mm": 0, "label": ""}],
-                "physical_members": [{"id": "member-4", "start_node_id": "node-2", "end_node_id": "node-3", "label": "旧上弦杆"}],
+                "physical_members": [{"id": "member-4", "start_node_id": "node-2", "end_node_id": "node-3", "label": "舊上弦杆"}],
                 "member_joint_incidences": [], "analysis_member_mapping": {"opaque:1": "member-4", "opaque:2": "member-4"}}
     compared = {"schema_version": "comparison-v1", "project_id": 17, "analysis_run_id": 31, "comparison_available": comparison, "reason": None if comparison else "NO_PREDICTION"}
     if comparison:
@@ -66,10 +66,10 @@ def test_selected_run_evidence_never_uses_current_draft(m9_page):
     result = m9_page.evaluate("""async () => {
       const {showLevelOne}=await import('/static/projects/workspace/results.js');
       return showLevelOne({runId:31,runLabel:'第 1 次分析',sourceDraftVersion:4,historical:false,canLinkCanvas:false,
-        comparisonAvailable:true,members:[{key:'member-4',label:'旧上弦杆 · 构件 M4',actualState:'ZERO_FORCE',segments:[]}],
+        comparisonAvailable:true,members:[{key:'member-4',label:'舊上弦杆 · 構件 M4',actualState:'ZERO_FORCE',segments:[]}],
         displacement:{available:false}});
     }""")
-    assert result["members"] == [{"physicalMemberClientKey": "member-4", "displayLabel": "旧上弦杆 · 构件 M4", "state": "ZERO_FORCE"}]
+    assert result["members"] == [{"physicalMemberClientKey": "member-4", "displayLabel": "舊上弦杆 · 構件 M4", "state": "ZERO_FORCE"}]
     assert result["overlay"] == {}
 
 
@@ -81,7 +81,7 @@ def test_product_selection_uses_real_run_package(m9_run, workspace_page):
     page.locator('#workspace-run-select').select_option(str(run.pk))
     page.locator('[data-ux-stage-target="understanding"]').click()
     expect(page.locator('[data-result-conclusion]')).to_be_visible()
-    expect(page.locator('[data-result-conclusion]')).to_contain_text('结论')
+    expect(page.locator('[data-result-conclusion]')).to_contain_text('結論')
     expect(page.locator('[data-teaching-member]')).not_to_have_count(0)
     expect(page.locator('#workspace-canvas [data-result-state="TENSION"]')).not_to_have_count(0)
 
@@ -97,10 +97,10 @@ def test_dirty_product_keeps_evidence_but_disables_both_canvas_links(m9_run, wor
     original = page.locator('[data-result-conclusion] button').first.inner_text()
     page.locator('[data-ux-stage-target="build"]').click()
     page.locator('[data-draft-object-kind="PHYSICAL_MEMBER"]').first.click()
-    page.locator('[data-property-label]').fill('当前未保存的新描述')
+    page.locator('[data-property-label]').fill('當前未儲存的新描述')
     page.locator('[data-property-label]').press('Tab')
     page.locator('[data-ux-stage-target="understanding"]').click()
-    expect(page.locator('[data-result-conclusion]')).to_contain_text('未保存')
+    expect(page.locator('[data-result-conclusion]')).to_contain_text('未儲存')
     expect(page.locator('[data-result-conclusion] button').first).to_have_text(original)
     page.locator('[data-result-conclusion] button').first.click()
     expect(page.locator('[data-teaching-focused]')).to_have_count(0)
@@ -114,7 +114,7 @@ def test_dirty_provenance_remains_visible_in_explain_and_technical(m9_run, works
     page.locator('[data-ux-stage-target="summary"]').click()
     page.locator('#workspace-run-select').select_option(str(run.pk))
     page.locator('[data-ux-stage-target="understanding"]').click()
-    page.get_by_role('tab', name='技术数据', exact=True).click()
+    page.get_by_role('tab', name='技術資料', exact=True).click()
     # Numeric-first Results can expose the tab before the M9 teaching chain finishes.
     # Compare the completed saved tables, never an intermediate empty placeholder.
     expect(page.locator('[data-engineering-content] table')).to_have_count(3)
@@ -124,13 +124,13 @@ def test_dirty_provenance_remains_visible_in_explain_and_technical(m9_run, works
     page.locator('[data-property-label]').fill('Unsaved description, not historical identity')
     page.locator('[data-property-label]').press('Tab')
     page.locator('[data-ux-stage-target="understanding"]').click()
-    page.get_by_role('tab', name='技术数据', exact=True).click()
-    expect(page.locator('[data-engineering-content]')).not_to_contain_text('工程详情对应当前模型版本')
-    expect(page.locator('[data-engineering-content]')).to_contain_text('不代表当前草稿')
+    page.get_by_role('tab', name='技術資料', exact=True).click()
+    expect(page.locator('[data-engineering-content]')).not_to_contain_text('工程詳情對應當前模型版本')
+    expect(page.locator('[data-engineering-content]')).to_contain_text('不代表當前草稿')
     assert page.locator('[data-engineering-content] table').all_text_contents() == original_values
-    page.get_by_role('tab', name='为什么', exact=True).click()
-    page.get_by_text('查看具体数值与来源', exact=True).click()
-    expect(page.locator('[data-teaching-level="3"]')).to_contain_text('历史证据，不代表当前草稿')
+    page.get_by_role('tab', name='為什麼', exact=True).click()
+    page.get_by_text('檢視具體數值與來源', exact=True).click()
+    expect(page.locator('[data-teaching-level="3"]')).to_contain_text('歷史證據，不代表當前草稿')
     expect(page.locator('[data-result-explanation]')).not_to_contain_text('Unsaved description')
 
 
@@ -202,7 +202,7 @@ def test_workspace_operation_completion_preserves_newer_run_selection(m9_run, wo
     else:
         page.wait_for_function("!document.querySelector('#workspace-analyze').disabled")
     expect(page.locator('#workspace-run-select')).to_have_value(str(second.pk))
-    expect(page.locator('[data-ux-current-stage]')).to_have_text('当前：总结')
+    expect(page.locator('[data-ux-current-stage]')).to_have_text('當前：總結')
     expect(page.locator('#workspace-error')).not_to_be_visible()
     if operation == 'save':
         page.locator('[data-ux-stage-target="build"]').click()
@@ -212,7 +212,7 @@ def test_workspace_operation_completion_preserves_newer_run_selection(m9_run, wo
 
 def test_historical_labels_use_selected_snapshot(m9_page):
     view = project_view(m9_page, version=9)
-    assert view["members"][0]["label"] == "旧上弦杆 · 构件 M4"
+    assert view["members"][0]["label"] == "舊上弦杆 · 構件 M4"
     assert view["historical"] is True and view["canLinkCanvas"] is False
 
 
@@ -246,7 +246,7 @@ def test_nonstandard_snapshot_identity_is_not_a_javascript_property(m9_page, ide
     payload["comparison"]["member_comparisons"][0]["physical_member_client_key"] = identity
     view = project_view(m9_page, payload)
     assert view["available"] is True
-    assert view["members"][0]["label"].startswith('旧上弦杆 · 构件 M·')
+    assert view["members"][0]["label"].startswith('舊上弦杆 · 構件 M·')
     assert identity not in view["members"][0]["label"]
 
 

@@ -39,7 +39,7 @@ def open_evidence(workspace_page, owner, project, run):
     page.locator('#workspace-run-select').select_option(str(run.pk))
     page.locator('[data-ux-stage-target="understanding"]').click()
     expect(page.locator('[data-result-conclusion]')).to_be_visible()
-    page.get_by_role('tab', name='为什么', exact=True).click()
+    page.get_by_role('tab', name='為什麼', exact=True).click()
     return page
 
 
@@ -63,7 +63,7 @@ def test_reflection_navigation_never_writes_or_fills_answers(m9_run, workspace_p
     before = db_read(lambda: Reflection.objects.count())
     expect(page.locator('[data-evidence-reflect]')).to_have_count(1)
     page.locator('[data-evidence-reflect]').click()
-    page.get_by_role('button', name='开始反思', exact=True).click()
+    page.get_by_role('button', name='開始反思', exact=True).click()
     assert page.locator('#workspace-reflection textarea').evaluate_all('(fields)=>fields.map(f=>f.value)') == ['', '', '']
     assert posts == []
     assert db_read(lambda: Reflection.objects.count()) == before
@@ -80,7 +80,7 @@ def test_readonly_viewer_cannot_author_reflection(active_m9_run, workspace_page,
     client.force_login(owner)
     assert client.get(f'/projects/{project.pk}/analyses/{run.pk}/data/').status_code == 200
     assert client.post(f'/projects/{project.pk}/analyses/{run.pk}/reflection/',
-                       {'original_reasoning': '仅学生本人可见的草稿内容'}, content_type='application/json').status_code == 201
+                       {'original_reasoning': '僅學生本人可見的草稿內容'}, content_type='application/json').status_code == 201
     viewer = User.objects.create_user('m9-' + role.lower(), role=role)
     if role == 'MANAGER':
         EventMembership.objects.create(user=viewer, event=project.event, membership_type=EventMembership.Type.MANAGER)
@@ -89,7 +89,7 @@ def test_readonly_viewer_cannot_author_reflection(active_m9_run, workspace_page,
     page.locator('[data-evidence-reflect]').click()
     expect(page.locator('#workspace-reflection button')).to_have_count(0)
     expect(page.locator('#workspace-reflection textarea:not(:disabled)')).to_have_count(0)
-    expect(page.locator('#workspace-reflection')).not_to_contain_text('仅学生本人可见的草稿内容')
+    expect(page.locator('#workspace-reflection')).not_to_contain_text('僅學生本人可見的草稿內容')
 
 
 @pytest.mark.parametrize('operation', ['save', 'complete', 'load'])
@@ -141,22 +141,22 @@ def test_partial_save_and_explicit_completion_keep_existing_contract(active_m9_r
     page = open_evidence(workspace_page, owner, project, run)
     expect(page.locator('[data-evidence-reflect]')).to_have_count(1)
     page.locator('[data-evidence-reflect]').click()
-    page.get_by_role('button', name='开始反思', exact=True).click()
+    page.get_by_role('button', name='開始反思', exact=True).click()
     root = page.locator('#workspace-reflection')
-    root.locator('[name="original_reasoning"]').fill('我先观察荷载和支座。')
+    root.locator('[name="original_reasoning"]').fill('我先觀察荷載和支座。')
     with page.expect_response('**/reflection/') as saved:
-        root.get_by_role('button', name='保存草稿', exact=True).click()
+        root.get_by_role('button', name='儲存草稿', exact=True).click()
     assert saved.value.status == 201, saved.value.text()[:1200]
     assert db_read(lambda: Reflection.objects.get(analysis_run_id=run.pk).status) == 'DRAFT'
-    root.locator('[name="unexpected_results"]').fill('两段轴力给了我新的观察依据。')
-    root.locator('[name="next_iteration_intent"]').fill('下一次我想自己观察节点位移。')
+    root.locator('[name="unexpected_results"]').fill('兩段軸力給了我新的觀察依據。')
+    root.locator('[name="next_iteration_intent"]').fill('下一次我想自己觀察節點位移。')
     with page.expect_response('**/reflection/'):
-        root.get_by_role('button', name='保存草稿', exact=True).click()
+        root.get_by_role('button', name='儲存草稿', exact=True).click()
     with page.expect_response('**/reflection/complete/') as completed:
         root.get_by_role('button', name='完成反思', exact=True).click()
     assert completed.value.status == 200
     expect(root.locator('textarea:not(:disabled)')).to_have_count(0)
-    assert db_read(lambda: Reflection.objects.get(analysis_run_id=run.pk).next_iteration_intent) == '下一次我想自己观察节点位移。'
+    assert db_read(lambda: Reflection.objects.get(analysis_run_id=run.pk).next_iteration_intent) == '下一次我想自己觀察節點位移。'
 
 
 def test_unsaved_reflection_text_does_not_cross_public_run_selection(two_active_runs, workspace_page):
@@ -165,11 +165,11 @@ def test_unsaved_reflection_text_does_not_cross_public_run_selection(two_active_
     owner, project, first, second = two_active_runs
     page = open_evidence(workspace_page, owner, project, first)
     page.locator('[data-evidence-reflect]').click()
-    page.get_by_role('button', name='开始反思', exact=True).click()
+    page.get_by_role('button', name='開始反思', exact=True).click()
     page.locator('#workspace-reflection [name="original_reasoning"]').fill('unsaved A only')
     page.locator('#workspace-run-select').select_option(str(second.pk))
-    expect(page.locator('#workspace-reflection')).to_contain_text('不会带入')
-    page.get_by_role('button', name='开始反思', exact=True).click()
+    expect(page.locator('#workspace-reflection')).to_contain_text('不會帶入')
+    page.get_by_role('button', name='開始反思', exact=True).click()
     assert page.locator('#workspace-reflection textarea').evaluate_all('(fields)=>fields.map(f=>f.value)') == ['', '', '']
     assert db_read(lambda: Reflection.objects.filter(analysis_run__project=project).count()) == 0
 
@@ -180,16 +180,16 @@ def test_real_pending_save_finishes_on_a_without_replacing_b(two_active_runs, wo
     owner, project, first, second = two_active_runs
     page = open_evidence(workspace_page, owner, project, first)
     page.locator('[data-evidence-reflect]').click()
-    page.get_by_role('button', name='开始反思', exact=True).click()
+    page.get_by_role('button', name='開始反思', exact=True).click()
     page.locator('#workspace-reflection [name="original_reasoning"]').fill('explicit saved A only')
     held = []
     target = f'**/analyses/{first.pk}/reflection/'
     page.route(target, lambda route: held.append(route) if route.request.method == 'POST' else route.continue_())
     with page.expect_request(lambda request: request.method == 'POST' and request.url.endswith(f'/analyses/{first.pk}/reflection/')):
-        page.get_by_role('button', name='保存草稿', exact=True).click()
+        page.get_by_role('button', name='儲存草稿', exact=True).click()
     page.locator('#workspace-run-select').select_option(str(second.pk))
-    expect(page.get_by_role('button', name='开始反思', exact=True)).to_be_visible()
-    page.get_by_role('button', name='开始反思', exact=True).click()
+    expect(page.get_by_role('button', name='開始反思', exact=True)).to_be_visible()
+    page.get_by_role('button', name='開始反思', exact=True).click()
     page.locator('#workspace-reflection [name="original_reasoning"]').fill('B local text')
     with page.expect_response(lambda response: response.request.method == 'POST' and response.url.endswith(f'/analyses/{first.pk}/reflection/')) as response:
         held[0].continue_()

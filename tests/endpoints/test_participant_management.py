@@ -12,7 +12,7 @@ from competitions.models import BulkImportBatch, CompetitionEvent, EventMembersh
 @pytest.fixture
 def management(client, db):
     now = timezone.now()
-    event = CompetitionEvent.objects.create(name='HTTP赛事', event_code='HTTP', competition_date=now.date(),
+    event = CompetitionEvent.objects.create(name='HTTP賽事', event_code='HTTP', competition_date=now.date(),
                                             starts_at=now, ends_at=now + timedelta(days=1))
     actor = User.objects.create_user('manager', role='MANAGER')
     EventMembership.objects.create(user=actor, event=event, membership_type='MANAGER')
@@ -101,7 +101,7 @@ def test_roster_lifecycle_is_readonly_or_denied(management, status, expected):
     assert response.status_code == expected
     if expected == 200:
         html = response.content.decode()
-        assert '只读' in html and '新增队伍' not in html and '加入既有账号' not in html
+        assert '只讀' in html and '新增隊伍' not in html and '加入既有賬號' not in html
     assert client.post(base + '/new/', {'team_number': '1', 'captain_student_id': 'synthetic'}).status_code == 403
     assert not BulkImportBatch.objects.exists()
 
@@ -152,7 +152,7 @@ def test_unknown_exception_has_safe_copy_without_canary_or_traceback(management,
     })
     assert response.status_code == 500
     html = response.content.decode()
-    assert '请' in html and canary not in html and 'Traceback' not in html
+    assert '請' in html and canary not in html and 'Traceback' not in html
     assert canary not in caplog.text and not BulkImportBatch.objects.exists()
 
 
@@ -174,7 +174,7 @@ def test_known_service_error_is_safe_in_public_page(management, monkeypatch, cap
     })
     assert response.status_code == 403
     html = response.content.decode()
-    assert '请' in html and code not in html and 'SYNTHETIC-SECRET' not in html
+    assert '請' in html and code not in html and 'SYNTHETIC-SECRET' not in html
     assert 'Traceback' not in caplog.text and 'SYNTHETIC-SECRET' not in caplog.text
 
 
@@ -186,7 +186,7 @@ def test_noop_confirm_clearly_says_no_repeat_mutation(management):
     response = client.post(base + '/join/', {'username': target.username, 'same_team_verified': 'on'})
     ref = re.search(r'name="preview_ref" value="([a-z0-9]{32})"', response.content.decode()).group(1)
     result = client.post(base + '/confirm/', {'operation': 'JOIN_EXISTING', 'preview_ref': ref}, follow=True)
-    assert result.status_code == 200 and '未重复变更' in result.content.decode()
+    assert result.status_code == 200 and '未重複變更' in result.content.decode()
     assert BulkImportBatch.objects.get().operation_details_json['outcome'] == 'NOOP'
 
 
@@ -204,7 +204,7 @@ def test_csv_render_failure_never_discloses_preview_or_debug_context(management,
     html = response.content.decode()
     for forbidden in ('Traceback', 'preview_ref', 'SYNTHETIC-RENDER-EXCEPTION', 'SYNTHETIC-SECRET'):
         assert forbidden not in html
-    assert '请' in html
+    assert '請' in html
 
 
 def test_csv_handler_multipart_parse_failure_has_safe_copy(management, settings):
@@ -217,4 +217,4 @@ def test_csv_handler_multipart_parse_failure_has_safe_copy(management, settings)
     })
     assert response.status_code == 400
     html = response.content.decode()
-    assert 'Traceback' not in html and 'TooManyFieldsSent' not in html and '请' in html
+    assert 'Traceback' not in html and 'TooManyFieldsSent' not in html and '請' in html

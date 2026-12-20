@@ -15,7 +15,7 @@
 - Scope is exactly P1-01 through P1-05 and P2-01 through P2-02 from the approved closure request.
 - Mechanics changed = NO; do not modify `Truss2DSolver`, idealization, Connection semantics, units, supports, or numerical results.
 - `Intersection != Connection`; transient preview and markers never mutate draft topology.
-- Student-facing default copy is Simplified Chinese; use “预测” and “近似零力”.
+- Student-facing default copy is Simplified Chinese; use “預測” and “近似零力”.
 - Internal client keys remain valid for state, DOM data attributes, and APIs but not primary student copy.
 - Prediction and Reflection remain soft gates.
 - O-001 remains open; do not implement Euler behavior.
@@ -69,7 +69,7 @@
 - Consumes: canonical draft order and existing `selectedObject` state.
 - Produces: `createStudentLabelResolver(draft)` and additive `canvasController.subscribeStateChange(handler)`; result items expose `data-teaching-member` for focus.
 
-- [ ] Add failing browser/module tests for stable labels `节点 N1 / 构件 M1 / 连接 C1 / 支座 S1 / 荷载 L1`, “近似零力”, Chinese “预测”, and the exact stale-result consequence/next action.
+- [ ] Add failing browser/module tests for stable labels `節點 N1 / 構件 M1 / 連線 C1 / 支座 S1 / 荷載 L1`, “近似零力”, Chinese “預測”, and the exact stale-result consequence/next action.
 - [ ] Add a failing MIXED rendering test with two segment evidence rows and the frozen beginner explanation.
 - [ ] Add a failing selection test: canvas member selection focuses/scrolls the corresponding Result, Compare, or Explain item; repeated selection emits no loop.
 - [ ] Implement one stable-order label resolver and use it in renderer, Prediction, Level One, Compare, Explain, and relevant accessibility labels.

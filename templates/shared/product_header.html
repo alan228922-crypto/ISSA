@@ -1,10 +1,10 @@
 {% load static %}{% if not ui_shell %}<link rel="stylesheet" href="{% static 'ui/tokens.css' %}"><link rel="stylesheet" href="{% static 'ui/header.css' %}">{% endif %}
 <header class="product-header issa-header">
-  <a href="/" class="issa-brand" aria-label="ISSA 首页">{% include 'shared/brand_mark.html' %}<span>ISSA</span></a>
-  {% if not bootstrap %}<nav class="issa-header-nav" aria-label="产品导航"><a href="/events/" class="product-home">赛事与项目</a></nav>{% endif %}
+  <a href="/" class="issa-brand" aria-label="ISSA 首頁">{% include 'shared/brand_mark.html' %}<span>ISSA</span></a>
+  {% if not bootstrap %}<nav class="issa-header-nav" aria-label="產品導航"><a href="/events/" class="product-home">賽事與專案</a></nav>{% endif %}
   <div class="product-identity">
-    {% if user.is_authenticated %}<span>当前账号：{% if bootstrap.access %}{{ bootstrap.access.current_user.username }}{% else %}{{ user.username }}{% endif %}</span>{% endif %}
-    {% if bootstrap.access and user.is_authenticated %}<span>赛事：{{ bootstrap.access.event.name }}</span><strong>{% if bootstrap.access.editable %}可编辑（项目所有者）{% elif bootstrap.access.current_user.id == bootstrap.access.owner.id %}只读（项目所有者）{% else %}只读（非项目所有者）{% endif %}</strong>{% endif %}
-    {% if user.is_authenticated %}<a href="{% url 'accounts:password_change' %}">修改密码</a><form method="post" action="{% url 'accounts:logout' %}" class="product-logout" data-ui-form>{% csrf_token %}<button type="submit">退出登录</button></form>    {% elif not bootstrap %}<span>结构分析与学习平台</span>{% endif %}
+    {% if user.is_authenticated %}<span>當前賬號：{% if bootstrap.access %}{{ bootstrap.access.current_user.username }}{% else %}{{ user.username }}{% endif %}</span>{% endif %}
+    {% if bootstrap.access and user.is_authenticated %}<span>賽事：{{ bootstrap.access.event.name }}</span><strong>{% if bootstrap.access.editable %}可編輯（專案所有者）{% elif bootstrap.access.current_user.id == bootstrap.access.owner.id %}只讀（專案所有者）{% else %}只讀（非專案所有者）{% endif %}</strong>{% endif %}
+    {% if user.is_authenticated %}<a href="{% url 'accounts:password_change' %}">修改密碼</a><form method="post" action="{% url 'accounts:logout' %}" class="product-logout" data-ui-form>{% csrf_token %}<button type="submit">退出登入</button></form>    {% elif not bootstrap %}<span>結構分析與學習平臺</span>{% endif %}
   </div>
 </header>

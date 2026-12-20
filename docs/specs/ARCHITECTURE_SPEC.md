@@ -1,8 +1,8 @@
 # ARCHITECTURE_SPEC.md
 
-## 0. 文件狀態
+## 0. 檔案狀態
 
-- 文件角色：平台總體軟體架構規格
+- 檔案角色：平臺總體軟體架構規格
 - 階段：Architecture Baseline / Truss-first P0
 - 狀態：可供後續規格細化與 Codex 實作規劃使用；**不是 production code**
 - 優先原則：最新確認之 Truss-first 決策 > 舊 Frame-first 研究描述
@@ -21,7 +21,7 @@
 
 【Confirmed】
 
-平台為面向結構設計競賽初學者的 **Truss-first Progressive Structural Learning Platform**。P0 核心是：
+平臺為面向結構設計競賽初學者的 **Truss-first Progressive Structural Learning Platform**。P0 核心是：
 
 - 2D Linear Elastic Truss
 - Predict → Analyze → Explain → Compare → Reflect
@@ -44,7 +44,7 @@
 4. 未來可新增 Frame kernel，而不重做 Event/User/Project/Material/Section/Revision/Research 架構。
 5. 不需要 microservice、CQRS、event sourcing、message queue 等 P0 無收益複雜度。
 
-【Confirmed】Presentation 与 Teaching Layer 的用户可见文案默认使用简体中文（zh-CN）；P0 不引入多语言框架。Mechanics machine codes 与程序 identifier 继续使用英文。
+【Confirmed】Presentation 與 Teaching Layer 的使用者可見文案預設使用簡體中文（zh-CN）；P0 不引入多語言框架。Mechanics machine codes 與程式 identifier 繼續使用英文。
 
 ---
 
@@ -236,7 +236,7 @@ P0 採下列粗粒度 Django apps；不採「一個 entity 一個 app」。
 
 【Recommended, conditional P0】
 
-只在研究資料留存真的啟用時建立。只保存匿名化 derived metrics，不保存可重建完整學生模型之 raw snapshot。
+只在研究資料留存真的啟用時建立。只儲存匿名化 derived metrics，不儲存可重建完整學生模型之 raw snapshot。
 
 不得成為 Operational Data 的永久備份。
 
@@ -303,13 +303,13 @@ Truss2D 與 Future Frame2D 可共享少量 geometry/numeric utilities，但 mech
 
 【Confirmed】
 
-Physical Layer 表示學生認為自己「做了一根什麼、在哪裡、在哪裡連接」。
+Physical Layer 表示學生認為自己「做了一根什麼、在哪裡、在哪裡連線」。
 
 核心概念：
 
 - GeometryNode：幾何定位點
 - PhysicalMember：實體連續構件
-- Connection：明確的結構連接意圖
+- Connection：明確的結構連線意圖
 - Section / Material assignment
 - Support
 - NodeLoad
@@ -325,7 +325,7 @@ PhysicalMember A ───────
                     ╳
 PhysicalMember B     │
 
-幾何相交 ≠ 結構連接
+幾何相交 ≠ 結構連線
 ```
 
 只有顯式 Connection 才可在 Idealization 中產生共用 analysis node。
@@ -345,10 +345,10 @@ P0 Idealizer 可以只實作目前 Truss 所需的最小拆分規則，但 persi
 Idealizer 負責：
 
 1. 讀取 immutable physical snapshot。
-2. 驗證 Physical → Analysis 映射前提。
+2. 驗證 Physical → Analysis 對映前提。
 3. 根據明確 Connection 將 physical geometry 轉為 analysis topology。
 4. resolve Material / Section 到數值 properties。
-5. 將 Support / NodeLoad 映射到 analysis node。
+5. 將 Support / NodeLoad 對映到 analysis node。
 6. 產生 `TrussModel`。
 7. 保留 physical entity → analysis entity mapping，供結果回映 UI。
 
@@ -577,7 +577,7 @@ YYYYMMDD + two-digit team number
 
 首次登入後強制修改密碼。
 
-只保存 password hash；不保存 plaintext；管理員不能查看現有密碼。
+只儲存 password hash；不儲存 plaintext；管理員不能檢視現有密碼。
 
 ### 12.1 Bulk Provisioning
 
@@ -607,7 +607,7 @@ Audit record
 
 > all-or-nothing，不部分建立。
 
-Preview 階段可顯示帳號與來源欄位，但完成建立後不得提供「查看目前密碼」。
+Preview 階段可顯示帳號與來源欄位，但完成建立後不得提供「檢視目前密碼」。
 
 ---
 
@@ -615,7 +615,7 @@ Preview 階段可顯示帳號與來源欄位，但完成建立後不得提供「
 
 【Recommended】
 
-P0 不採 SPA，不導入 DRF 作為必要前提。
+P0 不採 SPA，不匯入 DRF 作為必要前提。
 
 ### 普通 Django Form / Page
 
@@ -680,7 +680,7 @@ Mechanics error 不包含 UI 教學策略。
 
 把 code + context 轉成 beginner-facing message，例如：
 
-> 「模型可能存在剛體移動或機構，請檢查支座是否提供足夠約束，以及杆件是否真的在節點連接。」
+> 「模型可能存在剛體移動或機構，請檢查支座是否提供足夠約束，以及杆件是否真的在節點連線。」
 
 必須保留原 error code 供測試、稽核與 research metrics。
 
@@ -733,7 +733,7 @@ Purge 後：
 - Reflection
 - Report
 
-新增而非污染 Truss kernel：
+新增而非汙染 Truss kernel：
 
 ```text
 physical snapshot
@@ -801,7 +801,7 @@ Euler effective length factor `K` 的正式規則尚未核定。
 
 在核定前：
 
-- 可以在 stability contract 中保留 `K` 參數位置。
+- 可以在 stability contract 中保留 `K` 引數位置。
 - 不得把 UI 預設、自動推斷與風險分級寫死。
 - Euler production-ready gate 必須等待老師/Mechanics Reviewer 確認。
 
@@ -830,7 +830,7 @@ Euler effective length factor `K` 的正式規則尚未核定。
 
 【Confirmed Resolution】
 
-舊研究文件中的 2D Frame、N/V/M、Fixed、梁與剛架 benchmark 移至 Stage 2。
+舊研究檔案中的 2D Frame、N/V/M、Fixed、梁與剛架 benchmark 移至 Stage 2。
 
 P0 Research 只使用 Truss-compatible 技術與概念指標。
 
@@ -844,7 +844,7 @@ Purge 後只保留匿名化 derived metrics，不保留 raw model snapshot。
 
 【Resolved】
 
-`MASTER_SPEC.md v1.0` 已建立並完成 reconciliation。本文件若日後與 MASTER_SPEC 衝突，仍不得自行融合；必須新增 conflict record。
+`MASTER_SPEC.md v1.0` 已建立並完成 reconciliation。本檔案若日後與 MASTER_SPEC 衝突，仍不得自行融合；必須新增 conflict record。
 
 ---
 

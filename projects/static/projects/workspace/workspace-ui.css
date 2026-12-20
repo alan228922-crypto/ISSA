@@ -1,4 +1,4 @@
-/* Workspace呈现层；与SSR共享tokens/controls，Results与总结另阶段接入。 */
+/* Workspace呈現層；與SSR共享tokens/controls，Results與總結另階段接入。 */
 body.issa-workspace { color:var(--text); background:var(--bg); font:14px/1.6 var(--sans); }
 .issa-workspace .ui-icon { width:20px; height:20px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; vertical-align:middle; pointer-events:none; }
 .issa-workspace:has(#workspace-root:is([data-ux-stage="build"],[data-ux-stage="check"],[data-ux-stage="prediction"],[data-ux-stage="analyze"],[data-ux-stage="understanding"])) { height:100dvh; display:flex; flex-direction:column; overflow:hidden; }

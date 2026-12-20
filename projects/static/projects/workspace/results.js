@@ -5,11 +5,11 @@ import { normalizeApiError } from "./errors.js";
 import { createStudentLabelResolver } from "./labels.js";
 import { bindTabKeys } from "./student-shell.js";
 
-const STATE_LABELS = Object.freeze({ TENSION: "受拉", COMPRESSION: "受压", ZERO: "近似零力", ZERO_FORCE: "近似零力", MIXED: "不同分析段的受力状态不同" });
-const COMPARISON_LABELS = Object.freeze({ MATCH: "和预测一致", MISMATCH: "和预测不同", UNSURE: "之前选择“不确定”", NOT_COMPARABLE: "不能用单一类别直接对照" });
+const STATE_LABELS = Object.freeze({ TENSION: "受拉", COMPRESSION: "受壓", ZERO: "近似零力", ZERO_FORCE: "近似零力", MIXED: "不同分析段的受力狀態不同" });
+const COMPARISON_LABELS = Object.freeze({ MATCH: "和預測一致", MISMATCH: "和預測不同", UNSURE: "之前選擇“不確定”", NOT_COMPARABLE: "不能用單一類別直接對照" });
 
 export function showComparison(comparison) {
-  if (!comparison?.comparison_available) return Object.freeze({ reason: "NO_PREDICTION", text: "这次没有保存预测，因此暂时无法比较。" });
+  if (!comparison?.comparison_available) return Object.freeze({ reason: "NO_PREDICTION", text: "這次沒有儲存預測，因此暫時無法比較。" });
   return (comparison.member_comparisons || []).map((item) => Object.freeze({ clientKey: item.physical_member_client_key, status: item.comparison_status, text: COMPARISON_LABELS[item.comparison_status] || "", actual: item.actual }));
 }
 
@@ -33,11 +33,11 @@ export function showEngineeringDetails(resultJson) {
 
 export function renderEngineeringDetails(root, details, stale = false, snapshot = {}, labels = createStudentLabelResolver(snapshot)) {
   const table = (title, headings, rows) => { const section = document.createElement("section"); const h = document.createElement("h3"); h.textContent = title; section.append(h); const t = document.createElement("table"); const head = document.createElement("tr"); headings.forEach((x) => { const th=document.createElement("th"); th.textContent=x; head.append(th); }); t.append(head); rows.forEach((row) => { const tr=document.createElement("tr"); row.forEach((x) => { const td=document.createElement("td"); td.textContent=x == null ? "—" : String(x); tr.append(td); }); t.append(tr); }); section.append(t); return section; };
-  root.replaceChildren(); const note=document.createElement("p"); note.dataset.teachingContext = ""; note.textContent=stale ? "这份工程数据对应较早的模型版本，不能代表当前草稿。请重新分析当前模型，才能得到当前结果。" : "工程详情对应当前模型版本。"; root.append(note);
-  root.append(table("节点位移",["节点","ux (mm)","uy (mm)"],details.displacements.map((x)=>[labels.analysisNode(x.analysis_node_id),x.ux_mm,x.uy_mm])));
-  root.append(table("支座反力",["节点","Rx (N)","Ry (N)"],details.reactions.map((x)=>[labels.analysisNode(x.analysis_node_id),x.rx_N,x.ry_N])));
-  root.append(table("构件工程数据",["构件","轴力 (N)","应力 (MPa)","质量 (g)"],details.members.map((x)=>[labels.analysisMember(x.physical_member_id,x.analysis_member_id),x.axial_force_N,x.axial_stress_MPa,x.mass_g])));
-  const total=document.createElement("p"); total.textContent=details.total_mass_g === null ? "总质量：—" : `总质量：${details.total_mass_g} g`; root.append(total);
+  root.replaceChildren(); const note=document.createElement("p"); note.dataset.teachingContext = ""; note.textContent=stale ? "這份工程資料對應較早的模型版本，不能代表當前草稿。請重新分析當前模型，才能得到當前結果。" : "工程詳情對應當前模型版本。"; root.append(note);
+  root.append(table("節點位移",["節點","ux (mm)","uy (mm)"],details.displacements.map((x)=>[labels.analysisNode(x.analysis_node_id),x.ux_mm,x.uy_mm])));
+  root.append(table("支座反力",["節點","Rx (N)","Ry (N)"],details.reactions.map((x)=>[labels.analysisNode(x.analysis_node_id),x.rx_N,x.ry_N])));
+  root.append(table("構件工程資料",["構件","軸力 (N)","應力 (MPa)","質量 (g)"],details.members.map((x)=>[labels.analysisMember(x.physical_member_id,x.analysis_member_id),x.axial_force_N,x.axial_stress_MPa,x.mass_g])));
+  const total=document.createElement("p"); total.textContent=details.total_mass_g === null ? "總質量：—" : `總質量：${details.total_mass_g} g`; root.append(total);
 }
 
 function failed(body) {
@@ -58,7 +58,7 @@ export function showLevelOne(view) {
     predictionUsed: view.comparisonAvailable === true,
     comparisonSummary: view.comparisonAvailable ? Object.entries(COMPARISON_LABELS).flatMap(([status, label]) => {
       const count = (view.members || []).filter(member => member.comparisonStatus === status).length;
-      return count ? [`${label} ${count} 项`] : [];
+      return count ? [`${label} ${count} 項`] : [];
     }).join("；") : "",
     maximum: maximum?.available ? {
       maximum_displacement_mm: maximum.maximumMm,
@@ -107,30 +107,30 @@ export function createResultsWorkspace({ urls, post = postJson, get = requestJso
 export function renderLevelOne(root, view, focus = () => {}) {
   root.replaceChildren();
   const conclusion = document.createElement("section"); conclusion.dataset.resultConclusion = ""; conclusion.dataset.resultPanel = "conclusion"; root.append(conclusion);
-  const title = document.createElement("h2"); title.textContent = view.runNumber ? `第 ${view.runNumber} 次分析 · 结论` : "这次分析 · 结论"; conclusion.append(title);
-  const status = document.createElement("p"); status.dataset.resultContext = ""; status.textContent = view.stale ? "这份分析结果对应较早的模型版本，不能代表当前草稿。请重新分析当前模型，才能得到当前结果。" : "分析已完成，对应当前模型版本。"; conclusion.append(status);
+  const title = document.createElement("h2"); title.textContent = view.runNumber ? `第 ${view.runNumber} 次分析 · 結論` : "這次分析 · 結論"; conclusion.append(title);
+  const status = document.createElement("p"); status.dataset.resultContext = ""; status.textContent = view.stale ? "這份分析結果對應較早的模型版本，不能代表當前草稿。請重新分析當前模型，才能得到當前結果。" : "分析已完成，對應當前模型版本。"; conclusion.append(status);
   const overview=document.createElement("section");overview.dataset.resultOverview="";
-  const overviewTitle=document.createElement("h4");overviewTitle.textContent="本次结论";overview.append(overviewTitle);
-  const contextDetails=document.createElement("details");const contextSummary=document.createElement("summary");contextSummary.textContent="结论说明与构件";contextDetails.append(contextSummary);
+  const overviewTitle=document.createElement("h4");overviewTitle.textContent="本次結論";overview.append(overviewTitle);
+  const contextDetails=document.createElement("details");const contextSummary=document.createElement("summary");contextSummary.textContent="結論說明與構件";contextDetails.append(contextSummary);
   conclusion.append(overview);
-  if (view.comparisonSummary) { const compared = document.createElement("p"); compared.textContent = `构件对照：${view.comparisonSummary}。`; contextDetails.append(compared); }
-  const guidance = document.createElement("p"); guidance.textContent = "值得再看：从荷载位置出发，观察相连构件和支座。这里不推断唯一的传力路径。"; contextDetails.append(guidance);
+  if (view.comparisonSummary) { const compared = document.createElement("p"); compared.textContent = `構件對照：${view.comparisonSummary}。`; contextDetails.append(compared); }
+  const guidance = document.createElement("p"); guidance.textContent = "值得再看：從荷載位置出發，觀察相連構件和支座。這裡不推斷唯一的傳力路徑。"; contextDetails.append(guidance);
   const maximum = document.createElement("p");
   if (view.maximum) {
     const raw = Number(view.maximum.maximum_displacement_mm);
     const rounded = raw !== 0 && Math.abs(raw) < .001 ? formatVisualizationNumber(raw) : raw.toLocaleString("zh-CN", { maximumFractionDigits: 3 });
-    maximum.textContent = `最大位移出现在 ${(view.maximum.displayCandidateLabels || ['节点']).join("、")}，约为 `;
+    maximum.textContent = `最大位移出現在 ${(view.maximum.displayCandidateLabels || ['節點']).join("、")}，約為 `;
     const value = document.createElement("strong"); value.dataset.studentRoundedValue = ""; value.textContent = `${rounded} mm`; maximum.append(value, "。");
-  } else maximum.textContent = "最大位移结论暂不可用。";
+  } else maximum.textContent = "最大位移結論暫不可用。";
   overview.append(maximum);
   const counts = { TENSION: 0, COMPRESSION: 0, ZERO: 0, MIXED: 0 };
   for (const member of view.members) counts[member.state === "ZERO_FORCE" ? "ZERO" : member.state] = (counts[member.state === "ZERO_FORCE" ? "ZERO" : member.state] || 0) + 1;
-  const summary = document.createElement("p"); summary.textContent = `受力状态概览：受拉 ${counts.TENSION}；受压 ${counts.COMPRESSION}；近似零力 ${counts.ZERO}；混合状态 ${counts.MIXED}。`; overview.append(summary);
-  const legend = document.createElement("p"); legend.textContent = "图例：红色实线=受拉；蓝色虚线=受压；灰色点划线=近似零力；紫色分段=混合状态。"; contextDetails.append(legend);
+  const summary = document.createElement("p"); summary.textContent = `受力狀態概覽：受拉 ${counts.TENSION}；受壓 ${counts.COMPRESSION}；近似零力 ${counts.ZERO}；混合狀態 ${counts.MIXED}。`; overview.append(summary);
+  const legend = document.createElement("p"); legend.textContent = "圖例：紅色實線=受拉；藍色虛線=受壓；灰色點劃線=近似零力；紫色分段=混合狀態。"; contextDetails.append(legend);
   for (const member of view.members) {
     const item = document.createElement("button"); item.type = "button";
     item.dataset.teachingMember = member.physicalMemberClientKey;
-    item.textContent = `${member.displayLabel || "构件"}：${STATE_LABELS[member.state]}`;
+    item.textContent = `${member.displayLabel || "構件"}：${STATE_LABELS[member.state]}`;
     item.addEventListener("click", () => focusPhysicalMember(member.physicalMemberClientKey, focus));
     overview.append(item);
   }
@@ -139,7 +139,7 @@ export function renderLevelOne(root, view, focus = () => {}) {
 
 export function renderResultActions(root, { onCompare, onExplain, onTechnical = () => {}, onReport = () => {} }) {
   const actions = document.createElement("div");
-  actions.className = "workspace-result-actions"; actions.setAttribute("role", "tablist"); actions.setAttribute("aria-label", "结果内容");
+  actions.className = "workspace-result-actions"; actions.setAttribute("role", "tablist"); actions.setAttribute("aria-label", "結果內容");
   const select = (name) => {
     root.dataset.uxResultsView = name;
     for (const button of actions.querySelectorAll("button")) {
@@ -148,7 +148,7 @@ export function renderResultActions(root, { onCompare, onExplain, onTechnical = 
       button.tabIndex = selected ? 0 : -1;
     }
   };
-  for (const [name, text, handler] of [["conclusion", "结论", () => {}], ["explain", "为什么", onExplain], ["technical", "技术数据", onTechnical]]) {
+  for (const [name, text, handler] of [["conclusion", "結論", () => {}], ["explain", "為什麼", onExplain], ["technical", "技術資料", onTechnical]]) {
     const button = document.createElement("button");
     button.type = "button"; button.setAttribute("role", "tab"); button.dataset.resultView = name;
     // Retain legacy action hooks without sharing the conclusion panel marker.
@@ -170,18 +170,18 @@ export function renderResultActions(root, { onCompare, onExplain, onTechnical = 
 function appendMemberEvidence(root, item) {
   if (item.actualState === "MIXED") {
     const explanation = document.createElement("p");
-    explanation.textContent = "一根实际构件在分析模型中可能被分成多个分析段，这些分析段的受力状态并不完全相同。";
+    explanation.textContent = "一根實際構件在分析模型中可能被分成多個分析段，這些分析段的受力狀態並不完全相同。";
     root.append(explanation);
   }
   if (item.actualState === "ZERO_FORCE") {
-    const caveat = document.createElement("p"); caveat.textContent = "近似零力是教学分类，不表示轴力数学上严格等于 0。"; root.append(caveat);
+    const caveat = document.createElement("p"); caveat.textContent = "近似零力是教學分類，不表示軸力數學上嚴格等於 0。"; root.append(caveat);
   }
-  const details = document.createElement("details"); const summary = document.createElement("summary"); summary.textContent = "查看全部分析段证据"; details.append(summary);
+  const details = document.createElement("details"); const summary = document.createElement("summary"); summary.textContent = "檢視全部分析段證據"; details.append(summary);
   const list = document.createElement("ul");
   for (const segment of item.segments || []) {
     const evidence = document.createElement("li");
-    const force = Number.isFinite(segment.axial_force_N) ? `，轴力 ${segment.axial_force_N} N` : "";
-    evidence.textContent = `${segment.label}：${STATE_LABELS[segment.teaching_state] || "状态暂不可用"}${force}。`;
+    const force = Number.isFinite(segment.axial_force_N) ? `，軸力 ${segment.axial_force_N} N` : "";
+    evidence.textContent = `${segment.label}：${STATE_LABELS[segment.teaching_state] || "狀態暫不可用"}${force}。`;
     list.append(evidence);
   }
   details.append(list); root.append(details);
@@ -189,20 +189,20 @@ function appendMemberEvidence(root, item) {
 
 function appendReflectionNavigation(root, onReflect) {
   const button = document.createElement("button"); button.type = "button"; button.dataset.evidenceReflect = "";
-  button.textContent = "进入反思"; button.addEventListener("click", onReflect); root.append(button);
+  button.textContent = "進入反思"; button.addEventListener("click", onReflect); root.append(button);
 }
 
 export function teachingContextText(view) {
-  return `${view.runLabel} · 已分析模型草稿 v${view.sourceDraftVersion}${view.historical ? " · 历史证据，不代表当前草稿" : " · 所选分析的数值与来源"}`;
+  return `${view.runLabel} · 已分析模型草稿 v${view.sourceDraftVersion}${view.historical ? " · 歷史證據，不代表當前草稿" : " · 所選分析的數值與來源"}`;
 }
 
 export function renderComparison(root, view, { onFocusMember = () => {}, onReflect = () => {} } = {}) {
   root.replaceChildren();
-  const heading=document.createElement("h2");heading.textContent="我的预测与分析证据";heading.prepend(createUiIcon("check"));root.append(heading);
+  const heading=document.createElement("h2");heading.textContent="我的預測與分析證據";heading.prepend(createUiIcon("check"));root.append(heading);
   if (view.available) { const context = document.createElement("p"); context.dataset.teachingContext = ""; context.textContent = teachingContextText(view); root.append(context); }
   if (!view.available || !view.comparisonAvailable) {
     const note = document.createElement("p");
-    note.textContent = view.available ? "这次没有保存预测，因此暂时无法比较。仍可查看实际结果和说明。" : "这次分析的对照证据暂不可用，请重新选择分析记录。";
+    note.textContent = view.available ? "這次沒有儲存預測，因此暫時無法比較。仍可檢視實際結果和說明。" : "這次分析的對照證據暫不可用，請重新選擇分析記錄。";
     root.append(note);
     return;
   }
@@ -217,31 +217,31 @@ export function renderComparison(root, view, { onFocusMember = () => {}, onRefle
     button.addEventListener("click", () => onFocusMember(item.key));
     section.append(button);
     const states = document.createElement("div");states.className="learning-comparison-pair";
-    for(const text of [`预测：${item.predictedState === "UNSURE" ? "不确定" : STATE_LABELS[item.predictedState]}`,`分析：${STATE_LABELS[item.actualState]}`]){const cell=document.createElement("p");cell.textContent=text;states.append(cell);}section.append(states);
+    for(const text of [`預測：${item.predictedState === "UNSURE" ? "不確定" : STATE_LABELS[item.predictedState]}`,`分析：${STATE_LABELS[item.actualState]}`]){const cell=document.createElement("p");cell.textContent=text;states.append(cell);}section.append(states);
     appendMemberEvidence(section, item);
     root.append(section);
   }
   if (view.hypothesis?.length) {
     const section = document.createElement("section"); section.dataset.studentHypothesis = "";
-    const title = document.createElement("h3"); title.textContent = "学生传力假设";
-    const prompt = document.createElement("p"); prompt.textContent = "这些结果是否支持你的判断？"; section.append(title, prompt);
+    const title = document.createElement("h3"); title.textContent = "學生傳力假設";
+    const prompt = document.createElement("p"); prompt.textContent = "這些結果是否支援你的判斷？"; section.append(title, prompt);
     for (const member of view.hypothesis) { const name = document.createElement("p"); name.textContent = member.label; section.append(name); appendMemberEvidence(section, member); }
     root.append(section);
   }
   const displacement = document.createElement("section");
-  const title = document.createElement("h3"); title.textContent = "最大位移位置对照"; displacement.append(title);
+  const title = document.createElement("h3"); title.textContent = "最大位移位置對照"; displacement.append(title);
   if (!view.displacement?.available) {
-    const note = document.createElement("p"); note.textContent = "这次分析的位移对照证据暂不可用，请重新选择分析记录后重试。"; displacement.append(note);
+    const note = document.createElement("p"); note.textContent = "這次分析的位移對照證據暫不可用，請重新選擇分析記錄後重試。"; displacement.append(note);
   } else {
     const facts = view.displacement;
-    const predicted = document.createElement("p"); predicted.textContent = `预测位置：${facts.predictedLocationLabel}。`; displacement.append(predicted);
-    const magnitude = document.createElement("p"); magnitude.textContent = `实际最大位移：${facts.maximumMm} mm。以下位置均为最大位移候选：`; displacement.append(magnitude);
+    const predicted = document.createElement("p"); predicted.textContent = `預測位置：${facts.predictedLocationLabel}。`; displacement.append(predicted);
+    const magnitude = document.createElement("p"); magnitude.textContent = `實際最大位移：${facts.maximumMm} mm。以下位置均為最大位移候選：`; displacement.append(magnitude);
     const list = document.createElement("ul");
     for (const candidate of facts.candidates) {
       const row = document.createElement("li"); row.dataset.maximumCandidate = ""; row.textContent = candidate.label; list.append(row);
     }
     displacement.append(list);
-    const outcome = document.createElement("p"); outcome.textContent = facts.locationMatch ? "预测位置与最大位移候选位置一致。" : "预测位置与最大位移候选位置不同，可以对照这些位置再观察。"; displacement.append(outcome);
+    const outcome = document.createElement("p"); outcome.textContent = facts.locationMatch ? "預測位置與最大位移候選位置一致。" : "預測位置與最大位移候選位置不同，可以對照這些位置再觀察。"; displacement.append(outcome);
   }
   root.append(displacement);
   appendReflectionNavigation(root, onReflect);
@@ -250,16 +250,16 @@ export function renderComparison(root, view, { onFocusMember = () => {}, onRefle
 export function renderExplanation(root, view, { onFocusMember = () => {}, onReflect = () => {} } = {}) {
   root.replaceChildren();
   const paragraph = (parent, text) => { const p = document.createElement("p"); p.textContent = text; parent.append(p); };
-  if (!view.available) { paragraph(root, "这次分析的证据暂不可用，请重新选择分析记录后重试。"); return; }
-  const heading=document.createElement("h2");heading.textContent="从结论理解工程证据";heading.prepend(createUiIcon("book"));root.append(heading);
+  if (!view.available) { paragraph(root, "這次分析的證據暫不可用，請重新選擇分析記錄後重試。"); return; }
+  const heading=document.createElement("h2");heading.textContent="從結論理解工程證據";heading.prepend(createUiIcon("book"));root.append(heading);
   const visibleContext=document.createElement("p");visibleContext.dataset.learningVisibleContext="";visibleContext.dataset.historical=String(Boolean(view.historical));visibleContext.textContent=teachingContextText(view);root.append(visibleContext);
   const levels = [];
-  for (const [index, title] of ["发生了什么？", "依据是什么？", "具体数值与来源"].entries()) {
+  for (const [index, title] of ["發生了什麼？", "依據是什麼？", "具體數值與來源"].entries()) {
     const level = document.createElement("section"); level.dataset.teachingLevel = String(index + 1);level.dataset.learningStep=String(index+1);
-    const kicker=document.createElement("p");kicker.className="learning-kicker";kicker.textContent=["01 / 结论","02 / 原因","03 / 工程证据"][index];level.append(kicker);
+    const kicker=document.createElement("p");kicker.className="learning-kicker";kicker.textContent=["01 / 結論","02 / 原因","03 / 工程證據"][index];level.append(kicker);
     const heading = document.createElement("h3"); heading.textContent = title; level.append(heading); levels.push(level);
   }
-  paragraph(levels[1], "以下受力状态来自所选分析段的轴力；具体数值可展开查看。");
+  paragraph(levels[1], "以下受力狀態來自所選分析段的軸力；具體數值可展開檢視。");
   const context = document.createElement("p"); context.dataset.teachingContext = ""; context.textContent = teachingContextText(view); levels[2].append(context);
   for (const item of view.explanationBlocks) {
     for (let index = 0; index < levels.length; index += 1) {
@@ -277,7 +277,7 @@ export function renderExplanation(root, view, { onFocusMember = () => {}, onRefl
         const list = document.createElement("ul");
         for (const segment of item.segments) {
           const row = document.createElement("li");
-          row.textContent = `${segment.label}：${STATE_LABELS[segment.teaching_state] || "状态暂不可用"}${index === 2 && Number.isFinite(segment.axial_force_N) ? `，轴力 ${segment.axial_force_N} N` : ""}`;
+          row.textContent = `${segment.label}：${STATE_LABELS[segment.teaching_state] || "狀態暫不可用"}${index === 2 && Number.isFinite(segment.axial_force_N) ? `，軸力 ${segment.axial_force_N} N` : ""}`;
           list.append(row);
         }
         section.append(list);
@@ -295,7 +295,7 @@ export function renderExplanation(root, view, { onFocusMember = () => {}, onRefl
     }
   }
   const professional = document.createElement("details");
-  const summary = document.createElement("summary"); summary.textContent = "查看具体数值与来源";
+  const summary = document.createElement("summary"); summary.textContent = "檢視具體數值與來源";
   professional.append(summary, levels[2]); root.append(levels[0], levels[1], professional);
   appendReflectionNavigation(root, onReflect);
 }
@@ -305,10 +305,10 @@ export function attachAnalysisVisualization(root, element, {runNumber=null,onTec
   let conclusion=root.querySelector('[data-result-panel="conclusion"]');
   if(!conclusion){
     conclusion=document.createElement('section');conclusion.dataset.resultPanel='conclusion';conclusion.dataset.av01PendingConclusion='';
-    const title=document.createElement('h2');title.textContent=runNumber?`第 ${runNumber} 次分析 · 结构视图`:'所选分析 · 结构视图';
-    const notice=document.createElement('p');notice.textContent='图形与数值属于所选分析；教学说明按可用资料显示。';conclusion.append(title,notice);root.append(conclusion);
+    const title=document.createElement('h2');title.textContent=runNumber?`第 ${runNumber} 次分析 · 結構檢視`:'所選分析 · 結構檢視';
+    const notice=document.createElement('p');notice.textContent='圖形與數值屬於所選分析；教學說明按可用資料顯示。';conclusion.append(title,notice);root.append(conclusion);
     if(!root.querySelector('[role="tablist"]')){
-      const unavailable=selector=>{const panel=root.querySelector(selector);panel.replaceChildren();const p=document.createElement('p');p.textContent='这次分析的教学说明暂不可用；仍可在结论查看已保存的工程数值。';panel.append(p);};
+      const unavailable=selector=>{const panel=root.querySelector(selector);panel.replaceChildren();const p=document.createElement('p');p.textContent='這次分析的教學說明暫不可用；仍可在結論檢視已儲存的工程數值。';panel.append(p);};
       renderResultActions(root,{onCompare:()=>unavailable('[data-result-comparison]'),onExplain:()=>unavailable('[data-result-explanation]'),onTechnical});
     }
   }

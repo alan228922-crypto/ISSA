@@ -99,7 +99,7 @@ Only this chain is legal:
 
 `projects.views.analysis_visualization(request, project_id, run_id)` performs authentication, existing Project read authorization/lifecycle checks, exact Run ownership lookup and SUCCESS check. `analysis.visualization.build_visualization_projection(*, run) -> dict` is pure over the saved JSON/linked Revision; it does not authorize or query current Draft resources.
 
-Use the existing not-found/denied behavior for wrong Project, unauthorized, inactive or PURGED access; do not introduce a new permission exception. Non-SUCCESS returns 422 with safe existing analysis-not-success wording. After these checks, a student owner without the existing same-Project/source-draft reveal evidence receives 409 (`VISUALIZATION_REVEAL_REQUIRED`, transport only), with `请先打开这次分析的结果，再重试结构视图。` No numeric graph or result is returned. Manager/Developer remain exempt exactly as in the existing disclosure service. Network/server failures use existing safe error presentation, without exception text.
+Use the existing not-found/denied behavior for wrong Project, unauthorized, inactive or PURGED access; do not introduce a new permission exception. Non-SUCCESS returns 422 with safe existing analysis-not-success wording. After these checks, a student owner without the existing same-Project/source-draft reveal evidence receives 409 (`VISUALIZATION_REVEAL_REQUIRED`, transport only), with `請先開啟這次分析的結果，再重試結構檢視。` No numeric graph or result is returned. Manager/Developer remain exempt exactly as in the existing disclosure service. Network/server failures use existing safe error presentation, without exception text.
 
 A successful HTTP 200 response may contain READY/PARTIAL/UNAVAILABLE projection. Missing historical data is not a failed analysis. Internal reason enums are transport-only and are mapped to fixed safe text locally. Do not expose raw payload via an error's details field. Response headers: `Cache-Control: private, no-store` for this new authenticated endpoint; no permission-sensitive shared cache.
 
@@ -212,16 +212,16 @@ Direction is global sign: +Rx right, -Rx left, +Ry up, -Ry down. Label uses sign
 
 Use screen-sized arrows, independent of model mm and zoom; show an anchor marker/leader to the undeformed saved node. Reaction arrows point away from that anchor in the sign direction; force-on-node loads may keep their existing arrowhead-at-anchor convention. Separate arrow styling/legend distinguishes external load and reaction, never reverses force-state colors. Support/load/reaction anchors stay on undeformed geometry even with deformation ON; displaced nodes are visualization, not newly applied forces.
 
-Common Run policy: `Rref = max(abs(rx), abs(ry))` over complete valid reactions, display-only. For each nonzero component `lengthPx = clamp(maxPx * abs(component)/Rref, minPx, maxPx)`. This does not recompute reaction. If all are exactly zero, draw no directional arrows. Candidate min/max: 20/64 CSS px; tune only under §12. Legend: `箭头长度经过显示缩放，请以标示数值为准。`
+Common Run policy: `Rref = max(abs(rx), abs(ry))` over complete valid reactions, display-only. For each nonzero component `lengthPx = clamp(maxPx * abs(component)/Rref, minPx, maxPx)`. This does not recompute reaction. If all are exactly zero, draw no directional arrows. Candidate min/max: 20/64 CSS px; tune only under §12. Legend: `箭頭長度經過顯示縮放，請以標示數值為準。`
 
 Numeric formatting for new evidence/labels:
 
 1. Keep raw finite doubles untouched. Exact 0 (including signed -0) displays `0` with no arrow.
 2. Default compact labels use up to six significant digits. Nonzero `abs(v)<0.001` or `abs(v)>=1e6` uses scientific notation. If formatting would show zero, use scientific notation instead.
 3. Inspector's expanded exact-value text uses a round-trip number representation, with units and sign. Compact text is marked as display precision, never replaces stored precision.
-4. NaN/missing is `暂不可用`, never `0`. No reaction near-zero threshold or new physical classification.
+4. NaN/missing is `暫不可用`, never `0`. No reaction near-zero threshold or new physical classification.
 
-Labels use deterministic screen-space candidates, then leaders/stacked label rail. Never silently drop a fact when text cannot fit: provide an explicit `部分标注请在证据面板查看` indicator and the keyboard object list. Pan/zoom/reflow may change label position only. All reaction glyph children are decorative; a node-level hit/list target selects evidence without creating topology.
+Labels use deterministic screen-space candidates, then leaders/stacked label rail. Never silently drop a fact when text cannot fit: provide an explicit `部分標註請在證據面板檢視` indicator and the keyboard object list. Pan/zoom/reflow may change label position only. All reaction glyph children are decorative; a node-level hit/list target selects evidence without creating topology.
 
 ## 9. Deformation rendering
 
@@ -237,17 +237,17 @@ Maximum-candidate markers use all supplied M9 candidates, on the primary node po
 
 Starting calibration: target fraction 0.05, minimum amplification 1, maximum 10000. For Umax>0: `alpha = clamp(targetFraction * D / Umax, minAlpha, maxAlpha)`. Avoid overflow through bounded ratio evaluation; if a finite meaningful scale/display geometry cannot be produced, mark unavailable, never emit infinite SVG coordinates.
 
-- Umax=0 with all components exactly zero: alpha=1; shapes coincide; `本次节点位移均为 0 mm。` Keep all legitimate zero-tie candidates.
-- Tiny nonzero: cap alpha; if maximum projected offset remains under 1 CSS px, say `变形已达到显示放大上限，仍不易辨认；请查看实际位移数值。` Do not label it zero. The 1 px readability trigger is calibration, not mechanics.
+- Umax=0 with all components exactly zero: alpha=1; shapes coincide; `本次節點位移均為 0 mm。` Keep all legitimate zero-tie candidates.
+- Tiny nonzero: cap alpha; if maximum projected offset remains under 1 CSS px, say `變形已達到顯示放大上限，仍不易辨認；請檢視實際位移數值。` Do not label it zero. The 1 px readability trigger is calibration, not mechanics.
 - Candidate automatic alpha<1: use 1. No downscaling to hide large displacement and no safety inference.
 - Missing ux/uy, unsupported graph or invalid display math: deformation unavailable, not zero-filled.
-- While ON always show `变形显示已放大 {alpha}×；数值仍为实际分析位移。`; alpha=1 uses `变形显示倍率 ×1。` Formatting must not round >1 to 1; expose exact scale on expansion.
+- While ON always show `變形顯示已放大 {alpha}×；數值仍為實際分析位移。`; alpha=1 uses `變形顯示倍率 ×1。` Formatting must not round >1 to 1; expose exact scale on expansion.
 
 Scale depends on Run facts/calibration, not pointermove or ordinary zoom/pan. Fit uses union of original/display geometry with screen-symbol padding. Toggle does not automatically move the viewport; explicit Fit updates it. Initial per-Run Fit occurs when that Results Canvas has usable dimensions. Editable Workspace Fit, grid and view transform are untouched.
 
 ## 11. Layer controls, selection and accessible alternatives
 
-Four native keyboard-operable checkbox controls: `外部荷载` ON, `支座反力` ON, `拉压状态` ON, `变形图 AUTO` OFF. Ghost has no off switch. Unavailable controls are disabled with readable reasons. No stress heatmap, reaction resultant, animation, failure or editing controls.
+Four native keyboard-operable checkbox controls: `外部荷載` ON, `支座反力` ON, `拉壓狀態` ON, `變形圖 AUTO` OFF. Ghost has no off switch. Unavailable controls are disabled with readable reasons. No stress heatmap, reaction resultant, animation, failure or editing controls.
 
 Approved transient view policy: reset defaults, selection and Fit on every explicit Run selection and reload; no localStorage/DB persistence. The same Run selected again is a fresh selection epoch. Toggling layers/pan/zoom/Fit never creates Undo entries, dirty state, Save or server mutations.
 
@@ -284,7 +284,7 @@ Presentation lifecycle only (not another Results selection state machine):
 
 Run/epoch change, including A→B→A or selecting the same Run again, synchronously clears Tooltip, anchor and pending timer. Old callbacks cannot render under the new epoch. Reuse the existing component lifecycle and Task 7 selection ownership; do not create a parallel Run/selection controller. Do not rebuild the entire Evidence projection or redraw the full Canvas on pointermove.
 
-Safe data rules are unchanged: every value is from the same validated selected AnalysisRun; never fill history from current Draft/catalog, recalculate mechanics or reclassify MIXED/ZERO_FORCE. Support Preview describes the node's aggregate reaction, never support-specific force sharing; Segment Preview reports that segment, never an average or a fabricated whole-member force. Missing/invalid values display `暂不可用`, never zero; an unset description may display `未设置`. Exact saved zero remains zero under §8. Unresolved identity/provenance does not create a fallback target. Raw IDs, hashes and client keys are forbidden in visible or accessible Tooltip copy.
+Safe data rules are unchanged: every value is from the same validated selected AnalysisRun; never fill history from current Draft/catalog, recalculate mechanics or reclassify MIXED/ZERO_FORCE. Support Preview describes the node's aggregate reaction, never support-specific force sharing; Segment Preview reports that segment, never an average or a fabricated whole-member force. Missing/invalid values display `暫不可用`, never zero; an unset description may display `未設定`. Exact saved zero remains zero under §8. Unresolved identity/provenance does not create a fallback target. Raw IDs, hashes and client keys are forbidden in visible or accessible Tooltip copy.
 
 ## 12. Fixed rules versus calibration
 
@@ -306,31 +306,31 @@ Use M9 selection token plus exact requested Run. Clear old Canvas/Evidence synch
 
 | State | Safe student behavior |
 | --- | --- |
-| Loading | `正在载入所选分析的结构视图…` clear old view |
-| Historical geometry missing | `该历史分析缺少完整的可视化几何记录。仍可查看已有结果。` |
+| Loading | `正在載入所選分析的結構檢視…` clear old view |
+| Historical geometry missing | `該歷史分析缺少完整的視覺化幾何記錄。仍可檢視已有結果。` |
 | Partial data | Name unavailable layer; keep independent valid layers and tables |
-| Projection invalid | `这次分析的结构视图暂不可用，请查看已有数值资料。` |
+| Projection invalid | `這次分析的結構檢視暫不可用，請檢視已有數值資料。` |
 | Access revoked | Clear protected view; existing safe authorization notice |
-| Network failure | `结构视图暂时无法载入，请重试。` explicit retry same selected Run |
+| Network failure | `結構檢視暫時無法載入，請重試。` explicit retry same selected Run |
 
 Never raw exception, fake zero, silent latest/current fallback, automatic Analyze/Save or history repair. API reason codes stay internal.
 
 ## 15. Wireframes (concept only)
 
 ```text
-结论 | 预测对比 | 为什么 | 技术数据
-第 2 次分析 · 历史模型
-[✓外部荷载] [✓支座反力] [✓拉压状态] [□变形图 AUTO]
-┌────────── Results Structure View ──────────┬─ 所选分析证据 ─┐
-│                 ↓ 外部荷载                 │ 支座 S1 · 节点 N1│
+結論 | 預測對比 | 為什麼 | 技術資料
+第 2 次分析 · 歷史模型
+[✓外部荷載] [✓支座反力] [✓拉壓狀態] [□變形圖 AUTO]
+┌────────── Results Structure View ──────────┬─ 所選分析證據 ─┐
+│                 ↓ 外部荷載                 │ 支座 S1 · 節點 N1│
 │                 ○                         │ Rx = -84 N  ←   │
 │                / \                        │ Ry = 326 N  ↑   │
-│               ○───○                       │ 此节点合计反力   │
-│               ↑   ↑ 支座反力              │ [相关支座记录]   │
-│ 淡灰原形 + 主要变形线（开启时）             │ [完整数值]       │
+│               ○───○                       │ 此節點合計反力   │
+│               ↑   ↑ 支座反力              │ [相關支座記錄]   │
+│ 淡灰原形 + 主要變形線（開啟時）             │ [完整數值]       │
 └───────────────────────────────────────────┴─────────────────┘
-变形显示已放大 42×；数值仍为实际分析位移。
-[可用键盘选择的节点/支座/分析段列表] [数值表格]
+變形顯示已放大 42×；數值仍為實際分析位移。
+[可用鍵盤選擇的節點/支座/分析段列表] [數值表格]
 ```
 
 At 1024 width the evidence panel may stack below the Canvas; controls wrap without page overflow. No forced three-column layout. Current Draft editing stays in 建模, not in this SVG.

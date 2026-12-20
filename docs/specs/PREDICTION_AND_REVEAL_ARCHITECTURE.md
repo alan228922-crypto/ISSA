@@ -34,7 +34,7 @@ For one `(Project, source_draft_version)`, P0 permits **0..1 Prediction**. Predi
 
 If no Prediction exists for the current Project/draft, only the student owner may create one `DRAFT`. If its sole record is `DRAFT`, re-entering Prediction and Workspace reload resume that same record; they do not create a second record. If its sole record is `COMPLETED`, Workspace reload resumes that same immutable record; it does not create a second record. `INVALIDATED` remains an existing lifecycle status, but is not current-draft discoverable because it is created when its source draft is no longer current.
 
-The current-discovery result is exactly one of `NONE`, `DRAFT`, `COMPLETED`, or `AMBIGUOUS`. `NONE` has no Prediction identifier. `DRAFT` and `COMPLETED` expose the one existing Prediction through the established Prediction representation. `AMBIGUOUS` is a fail-closed legacy-data result with stable machine code `PREDICTION_AMBIGUOUS` and zh-CN message **“当前预测记录存在数据歧义，暂时无法继续使用预测。请联系管理员处理。”**; it must not be represented as `NONE`.
+The current-discovery result is exactly one of `NONE`, `DRAFT`, `COMPLETED`, or `AMBIGUOUS`. `NONE` has no Prediction identifier. `DRAFT` and `COMPLETED` expose the one existing Prediction through the established Prediction representation. `AMBIGUOUS` is a fail-closed legacy-data result with stable machine code `PREDICTION_AMBIGUOUS` and zh-CN message **“當前預測記錄存在資料歧義，暫時無法繼續使用預測。請聯絡管理員處理。”**; it must not be represented as `NONE`.
 
 When more than one historical row exists for the same `(Project, source_draft_version)`, the service must neither choose latest/earliest/completed/draft, nor delete, merge, overwrite, or reassign evidence or existing AnalysisRun bindings. It returns `PREDICTION_AMBIGUOUS` and requires explicit remediation outside automatic discovery. This preserves raw historical evidence.
 
@@ -52,7 +52,7 @@ Analyze may explicitly bind only the sole current `COMPLETED` Prediction. A `DRA
 {
   "schema_version": "prediction-v1",
   "member_judgments": [{"physical_member_client_key": "m1", "predicted_state": "TENSION", "display": {"member_label": "主杆"}}],
-  "max_displacement_location": {"kind": "CONNECTION", "connection_client_key": "c1", "display": {"geometry_node_client_key": "n1", "geometry_node_label": "荷载点"}},
+  "max_displacement_location": {"kind": "CONNECTION", "connection_client_key": "c1", "display": {"geometry_node_client_key": "n1", "geometry_node_label": "荷載點"}},
   "representative_load_path": [
     {"kind": "CONNECTION", "connection_client_key": "c1"},
     {"kind": "PHYSICAL_MEMBER", "physical_member_client_key": "m1"},

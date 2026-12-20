@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. This document is a plan, not permission to start Task 1 or dispatch agents. Owner must approve the plan and select the execution method first.
 
-**Goal:** 为 active Developer / exact assigned active Manager 提供可审计、可重试的单笔参赛资格管理，统一修正 DRAFT CSV 的 credential preview 安全，并保持 M7 学生 self-create 与历史权限契约。
+**Goal:** 為 active Developer / exact assigned active Manager 提供可審計、可重試的單筆參賽資格管理，統一修正 DRAFT CSV 的 credential preview 安全，並保持 M7 學生 self-create 與歷史許可權契約。
 
 **Architecture:** Django SSR + centralized application authorization + Event-serialized transactions. Existing database-backed Django Session rows hold bounded opaque preview state; BulkImportBatch gains only a controlled operation_details_json field. No Team, new workflow aggregate, scheduler, Project provisioning or mechanics authority.
 

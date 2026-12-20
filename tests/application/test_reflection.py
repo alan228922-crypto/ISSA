@@ -131,7 +131,7 @@ def test_supported_project_purge_removes_reflection_and_preserves_user(project, 
     reflection = Reflection.objects.create(
         analysis_run=success_run,
         created_by=owner,
-        original_reasoning="原始反思不得进入审计回执",
+        original_reasoning="原始反思不得進入審計回執",
     )
     from projects.models import ProjectOperationalPurgeAudit
     from projects.services import purge_project_operational_data
@@ -142,7 +142,7 @@ def test_supported_project_purge_removes_reflection_and_preserves_user(project, 
     assert User.objects.filter(pk=owner.id).exists()
     assert audit.deletion_counts_json["learning.Reflection"] == 1
     persisted_audit = ProjectOperationalPurgeAudit.objects.get(pk=audit.pk)
-    assert "原始反思不得进入审计回执" not in json.dumps(
+    assert "原始反思不得進入審計回執" not in json.dumps(
         persisted_audit.deletion_counts_json,
         ensure_ascii=False,
     )
@@ -217,7 +217,7 @@ def test_owner_updates_and_clears_partial_draft(project, owner, success_run):
 
     activate(project); reveal_for(project, success_run, owner)
     reflection = create_reflection(run=success_run, actor=owner)
-    assert update_reflection(reflection=reflection, actor=owner, fields={"original_reasoning": "初始判断"}).original_reasoning == "初始判断"
+    assert update_reflection(reflection=reflection, actor=owner, fields={"original_reasoning": "初始判斷"}).original_reasoning == "初始判斷"
     assert update_reflection(reflection=reflection, actor=owner, fields={"original_reasoning": ""}).original_reasoning == ""
 
 
@@ -247,7 +247,7 @@ def test_completion_requires_three_trimmed_values_and_is_immutable(project, owne
     assert completed.status == "COMPLETED" and completed.completed_at is not None
     assert completed.original_reasoning == " 原因 "
     with pytest.raises(ReflectionError, match="REFLECTION_ALREADY_COMPLETED"):
-        update_reflection(reflection=completed, actor=owner, fields={"original_reasoning": "改写"})
+        update_reflection(reflection=completed, actor=owner, fields={"original_reasoning": "改寫"})
 
 
 @pytest.mark.django_db

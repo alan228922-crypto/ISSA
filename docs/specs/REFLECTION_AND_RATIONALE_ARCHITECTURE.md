@@ -49,9 +49,9 @@ Reflection
 
 The three fields retain student-originated text only:
 
-1. `original_reasoning` — “我原本是怎么判断这个结构的？”
-2. `unexpected_results` — “哪些分析结果和我的预想不同？”
-3. `next_iteration_intent` — “下一版我想修改什么，或重新观察什么？” It is the P0 Design Rationale.
+1. `original_reasoning` — “我原本是怎麼判斷這個結構的？”
+2. `unexpected_results` — “哪些分析結果和我的預想不同？”
+3. `next_iteration_intent` — “下一版我想修改什麼，或重新觀察什麼？” It is the P0 Design Rationale.
 
 All user-facing prompts and errors are zh-CN. There is no rich text, attachment, upload, comparison set, result copy, or reflection revision history.
 

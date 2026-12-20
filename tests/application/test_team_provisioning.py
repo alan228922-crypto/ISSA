@@ -6,7 +6,7 @@ import pytest
 @pytest.fixture
 def event(db):
     from competitions.models import CompetitionEvent
-    return CompetitionEvent.objects.create(name='赛事',event_code='E1',competition_date=date(2026,11,7),starts_at=timezone.now()-timedelta(days=1),ends_at=timezone.now()+timedelta(days=1))
+    return CompetitionEvent.objects.create(name='賽事',event_code='E1',competition_date=date(2026,11,7),starts_at=timezone.now()-timedelta(days=1),ends_at=timezone.now()+timedelta(days=1))
 
 
 @pytest.fixture

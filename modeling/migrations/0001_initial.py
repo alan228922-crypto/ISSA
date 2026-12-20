@@ -70,7 +70,7 @@ class Migration(migrations.Migration):
             name='Support',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('support_type', models.CharField(choices=[('PINNED', '铰支座'), ('ROLLER', '滚动支座')], max_length=16)),
+                ('support_type', models.CharField(choices=[('PINNED', '鉸支座'), ('ROLLER', '滾動支座')], max_length=16)),
                 ('restrained_axis', models.CharField(blank=True, max_length=1, null=True)),
                 ('project', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='supports', to='projects.project')),
                 ('target_connection', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='supports', to='modeling.connection')),

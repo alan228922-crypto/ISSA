@@ -8,9 +8,9 @@ Technical Tasks 1–8 are complete, including fresh regression and closure of th
 
 **M9 IMPLEMENTED — TEACHER REVIEW READY. Teacher verdict: PENDING. Owner acceptance: PENDING.** READY refers only to preparation of the review materials, not a teacher verdict or a completed live demonstration.
 
-- [简体中文教师简报](M9_TEACHER_REVIEW_BRIEF.md)：约 1–2 页，面向大一至大二竞赛初学者，无需阅读代码。
-- [空白教师评审表](M9_TEACHER_REVIEW_FORM.md)：12 项 PASS / NEEDS REVISION / UNCERTAIN 与教师意见，未预填答案。
-- [8–12 分钟示范稿与五个案例](M9_TEACHER_DEMO_SCRIPT.md)：A 真实公开分析截图；B 无预测、E 历史分析使用现有真实操作记录，明确无独立截图；C MIXED、D ties 为受控给定事实画面。零值并列只有既有受控验证记录，无独立零值图。不以 A 的画面冒充 B/E，或把受控案例称为自然 Solver outcome。需要补看画面时请教师记录 UNCERTAIN。
+- [簡體中文教師簡報](M9_TEACHER_REVIEW_BRIEF.md)：約 1–2 頁，面向大一至大二競賽初學者，無需閱讀程式碼。
+- [空白教師評審表](M9_TEACHER_REVIEW_FORM.md)：12 項 PASS / NEEDS REVISION / UNCERTAIN 與教師意見，未預填答案。
+- [8–12 分鐘示範稿與五個案例](M9_TEACHER_DEMO_SCRIPT.md)：A 真實公開分析截圖；B 無預測、E 歷史分析使用現有真實操作記錄，明確無獨立截圖；C MIXED、D ties 為受控給定事實畫面。零值並列只有既有受控驗證記錄，無獨立零值圖。不以 A 的畫面冒充 B/E，或把受控案例稱為自然 Solver outcome。需要補看畫面時請教師記錄 UNCERTAIN。
 
 No runtime was created in this preparation: no URL, PID, new DB, login credentials or smoke claim. The Owner permits a disposable Teacher Review runtime, but this package uses existing evidence rather than exercising that optional permission. It is not an Owner acceptance environment. Implementation source remains `3eeb50efcabf6ff8385313275f6562e005f59da2`; any preparation commit is docs-only.
 
@@ -44,7 +44,7 @@ One fresh-context read-only reviewer (`m9_whole_branch_review`, `gpt-6-astra`, h
 
 | Finding | Grade / disposition | Evidence |
 | --- | --- | --- |
-| R1: dirty same-version evidence still claimed current-model provenance in Technical/Explain | Important; CLOSED by RED→GREEN and fresh full gates | Real dirty Workspace test failed on `工程详情对应当前模型版本`; live context now updates all panels while values/labels remain selected-snapshot facts |
+| R1: dirty same-version evidence still claimed current-model provenance in Technical/Explain | Important; CLOSED by RED→GREEN and fresh full gates | Real dirty Workspace test failed on `工程詳情對應當前模型版本`; live context now updates all panels while values/labels remain selected-snapshot facts |
 | R2: obsolete bootstrap `null` became a false error; Save/Analyze continuations could override B | Important; CLOSED by RED→GREEN and fresh full gates | Real held initial-list success and real pending Save/Analyze tests reproduced false error or overwritten selection; continuations now honor epoch/obsolete outcomes |
 | R3: switching during a submitted Reflection save says old text was not written, although A's submitted save can finish | Minor, deferred | A receives its explicit saved content correctly and B stays isolated; the persistence notice is overly definite. No silent expansion of the one Important fix pass |
 
@@ -70,7 +70,7 @@ The real browser tests in `tests/browser/test_m9_public_teaching_loop.py` use a 
 
 Screenshots are retained in the isolated feature worktree under `.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/`:
 
-- `m9-{1024,1280,1440}-结论.png`, `-预测对比.png`, `-为什么.png`: actual successful public v2 Run.
+- `m9-{1024,1280,1440}-結論.png`, `-預測對比.png`, `-為什麼.png`: actual successful public v2 Run.
 - `m9-{1024,1280,1440}-evidence.png`, `-level3.png`, `-reflection.png`: complete evidence/professional disclosure and explicitly student-typed Reflection from that same public Run.
 - `focused-unsure.png`, `focused-mixed-all-segments.png`, `focused-tied-candidates.png`: controlled supplied-fact presenter cases in a real browser, **not** claims that the public triangle produces those rare numerical states. Test fixtures and literals are inspectable; backend comparison/explanation regressions separately cover their authority.
 

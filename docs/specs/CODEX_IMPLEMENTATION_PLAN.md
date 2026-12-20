@@ -14,7 +14,7 @@
 
 **UX V2 IMPLEMENTED — MANUAL PRODUCT ACCEPTANCE PENDING.**
 
-UX V2 基于 `feat/section-designer-nonoverlap` 的 `a81fd85`，分四阶段完成 Entry/Workspace Shell、Build/Contextual Interaction、Prediction/Analyze/Results、Summary/Final Integration。六阶段学生流程与显式 AnalysisRun 隔离已实现，Material/Section、Section Designer、mechanics、solver 与数据契约沿用原有权威边界。自动化证据位于 `tests/browser/test_ux_v2_student_journey.py` 和既有公开控件旅程；Product Owner 实机验收仍待进行。
+UX V2 基於 `feat/section-designer-nonoverlap` 的 `a81fd85`，分四階段完成 Entry/Workspace Shell、Build/Contextual Interaction、Prediction/Analyze/Results、Summary/Final Integration。六階段學生流程與顯式 AnalysisRun 隔離已實現，Material/Section、Section Designer、mechanics、solver 與資料契約沿用原有權威邊界。自動化證據位於 `tests/browser/test_ux_v2_student_journey.py` 和既有公開控制元件旅程；Product Owner 實機驗收仍待進行。
 
 M5 — Student Learning Workspace — **COMPLETE**. M6 — Calculation Report Assistance — **COMPLETE (Gates 0–5)**. Product reconciliation and the 2026-09-23 frontend contract closure provide the owner-scoped Material/Section setup flow, complete visible CAD/property/delete controls, one explicit-Run learning context, transient CAD feedback, stable beginner labels, persisted-state workflow projection, keyboard-operable viewport controls, desktop containment, and an authoritative public-control Playwright journey. P1 remaining is **0** and P2 remaining is **0**. Product Owner manual acceptance remains pending; policy-open exclusions are recorded in `POC_V1_KNOWN_ISSUES.md`.
 
@@ -310,7 +310,7 @@ Do not add generic ACL framework.
 
 ### Task 4: Bulk team-account provisioning
 
-**状态：已在 M2 完成。** Event status policy 遵循 Master O-006：DRAFT 允许 provisioning，PURGED 拒绝，ACTIVE 在 Product Owner 确认最终政策前暂时 fail-closed 并返回 PROVISIONING_STATUS_POLICY_GAP。
+**狀態：已在 M2 完成。** Event status policy 遵循 Master O-006：DRAFT 允許 provisioning，PURGED 拒絕，ACTIVE 在 Product Owner 確認最終政策前暫時 fail-closed 並返回 PROVISIONING_STATUS_POLICY_GAP。
 
 **Files:**
 - Create: `competitions/provisioning.py`

@@ -7,7 +7,7 @@ Base: `ea359eb535a040cd8c2eb8dd54a0d2592d2bed6a` (verified clean Phase1). Produc
 
 Owner authorized original Tasks3–5 only. This scoped authorization supersedes older Phase1-only status prose; MASTER_SPEC v1.12 and approved Spec/Plan engineering contracts are unchanged. Phase1 Projection/API reused without changes. No Solver, mechanics, models, schema, Run, Revision, Draft, Results controller/template, CAD or global Workspace CSS changes.
 
-Approved §11 governs the four controls: 外部荷载 / 支座反力 / 拉压状态 ON; 变形图 AUTO OFF. Original geometry has no off switch; deformation always retains its ghost. This resolves the Owner summary's original-layer-toggle shorthand in favor of the approved contract. Passive numeric disclosure supplies overflow values, not the deferred Task6 selectable object list/Inspector. Local reset/view methods are initial Task3/5 interfaces, not Task7 production Run lifecycle integration.
+Approved §11 governs the four controls: 外部荷載 / 支座反力 / 拉壓狀態 ON; 變形圖 AUTO OFF. Original geometry has no off switch; deformation always retains its ghost. This resolves the Owner summary's original-layer-toggle shorthand in favor of the approved contract. Passive numeric disclosure supplies overflow values, not the deferred Task6 selectable object list/Inspector. Local reset/view methods are initial Task3/5 interfaces, not Task7 production Run lifecycle integration.
 
 ## Implemented
 

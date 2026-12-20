@@ -1,4 +1,4 @@
-"""项目路由将在 M2 按应用注册。"""
+"""專案路由將在 M2 按應用註冊。"""
 from django.urls import include, path
 
 urlpatterns = [

@@ -114,7 +114,7 @@ def test_v2_rejects_new_same_coordinate_identity_but_keeps_audited_legacy_pair(c
     owner, project, material, section = context
     v2_project(project)
     payload = v2_payload(material, section)
-    payload["nodes"].append({"client_key": "legacy-free", "x_mm": 0.0, "y_mm": 0.0, "label": "旧自由端"})
+    payload["nodes"].append({"client_key": "legacy-free", "x_mm": 0.0, "y_mm": 0.0, "label": "舊自由端"})
     with pytest.raises(DraftSaveError, match="DUPLICATE_NODE_COORDINATE"):
         save_physical_draft(actor=owner, project=project, payload=payload)
     DraftMigrationAudit.objects.create(

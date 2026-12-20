@@ -13,7 +13,7 @@ from competitions.provisioning import ProvisioningError, preview_team_import
 def event(db):
     now = timezone.now()
     return CompetitionEvent.objects.create(
-        name='资格赛事', event_code='M8', competition_date=now.date(),
+        name='資格賽事', event_code='M8', competition_date=now.date(),
         starts_at=now, ends_at=now + timedelta(days=1),
     )
 
@@ -68,7 +68,7 @@ def test_inactive_manager_membership_and_other_event_do_not_grant_authority(even
     membership.is_active = True
     membership.save()
     other = CompetitionEvent.objects.create(
-        name='另一场', event_code='OTHER', competition_date=event.competition_date,
+        name='另一場', event_code='OTHER', competition_date=event.competition_date,
         starts_at=event.starts_at, ends_at=event.ends_at,
     )
     assert can_manage_event(actor, other) is False

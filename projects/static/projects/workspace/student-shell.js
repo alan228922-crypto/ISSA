@@ -1,10 +1,10 @@
 import { renderWorkspace } from "./renderer.js";
 const STAGES = Object.freeze({
-  build: ["建模", "选择「构件」，点击起点，再点击终点，绘制第一根构件。"],
-  check: ["检查", "检查当前草稿模型"],
-  analyze: ["分析", "分析当前草稿模型"],
-  understanding: ["理解", "先看结论，再查看证据"],
-  summary: ["总结", "整理这次分析的依据和判断"],
+  build: ["建模", "選擇「構件」，點選起點，再點選終點，繪製第一根構件。"],
+  check: ["檢查", "檢查當前草稿模型"],
+  analyze: ["分析", "分析當前草稿模型"],
+  understanding: ["理解", "先看結論，再檢視證據"],
+  summary: ["總結", "整理這次分析的依據和判斷"],
 });
 
 export function bindTabKeys(tablist) {
@@ -24,14 +24,14 @@ export function bindTabKeys(tablist) {
 function buildTask(draft) {
   if (!draft.physical_members.length) return STAGES.build[1];
   if (draft.schema_version === "physical-draft-v2") {
-    if (!draft.supports.length) return "为结构添加支座";
-    if (!draft.node_loads.length) return "为结构添加荷载";
-    return "保存模型，然后检查";
+    if (!draft.supports.length) return "為結構新增支座";
+    if (!draft.node_loads.length) return "為結構新增荷載";
+    return "儲存模型，然後檢查";
   }
-  if (!draft.connections.length) return "标明构件端点的连接";
-  if (!draft.supports.length) return "为结构添加支座";
-  if (!draft.node_loads.length) return "为结构添加荷载";
-  return "保存模型，然后检查";
+  if (!draft.connections.length) return "標明構件端點的連線";
+  if (!draft.supports.length) return "為結構新增支座";
+  if (!draft.node_loads.length) return "為結構新增荷載";
+  return "儲存模型，然後檢查";
 }
 
 export function bindStudentShell({ root, canvasController }) {
@@ -45,19 +45,19 @@ export function bindStudentShell({ root, canvasController }) {
     if (stage !== "build") root.querySelector('[data-workspace-tool="SELECT"]')?.click();
     root.dataset.uxStage = stage;
     if (stage === "understanding") root.querySelector('#workspace-results [role="tab"][data-result-view="conclusion"]')?.click();
-    current.textContent = `当前：${STAGES[stage][0]}`;
+    current.textContent = `當前：${STAGES[stage][0]}`;
     next.textContent = `下一步：${stage === "build" ? buildTask(canvasController.getState().draft) : STAGES[stage][1]}`;
     const analyzeContext = root.querySelector("[data-ux-analyze-context]");
-    if (analyzeContext && stage === "analyze") analyzeContext.textContent = `将分析当前草稿 v${canvasController.getState().draftVersion}。${canvasController.getState().dirty ? "当前有未下载修改，请先下载模型或放弃修改。" : "可下载模型文件；页面不会保存到服务器。"}`;
+    if (analyzeContext && stage === "analyze") analyzeContext.textContent = `將分析當前草稿 v${canvasController.getState().draftVersion}。${canvasController.getState().dirty ? "當前有未下載修改，請先下載模型或放棄修改。" : "可下載模型檔案；頁面不會儲存到伺服器。"}`;
     const panel = root.querySelector("[data-ux-panel-title]");
     const guidance = root.querySelector("[data-ux-panel-guidance]");
     if (stage !== "build") {
-      const messages = { check: ["模型检查", "检查当前草稿，再根据问题回到建模。"], analyze: ["开始分析", "先确认当前草稿版本，再查看结果。"], understanding: ["理解结果", "先看结论，再查看工程证据和说明。"], summary: ["总结", "选择一次会话分析，整理计算依据和自己的设计说明。"] };
+      const messages = { check: ["模型檢查", "檢查當前草稿，再根據問題回到建模。"], analyze: ["開始分析", "先確認當前草稿版本，再檢視結果。"], understanding: ["理解結果", "先看結論，再檢視工程證據和說明。"], summary: ["總結", "選擇一次會話分析，整理計算依據和自己的設計說明。"] };
       if (panel) panel.textContent = messages[stage][0];
       if (guidance) guidance.textContent = messages[stage][1];
     } else {
-      if (panel) panel.textContent = "当前任务";
-      if (guidance) guidance.textContent = canvasController.getState().draft.physical_members.length ? "选择工具后，点击画布或已有对象继续。" : STAGES.build[1];
+      if (panel) panel.textContent = "當前任務";
+      if (guidance) guidance.textContent = canvasController.getState().draft.physical_members.length ? "選擇工具後，點選畫布或已有物件繼續。" : STAGES.build[1];
     }
     const presentation = canvasController.getState();
     renderWorkspace(root.querySelector("#workspace-canvas"), presentation.draft, presentation);
@@ -84,7 +84,7 @@ export function bindStudentShell({ root, canvasController }) {
   });
   const syncSave = () => {
     const text = saveStatus.textContent;
-    saveIndicator.textContent = text.includes("有") ? "有未下载修改" : "已下载";
+    saveIndicator.textContent = text.includes("有") ? "有未下載修改" : "已下載";
   };
   new MutationObserver(syncSave).observe(saveStatus, { childList: true, characterData: true, subtree: true });
   syncSave();

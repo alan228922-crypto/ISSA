@@ -303,9 +303,9 @@ def test_structural_palette_selection_support_cards_map_to_existing_axes(context
     page.locator('[data-workspace-tool="SUPPORT"]').click()
     choices = page.locator('[data-support-choice]')
     assert choices.count() == 3
-    assert '铰支座' in choices.nth(0).inner_text()
-    assert '限制竖向移动' in choices.nth(1).inner_text()
-    assert '限制水平移动' in choices.nth(2).inner_text()
+    assert '鉸支座' in choices.nth(0).inner_text()
+    assert '限制豎向移動' in choices.nth(1).inner_text()
+    assert '限制水平移動' in choices.nth(2).inner_text()
     choices.nth(1).click()
     page.locator('[data-client-key="n1"] [data-node-body]').click(force=True)
     assert page.locator('[data-property-support-type]').input_value() == 'ROLLER_Y'
@@ -313,7 +313,7 @@ def test_structural_palette_selection_support_cards_map_to_existing_axes(context
     page.locator('[data-client-key="n2"] [data-node-body]').click(force=True)
     assert page.locator('[data-property-support-type]').input_value() == 'ROLLER_X'
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     supports = page.evaluate("JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft.supports")
     assert [(item['support_type'], item['restrained_axis']) for item in supports] == [('ROLLER', 'Y'), ('ROLLER', 'X')]
@@ -329,7 +329,7 @@ def test_structural_palette_selection_load_copy_and_independent_visual_states(co
     assert '集中力' in page.locator('[data-load-palette]').inner_text()
     page.locator('[data-draft-object-kind="NODE_LOAD"][data-draft-object-key="l1"]').click()
     assert '水平力' in page.locator('[data-property-fx]').locator('..').inner_text()
-    assert '竖向力' in page.locator('[data-property-fy]').locator('..').inner_text()
+    assert '豎向力' in page.locator('[data-property-fy]').locator('..').inner_text()
     page.locator('[data-draft-object-kind="SUPPORT"][data-draft-object-key="s1"]').click()
     assert page.locator('[data-client-key="s1"] [data-selection-outline]').evaluate('(element) => getComputedStyle(element).display') != 'none'
     result = page.evaluate("""async () => {
@@ -423,7 +423,7 @@ def test_incomplete_objects_are_selectable_and_rebindable_from_properties(contex
     page.locator('[data-draft-object-kind="NODE_LOAD"][data-draft-object-key="l1"]').click()
     page.locator('[data-property-load-target]').select_option('c1')
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     saved = page.evaluate("JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft")
     assert saved['physical_members'][0]['start_node_client_key'] == 'n1'
@@ -446,10 +446,10 @@ def test_rebinding_multiple_participation_slots_keeps_earlier_choice(context, wo
     page.locator('[data-property-participant="0"]').select_option('m1')
     page.locator('[data-property-participant="1"]').select_option('m1')
     assert page.locator('[data-property-participant="1"]').input_value() == ''
-    assert '已在此连接中参与' in page.locator('#workspace-error').inner_text()
+    assert '已在此連線中參與' in page.locator('#workspace-error').inner_text()
     page.locator('[data-property-participant="1"]').select_option('m2')
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     saved = page.evaluate("JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft")
     assert saved['connections'][0]['participating_member_client_keys'] == ['m1', 'm2']
@@ -465,13 +465,13 @@ def test_property_delete_confirms_impact_then_keeps_dependent_draft(context, wor
     messages = []
     page.on('dialog', lambda dialog: (messages.append(dialog.message), dialog.accept()))
     page.locator('[data-property-delete]').click()
-    assert messages and '4 个其他对象' in messages[0] and '不会被删除' in messages[0]
+    assert messages and '4 個其他物件' in messages[0] and '不會被刪除' in messages[0]
     assert page.locator('[data-draft-object-kind="PHYSICAL_MEMBER"][data-draft-object-key="m1"]').count() == 1
     assert '未指定' in page.locator('[data-draft-object-kind="SUPPORT"][data-draft-object-key="s1"]').inner_text()
     assert '未指定' in page.locator('[data-draft-object-kind="NODE_LOAD"][data-draft-object-key="l1"]').inner_text()
     assert page.locator('[data-delete-feedback]').count() == 1
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     saved = page.evaluate("JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft")
     assert saved['physical_members'][0]['start_node_client_key'] is None
@@ -534,7 +534,7 @@ def test_placing_node_at_crossing_creates_pin_joint_only_on_request(context, wor
     }""")
     assert joint['count'] == 1
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     saved = page.evaluate("JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft")
     assert len(saved['connections']) == 1
@@ -576,7 +576,7 @@ def test_support_and_load_can_target_visible_node(context, workspace_page):
     assert page.locator('[data-object-kind="NodeLoad"]').count() == 1
     assert page.locator('[data-object-kind="Connection"]').count() == 1
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     saved = page.evaluate("JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft")
     assert saved['supports'][0]['target_connection_client_key'] == saved['node_loads'][0]['target_connection_client_key'] == saved['connections'][0]['client_key']
@@ -661,7 +661,7 @@ def test_cad_delete_keeps_unselected_connection_as_incomplete(context, workspace
     assert page.locator('[data-client-key="m1"]').count() == 0
     assert page.locator('[data-client-key="c1"]').count() == 1
     assert '需要重新指定' in page.locator('[data-delete-feedback]').inner_text()
-    assert page.locator('#workspace-save-status').inner_text() == '未保存修改：有'
+    assert page.locator('#workspace-save-status').inner_text() == '未儲存修改：有'
 
 
 @pytest.mark.browser
@@ -771,7 +771,7 @@ def test_cad_middle_navigation_is_transparent_and_double_middle_fits(context, wo
     canvas = page.locator('#workspace-canvas')
     page.locator('[data-workspace-tool="MEMBER"]').click()
     page.locator('[data-client-key="n1"] circle').click(force=True)
-    assert '终点' in page.locator('[data-modeling-instruction]').inner_text()
+    assert '終點' in page.locator('[data-modeling-instruction]').inner_text()
     # Keep the two measured-Fit operations in the same visible viewport;
     # Playwright otherwise scrolls this lower toolbar into view on click.
     page.locator('[data-cad-fit]').scroll_into_view_if_needed()
@@ -784,7 +784,7 @@ def test_cad_middle_navigation_is_transparent_and_double_middle_fits(context, wo
     page.mouse.up(button='middle')
     assert canvas.locator('[data-world-layer]').get_attribute('transform') != before
     assert page.locator('[data-workspace-tool="MEMBER"]').get_attribute('aria-pressed') == 'true'
-    assert '终点' in page.locator('[data-modeling-instruction]').inner_text()
+    assert '終點' in page.locator('[data-modeling-instruction]').inner_text()
     expected_fit = """async()=>{const {readCoordinateSpace,visibleSvgViewport}=await import('/static/projects/workspace/coordinate-space.js');const svg=document.querySelector('#workspace-canvas'),v=visibleSvgViewport(svg,readCoordinateSpace(svg));const nodes=JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft.nodes;const xs=nodes.map(n=>n.x_mm),ys=nodes.map(n=>n.y_mm);const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;const cssPerSvg=Math.hypot(svg.getScreenCTM().a,svg.getScreenCTM().b),margin=Math.max(40,60/cssPerSvg);const scale=Math.max(.05,Math.min(20,Math.min((v.width-2*margin)/Math.max(100,Math.max(...xs)-Math.min(...xs)),(v.height-2*margin)/Math.max(100,Math.max(...ys)-Math.min(...ys)))));return {a:scale,d:-scale,e:v.left+v.width/2-scale*cx,f:v.top+v.height/2+scale*cy};}"""
     expected_middle = page.evaluate(expected_fit)
     page.mouse.click(x, y, button='middle', click_count=2)
@@ -797,7 +797,7 @@ def test_cad_middle_navigation_is_transparent_and_double_middle_fits(context, wo
     expected_toolbar = page.evaluate(expected_fit)
     actual = page.evaluate("()=>{const m=document.querySelector('[data-world-layer]').transform.baseVal.consolidate().matrix;return {a:m.a,d:m.d,e:m.e,f:m.f}}")
     assert actual == pytest.approx(expected_toolbar,abs=1e-4)
-    assert '终点' in page.locator('[data-modeling-instruction]').inner_text()
+    assert '終點' in page.locator('[data-modeling-instruction]').inner_text()
 
 
 @pytest.mark.browser
@@ -857,17 +857,17 @@ def test_cad_shift_temporarily_inverts_ortho_without_changing_button(context, wo
     indicator = page.locator('#workspace-snap-indicator')
     assert ortho.get_attribute('aria-pressed') == 'false'
     page.keyboard.down('Shift')
-    assert 'ORTHO: 开' in indicator.inner_text()
+    assert 'ORTHO: 開' in indicator.inner_text()
     assert ortho.get_attribute('aria-pressed') == 'false'
     page.keyboard.up('Shift')
-    assert 'ORTHO: 关' in indicator.inner_text()
+    assert 'ORTHO: 關' in indicator.inner_text()
     ortho.click()
     page.locator('#workspace-canvas').focus()
     page.keyboard.down('Shift')
-    assert 'ORTHO: 关' in indicator.inner_text()
+    assert 'ORTHO: 關' in indicator.inner_text()
     assert ortho.get_attribute('aria-pressed') == 'true'
     page.keyboard.up('Shift')
-    assert 'ORTHO: 开' in indicator.inner_text()
+    assert 'ORTHO: 開' in indicator.inner_text()
 
 
 @pytest.mark.browser
@@ -914,7 +914,7 @@ def test_cad_node_snap_marker_and_tracking_are_visual_only(context, workspace_pa
     page.mouse.move(x, y)
     marker = page.locator('[data-cad-snap-marker][data-snap-type="NODE"]')
     assert marker.count() == 1
-    assert '节点' in marker.text_content()
+    assert '節點' in marker.text_content()
     page.mouse.move(x + 90, y)
     assert page.locator('[data-cad-tracking-guide]').count() == 1
     assert page.locator('[data-object-kind="GeometryNode"]').count() == before
@@ -960,7 +960,7 @@ def test_cad_node_grip_drag_previews_and_preserves_identity(context, workspace_p
     save_physical_draft(actor=owner, project=project, payload=draft)
     page = workspace_page(user=owner, project=project)
     page.locator('[data-client-key="n1"] circle').click(force=True)
-    page.locator('[data-cad-overlap-chooser]').get_by_role('button', name='左 · 节点 N·M5VYXOCM44').click()
+    page.locator('[data-cad-overlap-chooser]').get_by_role('button', name='左 · 節點 N·M5VYXOCM44').click()
     grip = page.locator('[data-cad-node-grip]')
     assert grip.count() == 1
     box = grip.bounding_box()
@@ -975,7 +975,7 @@ def test_cad_node_grip_drag_previews_and_preserves_identity(context, workspace_p
     assert page.locator('[data-client-key="n1"]').count() == 1
     assert page.locator('[data-client-key="m1"]').count() == 1
     assert page.locator('[data-client-key="n1"] circle').first.get_attribute('cx') != '0'
-    assert page.locator('#workspace-save-status').text_content() == '未保存修改：有'
+    assert page.locator('#workspace-save-status').text_content() == '未儲存修改：有'
 
 
 @pytest.mark.browser
@@ -986,7 +986,7 @@ def test_cad_grip_rejects_move_onto_existing_node_without_topology_change(contex
     save_physical_draft(actor=owner, project=project, payload=draft)
     page = workspace_page(user=owner, project=project)
     page.locator('[data-client-key="n1"] circle').click(force=True)
-    page.locator('[data-cad-overlap-chooser]').get_by_role('button', name='左 · 节点 N·M5VYXOCM44').click()
+    page.locator('[data-cad-overlap-chooser]').get_by_role('button', name='左 · 節點 N·M5VYXOCM44').click()
     start = page.locator('[data-cad-node-grip]').bounding_box()
     end = page.locator('[data-client-key="n2"] circle').bounding_box()
     sx, sy = start['x'] + start['width'] / 2, start['y'] + start['height'] / 2
@@ -995,11 +995,11 @@ def test_cad_grip_rejects_move_onto_existing_node_without_topology_change(contex
     page.mouse.down()
     page.mouse.move(ex, ey, steps=10)
     page.mouse.up()
-    assert '目标位置已有节点' in page.locator('#workspace-error').inner_text()
+    assert '目標位置已有節點' in page.locator('#workspace-error').inner_text()
     assert page.locator('[data-client-key="n1"] circle').first.get_attribute('cx') == '0'
     assert page.locator('[data-object-kind="GeometryNode"]').count() == len(draft['nodes'])
     assert page.locator('[data-object-kind="Connection"]').count() == len(draft['connections'])
-    assert page.locator('#workspace-save-status').text_content() == '未保存修改：无'
+    assert page.locator('#workspace-save-status').text_content() == '未儲存修改：無'
 
 
 @pytest.mark.browser
@@ -1007,12 +1007,12 @@ def test_cad_grip_rejects_move_onto_existing_node_without_topology_change(contex
 def test_cad_node_move_rejects_disconnecting_interior_joint(context, workspace_page):
     owner, project, material, section = context
     draft = valid_payload(material, section)
-    draft['nodes'].append({'client_key': 'n3', 'x_mm': 500, 'y_mm': 0, 'label': '中点'})
+    draft['nodes'].append({'client_key': 'n3', 'x_mm': 500, 'y_mm': 0, 'label': '中點'})
     draft['connections'].append({'client_key': 'c3', 'geometry_node_client_key': 'n3', 'participating_member_client_keys': ['m1']})
     save_physical_draft(actor=owner, project=project, payload=draft)
     page = workspace_page(user=owner, project=project)
     page.locator('[data-client-key="n3"] circle').click(force=True)
-    page.locator('[data-cad-overlap-chooser]').get_by_role('button', name='中点 · 节点 N·Q4Q5MZHPMA').click()
+    page.locator('[data-cad-overlap-chooser]').get_by_role('button', name='中點 · 節點 N·Q4Q5MZHPMA').click()
     grip = page.locator('[data-cad-node-grip]').bounding_box()
     x, y = grip['x'] + grip['width'] / 2, grip['y'] + grip['height'] / 2
     page.mouse.move(x, y)
@@ -1020,13 +1020,13 @@ def test_cad_node_move_rejects_disconnecting_interior_joint(context, workspace_p
     page.mouse.move(x, y - 50, steps=5)
     page.mouse.up()
     assert page.locator('[data-client-key="n3"] circle').first.get_attribute('cy') == '0'
-    assert '连接' in page.locator('#workspace-error').inner_text()
-    assert page.locator('#workspace-save-status').inner_text() == '未保存修改：无'
+    assert '連線' in page.locator('#workspace-error').inner_text()
+    assert page.locator('#workspace-save-status').inner_text() == '未儲存修改：無'
     y_input = page.locator('[data-property-y]')
     y_input.fill('100')
     y_input.press('Tab')
     assert page.locator('[data-property-y]').input_value() == '0'
-    assert page.locator('#workspace-save-status').inner_text() == '未保存修改：无'
+    assert page.locator('#workspace-save-status').inner_text() == '未儲存修改：無'
 
 
 @pytest.mark.browser
@@ -1036,7 +1036,7 @@ def test_cad_double_click_focuses_editable_properties(context, workspace_page):
     save_physical_draft(actor=owner, project=project, payload=valid_payload(material, section))
     page = workspace_page(user=owner, project=project)
     page.locator('[data-client-key="n1"] circle').dblclick(force=True)
-    assert page.locator('[data-property-identity]').text_content() == '左 · 节点 N·M5VYXOCM44'
+    assert page.locator('[data-property-identity]').text_content() == '左 · 節點 N·M5VYXOCM44'
     assert page.evaluate("document.activeElement?.hasAttribute('data-property-x')") is True
 
 
@@ -1053,10 +1053,10 @@ def test_cad_ambiguous_nearby_objects_require_explicit_choice(context, workspace
     page.mouse.click(x + 8.5, y - 4.5)
     chooser = page.locator('[data-cad-overlap-chooser]')
     assert chooser.count() == 1
-    assert '左 · 节点 N·M5VYXOCM44' in chooser.inner_text()
-    assert '连接' in chooser.inner_text()
+    assert '左 · 節點 N·M5VYXOCM44' in chooser.inner_text()
+    assert '連線' in chooser.inner_text()
     assert page.locator('[data-client-key="n1"]').get_attribute('data-selected') == 'false'
-    chooser.get_by_role('button', name='左 · 节点 N·M5VYXOCM44').click()
+    chooser.get_by_role('button', name='左 · 節點 N·M5VYXOCM44').click()
     assert chooser.count() == 0
     assert page.locator('[data-client-key="n1"]').get_attribute('data-selected') == 'true'
 
@@ -1070,10 +1070,10 @@ def test_cad_exact_overlap_requires_explicit_choice(context, workspace_page):
     page.locator('[data-client-key="n1"] circle').click(force=True)
     chooser = page.locator('[data-cad-overlap-chooser]')
     assert chooser.count() == 1
-    assert '左 · 节点 N·M5VYXOCM44' in chooser.inner_text()
-    assert '连接' in chooser.inner_text()
+    assert '左 · 節點 N·M5VYXOCM44' in chooser.inner_text()
+    assert '連線' in chooser.inner_text()
     assert page.locator('[data-client-key="n1"]').get_attribute('data-selected') == 'false'
-    chooser.get_by_role('button', name='左 · 节点 N·M5VYXOCM44').click()
+    chooser.get_by_role('button', name='左 · 節點 N·M5VYXOCM44').click()
     assert page.locator('[data-client-key="n1"]').get_attribute('data-selected') == 'true'
 
 
@@ -1128,15 +1128,15 @@ def test_cad_undo_after_save_keeps_current_server_version(context, workspace_pag
     page.locator('[data-workspace-tool="NODE"]').click()
     canvas.click(position={'x': 200, 'y': 200})
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     saved_version = page.locator('#workspace-draft-version').inner_text()
     canvas.focus()
     page.keyboard.press('ControlOrMeta+z')
     assert page.locator('[data-object-kind="GeometryNode"]').count() == 0
     assert page.locator('#workspace-draft-version').inner_text() == saved_version
-    assert page.locator('#workspace-save-status').inner_text() == '未保存修改：有'
+    assert page.locator('#workspace-save-status').inner_text() == '未儲存修改：有'
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-status-bar').textContent.includes('未保存修改：无')")
+    page.wait_for_function("document.querySelector('#workspace-status-bar').textContent.includes('未儲存修改：無')")
     assert page.locator('#workspace-draft-version').inner_text() != saved_version
 
 
@@ -1157,11 +1157,11 @@ def test_cad_undo_after_save_does_not_rewrite_historical_analysis_run(context, w
     page.locator('[data-workspace-tool="NODE"]').click()
     page.locator('#workspace-canvas').click(position={'x': 200, 'y': 200})
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.locator('#workspace-canvas').focus()
     page.keyboard.press('ControlOrMeta+z')
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     monkeypatch.setenv('DJANGO_ALLOW_ASYNC_UNSAFE', 'true')
     historical = AnalysisRun.objects.select_related('model_revision').get(pk=historical.pk)
     assert (historical.model_revision.source_draft_version,
@@ -1262,14 +1262,14 @@ def test_cad_property_edit_syncs_undo_button_and_saved_checkpoint(context, works
     page.locator('[data-client-key="n1"] circle').click(force=True)
     assert page.locator('[data-cad-undo]').is_disabled()
     label = page.locator('[data-property-label]')
-    label.fill('新标签')
+    label.fill('新標籤')
     label.press('Tab')
     assert page.locator('[data-cad-undo]').is_enabled()
-    assert page.locator('#workspace-save-status').inner_text() == '未保存修改：有'
+    assert page.locator('#workspace-save-status').inner_text() == '未儲存修改：有'
     label = page.locator('[data-property-label]')
     label.fill('左')
     label.press('Tab')
-    assert page.locator('#workspace-save-status').inner_text() == '未保存修改：无'
+    assert page.locator('#workspace-save-status').inner_text() == '未儲存修改：無'
 
 
 @pytest.mark.browser
@@ -1280,7 +1280,7 @@ def test_cad_undo_redo_node_grip_move(context, workspace_page):
     page = workspace_page(user=owner, project=project)
     canvas = page.locator('#workspace-canvas')
     page.locator('[data-client-key="n1"] circle').click(force=True)
-    page.locator('[data-cad-overlap-chooser]').get_by_role('button', name='左 · 节点 N·M5VYXOCM44').click()
+    page.locator('[data-cad-overlap-chooser]').get_by_role('button', name='左 · 節點 N·M5VYXOCM44').click()
     box = page.locator('[data-cad-node-grip]').bounding_box()
     x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
     page.mouse.move(x, y)
@@ -1363,10 +1363,10 @@ def test_decimal_node_save_reload_and_connected_node_noop(context, workspace_pag
     page.locator('[data-client-key="node-1"] circle').click(force=True)
     page.locator('[data-client-key="node-2"] circle').click(force=True)
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.locator('[data-workspace-tool="NODE"]').click()
     page.locator('[data-client-key="node-1"] circle').click(force=True)
-    assert '无' in page.locator('#workspace-save-status').inner_text()
+    assert '無' in page.locator('#workspace-save-status').inner_text()
     page.reload()
     saved = page.evaluate("JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft")
     assert [(node['x_mm'], node['y_mm']) for node in saved['nodes']] == [(12.4,7.6),(112.4,7.6)]
@@ -1396,17 +1396,17 @@ def test_direct_joint_click_selects_node_and_shift_click_toggles(context, worksp
     save_physical_draft(actor=owner, project=project, payload=draft)
     page = workspace_page(user=owner, project=project)
     page.locator('[data-client-key="c1"] rect').click(force=True)
-    page.locator('[data-cad-overlap-chooser]').get_by_role('button', name='左 · 节点 N·M5VYXOCM44').click()
+    page.locator('[data-cad-overlap-chooser]').get_by_role('button', name='左 · 節點 N·M5VYXOCM44').click()
     assert page.locator('[data-client-key="n1"]').get_attribute('data-selected') == 'true'
     page.locator('[data-client-key="c1"] rect').click(force=True, modifiers=['Shift'])
-    page.locator('[data-cad-overlap-chooser]').get_by_role('button', name='左 · 节点 N·M5VYXOCM44').click()
+    page.locator('[data-cad-overlap-chooser]').get_by_role('button', name='左 · 節點 N·M5VYXOCM44').click()
     assert page.locator('[data-client-key="n1"]').get_attribute('data-selected') == 'false'
     page.locator('[data-client-key="n1"] circle').click(force=True)
-    page.locator('[data-cad-overlap-chooser]').get_by_role('button', name='左 · 节点 N·M5VYXOCM44').click()
+    page.locator('[data-cad-overlap-chooser]').get_by_role('button', name='左 · 節點 N·M5VYXOCM44').click()
     page.locator('[data-client-key="n2"] circle').click(force=True, modifiers=['Shift'])
     assert page.locator('[data-client-key="n1"]').get_attribute('data-selected') == 'true'
     assert page.locator('[data-client-key="n2"]').get_attribute('data-selected') == 'true'
-    assert '已选择 2 个对象' in page.locator('#workspace-properties-panel').inner_text()
+    assert '已選擇 2 個物件' in page.locator('#workspace-properties-panel').inner_text()
 
 
 @pytest.mark.browser
@@ -1446,8 +1446,8 @@ def test_blank_project_creates_first_member_from_explicit_material_and_section(c
     owner, project, material, section = context
     page = workspace_page(user=owner, project=project)
 
-    assert page.get_by_text(f"当前账号：{owner.username}").is_visible()
-    assert page.get_by_text("可编辑（项目所有者）").is_visible()
+    assert page.get_by_text(f"當前賬號：{owner.username}").is_visible()
+    assert page.get_by_text("可編輯（專案所有者）").is_visible()
     page.locator("[data-member-material]").select_option(str(material.id))
     page.locator("[data-member-section]").select_option(str(section.id))
 
@@ -1462,7 +1462,7 @@ def test_blank_project_creates_first_member_from_explicit_material_and_section(c
 
     assert page.locator('[data-client-key="member-1"]').count() == 1
     page.locator("#workspace-save").click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     member = page.evaluate("JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft.physical_members[0]")
     assert member["material_id"] == material.id
@@ -1688,11 +1688,11 @@ def test_pointer_snap_markers_and_unconnected_intersection_warning_are_visual_on
     page.locator('[data-workspace-tool="NODE"]').click()
 
     page.locator('[data-client-key="n1"] circle').hover(force=True)
-    assert '节点' in page.locator('[data-cad-snap-marker][data-snap-type="NODE"]').text_content()
+    assert '節點' in page.locator('[data-cad-snap-marker][data-snap-type="NODE"]').text_content()
 
     canvas_box = canvas.bounding_box()
     canvas.hover(position={"x": canvas_box["width"] * 0.2, "y": canvas_box["height"] * 0.3}, force=True)
-    assert '网格' in page.locator('[data-cad-snap-marker][data-snap-type="GRID"]').text_content()
+    assert '網格' in page.locator('[data-cad-snap-marker][data-snap-type="GRID"]').text_content()
 
     crossing_screen = page.evaluate("""() => {
       const world = document.querySelector('[data-world-layer]');
@@ -1701,9 +1701,9 @@ def test_pointer_snap_markers_and_unconnected_intersection_warning_are_visual_on
     }""")
     page.mouse.move(crossing_screen["x"], crossing_screen["y"])
     marker = page.locator('[data-cad-snap-marker][data-snap-type="INT"]')
-    assert '交点' in marker.text_content()
+    assert '交點' in marker.text_content()
     assert marker.evaluate("element => getComputedStyle(element).pointerEvents") == "none"
-    assert "这里有构件交叉，但尚未建立连接。" in page.locator("[data-modeling-instruction]").text_content()
+    assert "這裡有構件交叉，但尚未建立連線。" in page.locator("[data-modeling-instruction]").text_content()
     assert page.locator('[data-object-kind="Connection"]').count() == connection_count
 
 
@@ -1721,7 +1721,7 @@ def test_grid_snap_off_preserves_object_candidates(context, workspace_page):
     }""")
     assert result['candidateKey'] == 'NODE:n1'
     page.locator("[data-cad-snap]").click()
-    assert "对象捕捉: 开" in page.locator("#workspace-snap-indicator").text_content()
+    assert "物件捕捉: 開" in page.locator("#workspace-snap-indicator").text_content()
 
 
 @pytest.mark.browser
@@ -1741,8 +1741,8 @@ def test_visible_cad_controls_toggle_and_fit_without_module_imports(context, wor
     snap.click()
     assert ortho.get_attribute("aria-pressed") == "true"
     assert snap.get_attribute("aria-pressed") == "false"
-    assert "ORTHO: 开" in page.locator("#workspace-snap-indicator").text_content()
-    assert "SNAP: 关" in page.locator("#workspace-snap-indicator").text_content()
+    assert "ORTHO: 開" in page.locator("#workspace-snap-indicator").text_content()
+    assert "SNAP: 關" in page.locator("#workspace-snap-indicator").text_content()
 
     canvas = page.locator("#workspace-canvas")
     before = canvas.locator("[data-world-layer]").get_attribute("transform")
@@ -1805,7 +1805,7 @@ def test_property_and_delete_controls_edit_persist_and_block_dependencies(contex
     page.locator('[data-client-key="n2"] circle').click(force=True)
     page.locator("[data-property-x]").fill("1200")
     page.locator("[data-property-y]").fill("100")
-    page.locator("[data-property-label]").fill("右端节点")
+    page.locator("[data-property-label]").fill("右端節點")
     page.locator("[data-property-label]").press("Tab")
 
     page.locator('[data-client-key="m1"] line').click(force=True)
@@ -1833,12 +1833,12 @@ def test_property_and_delete_controls_edit_persist_and_block_dependencies(contex
     assert page.locator('[data-client-key="node-1"]').count() == 0
 
     page.locator("#workspace-save").click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     page.locator('[data-client-key="n2"] circle').click(force=True)
     assert page.locator("[data-property-x]").input_value() == "1200"
     assert page.locator("[data-property-y]").input_value() == "100"
-    assert page.locator("[data-property-label]").input_value() == "右端节点"
+    assert page.locator("[data-property-label]").input_value() == "右端節點"
     page.locator('[data-client-key="m1"] line').click(force=True)
     assert page.locator("[data-property-material]").input_value() == str(alternate_material.id)
     assert page.locator("[data-property-section]").input_value() == str(alternate_section.id)
@@ -2111,7 +2111,7 @@ def test_workspace_report_without_successful_run_shows_analyze_guidance(context,
     page = workspace_page(user=owner, project=project)
 
     page.wait_for_function("document.querySelector('#workspace-report-view').textContent.length > 0")
-    assert page.locator('#workspace-report-view').text_content() == '还没有可用的计算书资料。请先完成一次成功分析。'
+    assert page.locator('#workspace-report-view').text_content() == '還沒有可用的計算書資料。請先完成一次成功分析。'
 
 
 @pytest.mark.browser
@@ -2134,11 +2134,11 @@ def test_report_reasoning_ignores_stale_loads_and_disables_failed_load(context, 
       const failed = workspace.load(3); pending.get('/runs/3/reasoning/')({response:{ok:false},body:{ok:false,error:{message:'LOAD FAILED'}}}); await failed;
       return {afterRace, posts, failedForm:!!root.querySelector('form'), failedText:root.textContent, errors};
     }""")
-    assert result['afterRace'] == {'heading': '我的设计说明', 'value': 'RUN TWO'}
+    assert result['afterRace'] == {'heading': '我的設計說明', 'value': 'RUN TWO'}
     assert result['posts'][0]['url'] == '/runs/2/reasoning/'
     assert result['posts'][0]['fields']['final_conclusion'] == 'RUN TWO'
     assert result['failedForm'] is False
-    assert '加载失败' in result['failedText']
+    assert '載入失敗' in result['failedText']
     assert result['errors'] == ['LOAD FAILED']
 
 
@@ -2155,7 +2155,7 @@ def test_report_selection_invalidates_previously_displayed_report(context, works
     page.locator('[data-ux-stage-target="summary"]').click()
     page.locator('#workspace-run-select').select_option(str(run.id))
     page.wait_for_function("document.querySelector('#workspace-report-view h2')")
-    assert '计算书资料' in page.locator('#workspace-report-view').text_content()
+    assert '計算書資料' in page.locator('#workspace-report-view').text_content()
 
     page.locator('#workspace-run-select').select_option('')
 
@@ -2180,12 +2180,12 @@ def test_workspace_modeling_tools_mutate_draft_and_save(context, workspace_page)
     canvas.click(position={'x': 300, 'y': 180})
     node_count = page.locator('[data-object-kind="GeometryNode"]').count()
     assert node_count == 3
-    assert page.locator('#workspace-save-status').text_content() == '未保存修改：有'
+    assert page.locator('#workspace-save-status').text_content() == '未儲存修改：有'
 
     page.locator('[data-workspace-tool="MEMBER"]').click()
     connection_rect = page.locator('[data-client-key="c1"] rect')
     connection_rect.click(force=True)
-    assert page.locator('[data-modeling-instruction]').text_content() == '请选择构件的终点（节点或空白位置）。按 Esc 可取消。'
+    assert page.locator('[data-modeling-instruction]').text_content() == '請選擇構件的終點（節點或空白位置）。按 Esc 可取消。'
     end_node = page.locator('[data-object-kind="GeometryNode"]').last.locator('circle')
     end_node.click(force=True)
     assert page.locator('[data-object-kind="PhysicalMember"]').count() == 2
@@ -2203,8 +2203,8 @@ def test_workspace_modeling_tools_mutate_draft_and_save(context, workspace_page)
 
     assert 'csrftoken=' in page.evaluate('document.cookie')
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent === '未保存修改：无'")
-    assert page.locator('#workspace-draft-version').text_content() == '当前草稿 v2'
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent === '未儲存修改：無'")
+    assert page.locator('#workspace-draft-version').text_content() == '當前草稿 v2'
 
 
 @pytest.mark.browser
@@ -2246,11 +2246,11 @@ def test_workspace_modeling_tools_are_unavailable_for_read_only_viewer(context, 
     assert page.locator('#workspace-save').is_disabled()
     canvas = page.locator('#workspace-canvas')
     before_zoom = canvas.locator('[data-world-layer]').get_attribute('transform')
-    zoom_in = page.get_by_role('button', name='放大画布')
+    zoom_in = page.get_by_role('button', name='放大畫布')
     zoom_in.focus()
     page.keyboard.press('Enter')
     assert canvas.locator('[data-world-layer]').get_attribute('transform') != before_zoom
-    fit = page.get_by_role('button', name='显示全图')
+    fit = page.get_by_role('button', name='顯示全圖')
     fit.focus()
     page.keyboard.press('Enter')
     assert page.evaluate("document.activeElement === document.querySelector('[data-cad-fit]')") is True
@@ -2267,13 +2267,13 @@ def test_workspace_properties_edit_support_and_load_and_persist(context, workspa
     page.locator('#workspace-canvas').click(position={'x': 300, 'y': 180})
     page.locator('[data-workspace-tool="SELECT"]').click()
     page.locator('[data-object-kind="GeometryNode"]').last.locator('circle').click(force=True)
-    assert page.locator('[data-property-identity]').text_content() == '节点 N1'
+    assert page.locator('[data-property-identity]').text_content() == '節點 N1'
     assert 'node-1' not in page.locator('[data-property-identity]').text_content()
     page.locator('[data-client-key="m1"] line').click(force=True)
-    assert page.locator('[data-property-identity]').text_content() == '杆件 · 构件 M·ZIG7FSK2UF'
+    assert page.locator('[data-property-identity]').text_content() == '杆件 · 構件 M·ZIG7FSK2UF'
     page.locator('[data-client-key="c1"]').focus()
     page.keyboard.press('Enter')
-    assert page.locator('[data-property-identity]').text_content() == '左 · 节点 N·M5VYXOCM44'
+    assert page.locator('[data-property-identity]').text_content() == '左 · 節點 N·M5VYXOCM44'
     assert page.locator('[data-workspace-tool="SELECT"]').get_attribute('aria-pressed') == 'true'
 
     page.locator('[data-client-key="s1"] path').click(force=True)
@@ -2283,17 +2283,17 @@ def test_workspace_properties_edit_support_and_load_and_persist(context, workspa
     assert support_type.input_value() == 'ROLLER_X'
     support_type.select_option('ROLLER_Y')
     assert support_type.input_value() == 'ROLLER_Y'
-    assert page.locator('#workspace-save-status').text_content() == '未保存修改：有'
+    assert page.locator('#workspace-save-status').text_content() == '未儲存修改：有'
 
     page.locator('[data-client-key="l1"] [data-load-stem]').click(force=True)
-    assert page.locator('[data-property-identity]').text_content() == '荷载 · 荷载 L·FACLVVX6SS'
+    assert page.locator('[data-property-identity]').text_content() == '荷載 · 荷載 L·FACLVVX6SS'
     page.locator('[data-property-fx]').fill('0')
     page.locator('[data-property-fy]').fill('-250')
     assert page.locator('[data-property-fx]').input_value() == '0'
     assert page.locator('[data-property-fy]').input_value() == '-250'
 
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent === '未保存修改：无'")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent === '未儲存修改：無'")
     page.reload()
 
     page.locator('[data-client-key="s1"] path').click(force=True)
@@ -2307,11 +2307,11 @@ def test_workspace_properties_edit_support_and_load_and_persist(context, workspa
 @pytest.mark.django_db(transaction=True)
 def test_save_check_error_presentation(context, workspace_page):
     owner, project, material, section = context; page=workspace_page(user=owner,project=project)
-    result=page.evaluate("""async()=>{const {applyWorkspaceEditorAction,applyWorkspaceSaveSuccess,focusWorkspaceIssue}=await import('/static/projects/workspace/state.js');const {createWorkspaceWorkflow}=await import('/static/projects/workspace/workflow.js');const {normalizeApiError,presentWorkspaceError}=await import('/static/projects/workspace/errors.js');const bootstrap=JSON.parse(document.querySelector('#workspace-bootstrap').textContent);const initial={draft:bootstrap.draft,draftVersion:0,dirty:false,selectedObject:null,focusedObject:null};const dirty=applyWorkspaceEditorAction(initial,{type:'CREATE_NODE',node:{client_key:'n1',x_mm:1,y_mm:2,label:'n'}});const responses=[{response:{ok:true},body:{ok:true,draft_version:7,validation:{errors:[],warnings:[]}}},{response:{ok:false},body:{ok:false,error:{code:'STALE_DRAFT',message:'ignored',details:{}}}},{response:{ok:true},body:{ok:false,draft_version:7,issues:[{code:'BACKEND_ISSUE',human_message:'后端检查发现问题',physical_object:{kind:'PHYSICAL_MEMBER',client_key:'m1'}}]}}];const calls=[];const workflow=createWorkspaceWorkflow({urls:{save:'/save/',check:'/check/'},request:async(url,payload)=>{calls.push({url,payload});return responses.shift();}});const saveResponse=await workflow.saveDraft(dirty.draft);const saved=applyWorkspaceSaveSuccess(dirty,saveResponse,dirty.draft);const later=applyWorkspaceEditorAction(dirty,{type:'CREATE_NODE',node:{client_key:'n2',x_mm:3,y_mm:4,label:'later'}});const pendingEdit=applyWorkspaceSaveSuccess(later,saveResponse,dirty.draft);let stale;try{await workflow.saveDraft(saved.draft)}catch(error){stale=presentWorkspaceError(error)}const checked=await workflow.checkModel(saved.draftVersion);const focused=focusWorkspaceIssue(saved,checked.issues[0]);const normalized=normalizeApiError({error:{code:'INVALID_DRAFT',message:'x',details:{field:'nodes'}}});const network=presentWorkspaceError({code:'REQUEST_FAILED',message:'Failed to fetch'});return {dirty:{dirty:dirty.dirty,version:dirty.draftVersion},saved:{dirty:saved.dirty,version:saved.draftVersion,draftVersion:saved.draft.version},pendingEdit:{dirty:pendingEdit.dirty,version:pendingEdit.draftVersion,draftVersion:pendingEdit.draft.version,nodes:pendingEdit.draft.nodes.length},stale,network,check:{url:calls[2].url,payload:calls[2].payload,issues:checked.issues.length},focused:{selected:focused.selectedObject,focused:focused.focusedObject},normalized,calls,mechanics:typeof window.Truss2DSolver};}""")
+    result=page.evaluate("""async()=>{const {applyWorkspaceEditorAction,applyWorkspaceSaveSuccess,focusWorkspaceIssue}=await import('/static/projects/workspace/state.js');const {createWorkspaceWorkflow}=await import('/static/projects/workspace/workflow.js');const {normalizeApiError,presentWorkspaceError}=await import('/static/projects/workspace/errors.js');const bootstrap=JSON.parse(document.querySelector('#workspace-bootstrap').textContent);const initial={draft:bootstrap.draft,draftVersion:0,dirty:false,selectedObject:null,focusedObject:null};const dirty=applyWorkspaceEditorAction(initial,{type:'CREATE_NODE',node:{client_key:'n1',x_mm:1,y_mm:2,label:'n'}});const responses=[{response:{ok:true},body:{ok:true,draft_version:7,validation:{errors:[],warnings:[]}}},{response:{ok:false},body:{ok:false,error:{code:'STALE_DRAFT',message:'ignored',details:{}}}},{response:{ok:true},body:{ok:false,draft_version:7,issues:[{code:'BACKEND_ISSUE',human_message:'後端檢查發現問題',physical_object:{kind:'PHYSICAL_MEMBER',client_key:'m1'}}]}}];const calls=[];const workflow=createWorkspaceWorkflow({urls:{save:'/save/',check:'/check/'},request:async(url,payload)=>{calls.push({url,payload});return responses.shift();}});const saveResponse=await workflow.saveDraft(dirty.draft);const saved=applyWorkspaceSaveSuccess(dirty,saveResponse,dirty.draft);const later=applyWorkspaceEditorAction(dirty,{type:'CREATE_NODE',node:{client_key:'n2',x_mm:3,y_mm:4,label:'later'}});const pendingEdit=applyWorkspaceSaveSuccess(later,saveResponse,dirty.draft);let stale;try{await workflow.saveDraft(saved.draft)}catch(error){stale=presentWorkspaceError(error)}const checked=await workflow.checkModel(saved.draftVersion);const focused=focusWorkspaceIssue(saved,checked.issues[0]);const normalized=normalizeApiError({error:{code:'INVALID_DRAFT',message:'x',details:{field:'nodes'}}});const network=presentWorkspaceError({code:'REQUEST_FAILED',message:'Failed to fetch'});return {dirty:{dirty:dirty.dirty,version:dirty.draftVersion},saved:{dirty:saved.dirty,version:saved.draftVersion,draftVersion:saved.draft.version},pendingEdit:{dirty:pendingEdit.dirty,version:pendingEdit.draftVersion,draftVersion:pendingEdit.draft.version,nodes:pendingEdit.draft.nodes.length},stale,network,check:{url:calls[2].url,payload:calls[2].payload,issues:checked.issues.length},focused:{selected:focused.selectedObject,focused:focused.focusedObject},normalized,calls,mechanics:typeof window.Truss2DSolver};}""")
     assert result['dirty'] == {'dirty':True,'version':0} and result['saved'] == {'dirty':False,'version':7,'draftVersion':7}
-    assert result['stale'] == {'what':'无法保存当前模型','why':'当前模型版本已发生变化，请重新加载后再继续。','nextAction':'重新加载页面后再继续编辑。','technicalCode':'STALE_DRAFT'}
+    assert result['stale'] == {'what':'無法儲存當前模型','why':'當前模型版本已發生變化，請重新載入後再繼續。','nextAction':'重新載入頁面後再繼續編輯。','technicalCode':'STALE_DRAFT'}
     assert result['pendingEdit'] == {'dirty':True,'version':7,'draftVersion':7,'nodes':2}
-    assert result['network'] == {'what':'当前操作未完成','why':'网络或服务器暂时不可用。','nextAction':'请检查网络连接后重试。','technicalCode':'REQUEST_FAILED'}
+    assert result['network'] == {'what':'當前操作未完成','why':'網路或伺服器暫時不可用。','nextAction':'請檢查網路連線後重試。','technicalCode':'REQUEST_FAILED'}
     assert result['check'] == {'url':'/check/','payload':{'expected_draft_version':7},'issues':1}
     assert result['focused'] == {'selected':{'kind':'PHYSICAL_MEMBER','clientKey':'m1'},'focused':{'kind':'PHYSICAL_MEMBER','clientKey':'m1'}}
     assert result['normalized'] == {'code':'INVALID_DRAFT','message':'x','details':{'field':'nodes'}} and result['calls'][0]['url'] == '/save/' and result['mechanics'] == 'undefined'
@@ -2403,8 +2403,8 @@ def test_analyze_level_one_and_stale_run(context, workspace_page):
       const withoutPrediction = await workspace.analyze(4, null);
       const completedPrediction = await workspace.analyze(4, 12);
       const teaching = {runId:31,runNumber:1,historical:false,canLinkCanvas:true,comparisonAvailable:true,
-        members:[{key:'m1',label:'构件一',actualState:'TENSION'},{key:'m2',label:'构件二',actualState:'COMPRESSION'},{key:'m3',label:'构件三',actualState:'ZERO_FORCE'}],
-        displacement:{available:true,maximumMm:4.2,candidates:[{id:'connection:c2',label:'连接'}]}};
+        members:[{key:'m1',label:'構件一',actualState:'TENSION'},{key:'m2',label:'構件二',actualState:'COMPRESSION'},{key:'m3',label:'構件三',actualState:'ZERO_FORCE'}],
+        displacement:{available:true,maximumMm:4.2,candidates:[{id:'connection:c2',label:'連線'}]}};
       const current = showLevelOne(teaching);
       const stale = showLevelOne({...teaching,historical:true,canLinkCanvas:false});
       const failed = createResultsWorkspace({urls:{analyze:'/analyze/',resultTemplate:'/analyses/{run_id}/data/'},post:async()=>({response:{ok:false},body:{ok:false,error:{code:'STALE_DRAFT',message:'stale'}}}),get:async()=>{throw new Error('must not fetch')}});
@@ -2415,9 +2415,9 @@ def test_analyze_level_one_and_stale_run(context, workspace_page):
     assert result['calls'][2] == {'url':'/analyze/','payload':{'expected_draft_version':4,'prediction_id':12}}
     assert result['withoutPrediction']['predictionId'] is None and result['completedPrediction']['predictionId'] == 12
     assert result['current']['stale'] is False and result['stale']['stale'] is True
-    assert result['current']['maximum'] == {'maximum_displacement_mm':4.2,'candidate_analysis_node_ids':['connection:c2'],'displayCandidateLabels':['连接']}
+    assert result['current']['maximum'] == {'maximum_displacement_mm':4.2,'candidate_analysis_node_ids':['connection:c2'],'displayCandidateLabels':['連線']}
     assert result['current']['members'] == [
-        {'physicalMemberClientKey':'m1','displayLabel':'构件一','state':'TENSION'}, {'physicalMemberClientKey':'m2','displayLabel':'构件二','state':'COMPRESSION'}, {'physicalMemberClientKey':'m3','displayLabel':'构件三','state':'ZERO_FORCE'},
+        {'physicalMemberClientKey':'m1','displayLabel':'構件一','state':'TENSION'}, {'physicalMemberClientKey':'m2','displayLabel':'構件二','state':'COMPRESSION'}, {'physicalMemberClientKey':'m3','displayLabel':'構件三','state':'ZERO_FORCE'},
     ]
     assert result['failure'] == 'STALE_DRAFT' and result['failedState']['run'] is None
     assert result['mechanics'] == 'undefined'
@@ -2427,9 +2427,9 @@ def test_analyze_level_one_and_stale_run(context, workspace_page):
 @pytest.mark.django_db(transaction=True)
 def test_compare_explain_states_and_canvas_link(context, workspace_page):
     owner, project, material, section = context; save_physical_draft(actor=owner,project=project,payload=valid_payload(material,section)); page=workspace_page(user=owner,project=project)
-    result=page.evaluate("""async()=>{const x=await import('/static/projects/workspace/results.js');const c=x.showComparison({comparison_available:true,member_comparisons:[{physical_member_client_key:'m1',comparison_status:'MATCH',actual:{actual_state:'MIXED',segments:[{analysis_member_id:'m1:1',teaching_state:'TENSION'},{analysis_member_id:'m1:2',teaching_state:'COMPRESSION'}]}}]});const n=x.showComparison({comparison_available:false,reason:'NO_PREDICTION'});const e=x.showExplanation({blocks:[{subject:{kind:'PHYSICAL_MEMBER',physical_member_client_key:'m1'},message_zh_CN:{level_1:'后端说明'},facts:{segments:[{analysis_member_id:'m1:1'}]}}]});const svg=document.querySelector('#workspace-canvas');const f=x.focusPhysicalMember('m1',(key)=>svg.querySelector('[data-client-key="'+key+'"]').getAttribute('tabindex'));return {c,n,e,f,mechanics:typeof window.Truss2DSolver}}""")
+    result=page.evaluate("""async()=>{const x=await import('/static/projects/workspace/results.js');const c=x.showComparison({comparison_available:true,member_comparisons:[{physical_member_client_key:'m1',comparison_status:'MATCH',actual:{actual_state:'MIXED',segments:[{analysis_member_id:'m1:1',teaching_state:'TENSION'},{analysis_member_id:'m1:2',teaching_state:'COMPRESSION'}]}}]});const n=x.showComparison({comparison_available:false,reason:'NO_PREDICTION'});const e=x.showExplanation({blocks:[{subject:{kind:'PHYSICAL_MEMBER',physical_member_client_key:'m1'},message_zh_CN:{level_1:'後端說明'},facts:{segments:[{analysis_member_id:'m1:1'}]}}]});const svg=document.querySelector('#workspace-canvas');const f=x.focusPhysicalMember('m1',(key)=>svg.querySelector('[data-client-key="'+key+'"]').getAttribute('tabindex'));return {c,n,e,f,mechanics:typeof window.Truss2DSolver}}""")
     assert result['c'][0]['status'] == 'MATCH' and result['c'][0]['actual']['actual_state'] == 'MIXED'
-    assert result['n']['reason'] == 'NO_PREDICTION' and result['e'][0]['text'] == '后端说明'
+    assert result['n']['reason'] == 'NO_PREDICTION' and result['e'][0]['text'] == '後端說明'
     assert result['f'] == '0' and result['mechanics'] == 'undefined'
 
 
@@ -2469,20 +2469,20 @@ def test_beginner_labels_mixed_evidence_and_frozen_copy(context, workspace_page)
         engineeringStale:engineeringRoot.textContent,
       };
     }""")
-    assert result["labels"] == ["节点 N·M5VYXOCM44", "构件 M·ZIG7FSK2UF", "连接 C·2D3DDSQ53O", "支座 S·5C6BMPEC53", "荷载 L·FACLVVX6SS"]
-    assert "一根实际构件在分析模型中可能被分成多个分析段，这些分析段的受力状态并不完全相同。" in result["comparison"]
+    assert result["labels"] == ["節點 N·M5VYXOCM44", "構件 M·ZIG7FSK2UF", "連線 C·2D3DDSQ53O", "支座 S·5C6BMPEC53", "荷載 L·FACLVVX6SS"]
+    assert "一根實際構件在分析模型中可能被分成多個分析段，這些分析段的受力狀態並不完全相同。" in result["comparison"]
     assert "分析段 1" in result["comparison"] and "12.5 N" in result["comparison"] and "受拉" in result["comparison"]
-    assert "分析段 2" in result["comparison"] and "-4.25 N" in result["comparison"] and "受压" in result["comparison"]
+    assert "分析段 2" in result["comparison"] and "-4.25 N" in result["comparison"] and "受壓" in result["comparison"]
     assert "m1" not in result["comparison"]
-    assert "预测已参与本次分析流程" in result["stale"] and "Prediction" not in result["stale"]
-    assert "不能代表当前草稿" in result["stale"] and "重新分析当前模型" in result["stale"]
-    assert "不能代表当前草稿" in result["engineeringStale"] and "重新分析当前模型" in result["engineeringStale"]
+    assert "預測已參與本次分析流程" in result["stale"] and "Prediction" not in result["stale"]
+    assert "不能代表當前草稿" in result["stale"] and "重新分析當前模型" in result["stale"]
+    assert "不能代表當前草稿" in result["engineeringStale"] and "重新分析當前模型" in result["engineeringStale"]
 
     page.locator('[data-ux-stage-target="prediction"]').click()
-    page.get_by_role("button", name="开始预测").click()
+    page.get_by_role("button", name="開始預測").click()
     prediction = page.locator("#workspace-prediction")
     assert prediction.get_by_role("button", name="近似零力").count() == 1
-    assert "构件 M·ZIG7FSK2UF" in prediction.locator("[data-prediction-members]").text_content()
+    assert "構件 M·ZIG7FSK2UF" in prediction.locator("[data-prediction-members]").text_content()
     assert "m1" not in prediction.locator("[data-prediction-members]").text_content()
 
 
@@ -2540,7 +2540,7 @@ def test_compare_explain_reachable_from_real_analysis_controls(context, workspac
     page.wait_for_function("document.querySelector('[data-result-compare]')")
     page.locator("[data-result-compare]").click()
     page.wait_for_function("document.querySelector('[data-result-comparison]').textContent.length > 0")
-    assert "这次没有保存预测，因此暂时无法比较" in page.locator("[data-result-comparison]").text_content()
+    assert "這次沒有儲存預測，因此暫時無法比較" in page.locator("[data-result-comparison]").text_content()
     page.locator("[data-result-explain]").click()
     page.wait_for_function("document.querySelector('[data-result-explanation]').textContent.length > 0")
     assert page.locator("[data-result-explanation] [data-explanation-block]").count() > 0
@@ -2599,7 +2599,7 @@ def test_historical_explicit_run_selection_restores_all_student_artifacts(contex
             arg=ordinal,
         )
         assert f"第 {ordinal} 次分析" in page.locator("#workspace-results").text_content()
-        assert "较早的模型版本" in page.locator("#workspace-results").text_content()
+        assert "較早的模型版本" in page.locator("#workspace-results").text_content()
         assert page.locator('#workspace-report-reasoning [name="final_conclusion"]').input_value() == reasoning
         assert page.locator('#workspace-reflection [name="original_reasoning"]').input_value() == reflection
         assert f"第 {ordinal} 次分析" in page.locator("#workspace-report-view").text_content()
@@ -2662,7 +2662,7 @@ def test_switching_to_failed_run_clears_engineering_details_and_canvas_overlay(c
     assert page.locator('#workspace-canvas [data-result-state="TENSION"]').count() > 0
 
     page.locator("#workspace-run-select").select_option(str(failed.id))
-    page.wait_for_function("document.querySelector('#workspace-results').textContent.includes('这次分析未完成')")
+    page.wait_for_function("document.querySelector('#workspace-results').textContent.includes('這次分析未完成')")
     assert f'#{failed.id}' not in page.locator('#workspace-results').text_content()
     assert 'SOLVER_FAILED' not in page.locator('#workspace-results').text_content()
     assert page.locator("[data-engineering-content]").text_content() == ""
@@ -2677,7 +2677,7 @@ def test_historical_level_one_uses_revision_snapshot_labels_and_no_stale_overlay
     result = page.evaluate("""async () => {
       const { showLevelOne } = await import('/static/projects/workspace/results.js');
       const {createStudentLabelResolver}=await import('/static/projects/workspace/labels.js');
-      const snapshot = {nodes:[{id:'n1',label:'历史节点'}],connections:[{id:'c1',geometry_node_id:'n1'}],physical_members:[{id:'m1',label:'历史构件'}]};
+      const snapshot = {nodes:[{id:'n1',label:'歷史節點'}],connections:[{id:'c1',geometry_node_id:'n1'}],physical_members:[{id:'m1',label:'歷史構件'}]};
       const data = {source_draft_version:1,result_json:{member_results:[{physical_member_id:'m1',state:'TENSION'}]},level_one:{maximum_displacement:{maximum_displacement_mm:1,candidate_analysis_node_ids:['connection:c1']}}};
       const labels=createStudentLabelResolver(snapshot);
       const view = showLevelOne({runId:7,historical:true,canLinkCanvas:false,comparisonAvailable:false,
@@ -2685,7 +2685,7 @@ def test_historical_level_one_uses_revision_snapshot_labels_and_no_stale_overlay
         displacement:{available:true,maximumMm:1,candidates:[{id:'connection:c1',label:labels.analysisNode('connection:c1')}]}});
       return {label:view.members[0].displayLabel,maximum:view.maximum.displayCandidateLabels,overlay:view.overlay,stale:view.stale};
     }""")
-    assert result == {'label': '历史构件 · 构件 M·ZIG7FSK2UF', 'maximum': ['连接 C·2D3DDSQ53O'], 'overlay': {}, 'stale': True}
+    assert result == {'label': '歷史構件 · 構件 M·ZIG7FSK2UF', 'maximum': ['連線 C·2D3DDSQ53O'], 'overlay': {}, 'stale': True}
 
 
 @pytest.mark.browser
@@ -2737,17 +2737,17 @@ def test_canvas_keyboard_pan_zoom_fit_and_status_semantics(context, workspace_pa
     after_pan = canvas.locator('[data-world-layer]').get_attribute('transform')
     assert after_pan != before_pan
 
-    zoom_in = page.get_by_role('button', name='放大画布')
+    zoom_in = page.get_by_role('button', name='放大畫布')
     zoom_in.focus()
     page.keyboard.press('Enter')
     after_zoom_in = canvas.locator('[data-world-layer]').get_attribute('transform')
     assert after_zoom_in != after_pan
-    zoom_out = page.get_by_role('button', name='缩小画布')
+    zoom_out = page.get_by_role('button', name='縮小畫布')
     zoom_out.focus()
     page.keyboard.press('Enter')
     assert canvas.locator('[data-world-layer]').get_attribute('transform') != after_zoom_in
 
-    fit = page.get_by_role('button', name='显示全图')
+    fit = page.get_by_role('button', name='顯示全圖')
     fit.focus()
     page.keyboard.press('Enter')
     assert page.evaluate("document.activeElement === document.querySelector('[data-cad-fit]')") is True
@@ -2794,8 +2794,8 @@ def test_read_only_manager_sees_completed_reflection_without_authoring_controls(
         analysis_run=run,
         created_by=owner,
         status=Reflection.Status.COMPLETED,
-        original_reasoning="已完成的原判断",
-        unexpected_results="已完成的差异",
+        original_reasoning="已完成的原判斷",
+        unexpected_results="已完成的差異",
         next_iteration_intent="已完成的下一步",
     )
     manager = User.objects.create_user("reflection-manager", role=User.Role.MANAGER)
@@ -2805,10 +2805,10 @@ def test_read_only_manager_sees_completed_reflection_without_authoring_controls(
     page.locator("#workspace-run-select").select_option(str(run.id))
     page.wait_for_function("document.querySelector('#workspace-reflection textarea')")
 
-    assert page.get_by_role('tab', name='我的设计说明').count() == 0
-    page.get_by_role('tab', name='反思（可选）').click()
+    assert page.get_by_role('tab', name='我的設計說明').count() == 0
+    page.get_by_role('tab', name='反思（可選）').click()
     assert page.locator('#workspace-reflection').is_visible()
-    assert page.locator('#workspace-reflection [name="original_reasoning"]').input_value() == "已完成的原判断"
+    assert page.locator('#workspace-reflection [name="original_reasoning"]').input_value() == "已完成的原判斷"
     assert page.locator("#workspace-reflection textarea:enabled").count() == 0
     assert page.locator("#workspace-reflection button").count() == 0
     assert page.locator("#workspace-report-reasoning").count() == 0
@@ -2824,8 +2824,8 @@ def test_reflection_draft_complete_and_readonly(context, workspace_page):
           const { createReflectionWorkspace, renderReflection } = await import('/static/projects/workspace/reflection.js');
           const calls = [];
           const responses = {
-            '/reflection/7/': { ok: true, analysis_run_id:7, status: 'DRAFT', original_reasoning: '原判断', unexpected_results: '', next_iteration_intent: '' },
-            '/reflection/7/complete/': { ok: true, analysis_run_id:7, status: 'COMPLETED', original_reasoning: '原判断', unexpected_results: '不同', next_iteration_intent: '修改' },
+            '/reflection/7/': { ok: true, analysis_run_id:7, status: 'DRAFT', original_reasoning: '原判斷', unexpected_results: '', next_iteration_intent: '' },
+            '/reflection/7/complete/': { ok: true, analysis_run_id:7, status: 'COMPLETED', original_reasoning: '原判斷', unexpected_results: '不同', next_iteration_intent: '修改' },
           };
           const request = async (url, options = {}) => {
             calls.push({ url, options });
@@ -2842,7 +2842,7 @@ def test_reflection_draft_complete_and_readonly(context, workspace_page):
           const root = document.createElement('section');
           renderReflection(root, draft, { readOnly: false, onSave: () => {}, onComplete: () => {}, onSkip: () => {} });
           const draftControls = [...root.querySelectorAll('textarea')].map((x) => ({ name: x.name, value: x.value, disabled: x.disabled }));
-          const hasSkip = [...root.querySelectorAll('button')].some((x) => x.textContent.includes('稍后'));
+          const hasSkip = [...root.querySelectorAll('button')].some((x) => x.textContent.includes('稍後'));
           renderReflection(root, completed, { readOnly: false, onSave: () => {}, onComplete: () => {}, onSkip: () => {} });
           const completedText = root.textContent;
           const completedControls = [...root.querySelectorAll('textarea')].map((x) => x.disabled);
@@ -2883,14 +2883,14 @@ def test_reflection_no_record_skip_is_soft_gate_and_read_only(context, workspace
           root.querySelector('button:last-of-type').click();
           const studentText = root.textContent;
           renderReflection(root, noRecord, { readOnly: true, onSkip: () => { skipped += 1; } });
-          return { noRecord, skipped, started, studentButtons, studentText, readOnlyButtons: root.querySelectorAll('button').length, hasAiContent: /AI|生成|自动/.test(studentText) };
+          return { noRecord, skipped, started, studentButtons, studentText, readOnlyButtons: root.querySelectorAll('button').length, hasAiContent: /AI|生成|自動/.test(studentText) };
         }"""
     )
     assert result['noRecord'] is None
     assert result['skipped'] == 1
     assert result['started'] == 0
-    assert result['studentButtons'] == ['开始反思', '稍后再说']
-    assert '稍后再说' in result['studentText']
+    assert result['studentButtons'] == ['開始反思', '稍後再說']
+    assert '稍後再說' in result['studentText']
     assert result['readOnlyButtons'] == 0
     assert result['hasAiContent'] is False
 
@@ -2939,11 +2939,11 @@ def test_engineering_details_authoritative_values(context, workspace_page):
         'mass': expected['member_results'][0]['mass_g'],
         'totalMass': expected['total_mass_g'],
     }
-    assert all(unit in result['currentText'] for unit in ['ux (mm)', 'Rx (N)', '轴力 (N)', '应力 (MPa)', '质量 (g)'])
-    assert result['missingText'].endswith('总质量：—')
-    assert '总质量：0 g' not in result['missingText']
-    assert '不能代表当前草稿' in result['staleText']
-    assert '请重新分析当前模型' in result['staleText']
+    assert all(unit in result['currentText'] for unit in ['ux (mm)', 'Rx (N)', '軸力 (N)', '應力 (MPa)', '質量 (g)'])
+    assert result['missingText'].endswith('總質量：—')
+    assert '總質量：0 g' not in result['missingText']
+    assert '不能代表當前草稿' in result['staleText']
+    assert '請重新分析當前模型' in result['staleText']
     assert result['detailsClosed'] is True and result['mechanics'] == 'undefined'
 
 
@@ -2964,8 +2964,8 @@ def test_beginner_results_use_guidance_labels_and_rounded_values(context, worksp
     expect(page.locator('#workspace-results [data-student-rounded-value]').first).to_be_visible()
     text = page.locator("#workspace-results").text_content()
 
-    assert all(word in text for word in ["荷载", "支座", "传力", "受拉", "受压", "近似零力"])
-    assert "构件" in text
+    assert all(word in text for word in ["荷載", "支座", "傳力", "受拉", "受壓", "近似零力"])
+    assert "構件" in text
     assert "connection:" not in text
     assert "hash" not in text.lower()
     assert page.locator("#workspace-results [data-student-rounded-value]").count() > 0
@@ -2988,7 +2988,7 @@ def test_beginner_error_uses_what_why_next_without_internal_detail(context, work
     technical = error.locator("details[data-error-technical]")
     assert technical.count() == 0
     assert "EDITOR_NODE_MOVE_ZERO_LENGTH" not in error.text_content()
-    assert "长度为零" in error.locator("[data-error-why]").text_content()
+    assert "長度為零" in error.locator("[data-error-why]").text_content()
 
 
 @pytest.mark.browser
@@ -3041,7 +3041,7 @@ def test_workspace_full_learning_loop(context, workspace_page):
           const {{ showComparison, showExplanation, showEngineeringDetails, renderEngineeringDetails, showLevelOne, renderLevelOne }} = await import('/static/projects/workspace/results.js');
           const {{ buildTeachingView }} = await import('/static/projects/workspace/teaching-view.js');
           const workflow = createWorkspaceWorkflow({{ urls: bootstrap.urls }});
-          const editableDraft = {{ ...bootstrap.draft, physical_members: bootstrap.draft.physical_members.map((member) => ({{ ...member, label: '学习路径杆件' }})) }};
+          const editableDraft = {{ ...bootstrap.draft, physical_members: bootstrap.draft.physical_members.map((member) => ({{ ...member, label: '學習路徑杆件' }})) }};
           const saved = await workflow.saveDraft(editableDraft);
           const checked = await workflow.checkModel(saved.draft_version);
           const prediction = await workflow.createPrediction(saved.draft_version);
@@ -3064,7 +3064,7 @@ def test_workspace_full_learning_loop(context, workspace_page):
           renderEngineeringDetails(detailsRoot, showEngineeringDetails(data.result_json), false);
           const reflection = createReflectionWorkspace({{ urls: bootstrap.urls, workflow }});
           const absent = await reflection.loadReflection(analyzed.analysis_run_id);
-          const draft = await reflection.saveReflection({{ original_reasoning: '先按受力路径判断。', unexpected_results: '结果与预想有差异。', next_iteration_intent: '下一版重新观察支座附近。' }});
+          const draft = await reflection.saveReflection({{ original_reasoning: '先按受力路徑判斷。', unexpected_results: '結果與預想有差異。', next_iteration_intent: '下一版重新觀察支座附近。' }});
           const completed = await reflection.completeReflection();
           const reflectionRoot = document.createElement('section');
           renderReflection(reflectionRoot, completed, {{ readOnly: false }});
@@ -3074,16 +3074,16 @@ def test_workspace_full_learning_loop(context, workspace_page):
             check: checked.ok,
             prediction: completedPrediction.status,
             analyze: analyzed.status,
-            levelOne: levelOne.maximum !== null && levelOneRoot.textContent.includes('结论'),
+            levelOne: levelOne.maximum !== null && levelOneRoot.textContent.includes('結論'),
             compare: showComparison(comparisonResponse.body.comparison).length > 0,
             explain: showExplanation(explanationResponse.body.explanation).length > 0,
-            engineering: detailsRoot.textContent.includes('轴力 (N)') && detailsRoot.textContent.includes('总质量'),
+            engineering: detailsRoot.textContent.includes('軸力 (N)') && detailsRoot.textContent.includes('總質量'),
             reflection: {{ absent, draft: draft.status, completed: completed.status, readonly: [...reflectionRoot.querySelectorAll('textarea')].every((field) => field.disabled) }},
             mechanics: typeof window.Truss2DSolver,
           }};
         }}"""
     )
-    assert result['build'] == '学习路径杆件'
+    assert result['build'] == '學習路徑杆件'
     assert result['saveVersion'] == 2
     assert result['check'] is True
     assert result['prediction'] == 'COMPLETED'
@@ -3121,13 +3121,13 @@ def test_workspace_soft_gates(context, workspace_page):
           const currentPrediction = await workflow.loadPrediction();
           const reflection = createReflectionWorkspace({{ urls: bootstrap.urls, workflow }});
           await reflection.loadReflection(analyzed.analysis_run_id);
-          const reflectionDraft = await reflection.saveReflection({{ original_reasoning: '先观察整体受力。' }});
+          const reflectionDraft = await reflection.saveReflection({{ original_reasoning: '先觀察整體受力。' }});
           const reflectionRoot = document.createElement('section');
           let skippedReflection = false;
           renderReflection(reflectionRoot, reflectionDraft, {{ onSkip: () => {{ skippedReflection = true; }} }});
-          [...reflectionRoot.querySelectorAll('button')].find((button) => button.textContent.includes('稍后')).click();
+          [...reflectionRoot.querySelectorAll('button')].find((button) => button.textContent.includes('稍後')).click();
           const afterSkip = await reflection.loadReflection(analyzed.analysis_run_id);
-          const editedDraft = {{ ...bootstrap.draft, physical_members: bootstrap.draft.physical_members.map((member) => ({{ ...member, label: '跳过后继续编辑' }})) }};
+          const editedDraft = {{ ...bootstrap.draft, physical_members: bootstrap.draft.physical_members.map((member) => ({{ ...member, label: '跳過後繼續編輯' }})) }};
           const savedAgain = await workflow.saveDraft(editedDraft);
           const analyzedAgain = await workflow.analyze(savedAgain.draft_version, null);
           const secondData = await workflow.result(analyzedAgain.analysis_run_id);
@@ -3143,5 +3143,5 @@ def test_workspace_soft_gates(context, workspace_page):
     assert result['prediction']['skipped'] is True and result['prediction']['binding'] is None
     assert result['prediction']['current'] == 'DRAFT' and result['prediction']['id'] is not None
     assert result['firstAnalyze'] == {'status': 'SUCCESS', 'predictionId': None, 'result': 'SUCCESS'}
-    assert result['reflection'] == {'skippedReflection': True, 'status': 'DRAFT', 'value': '先观察整体受力。'}
+    assert result['reflection'] == {'skippedReflection': True, 'status': 'DRAFT', 'value': '先觀察整體受力。'}
     assert result['continued'] == {'savedVersion': 2, 'analyze': 'SUCCESS', 'result': 'SUCCESS'}

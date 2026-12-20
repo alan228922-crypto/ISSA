@@ -16,7 +16,7 @@
 - `GRID_SPACING = 1 mm` is the sole logical Grid and Grid Snap authority; visual 1/10/100 mm LOD never changes snap precision.
 - Node identity plus explicit endpoint/incidence is topology authority. No nearest-coordinate identity lookup, hover-created topology, or renderer-created topology.
 - Empty-space first Member point is transient only. Completion is one atomic action/history entry. Tool returns to `WAITING_FOR_START`; no automatic chaining.
-- At an unjoined crossing of 2+ pre-existing members, reject a provisional Member start/end. Exact copy: “此处是尚未连接的构件交点；请先用「节点」工具建立连接”. Node Tool explicitly creates the Joint and all passing incidences.
+- At an unjoined crossing of 2+ pre-existing members, reject a provisional Member start/end. Exact copy: “此處是尚未連線的構件交點；請先用「節點」工具建立連線”. Node Tool explicitly creates the Joint and all passing incidences.
 - ORTHO preserves the exact locked coordinate; only the moving axis can Grid-snap. Off-axis NODE/INT candidates cannot defeat ORTHO.
 - NODE > INTERSECTION > GRID, initially 10 CSS px object-snap radius. Markers are screen-size stable and pointer-inert.
 - Explicit numeric input preserves decimals and bypasses pointer ORTHO/Grid/OSNAP adjustment; it still obeys identity and topology validation.

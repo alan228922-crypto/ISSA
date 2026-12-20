@@ -21,7 +21,7 @@ export function bindTransformTools({ root, svg, canvasController, materials, sec
   const signature = () => (canvasController.getState().selectedObjects || []).map(row => `${row.kind}:${row.clientKey}`).sort().join('\n');
   const editing = () => !canvasController.getState().readOnly && root.dataset.uxStage === 'build' && canvasController.getState().cad?.activeCommand === 'SELECT';
   const tell = text => { if (status.textContent !== text) status.textContent = text; };
-  const error = e => tell(({ TRANSFORM_SELECTION_REQUIRED: '请先选择完整的杆件。', TRANSFORM_INCOMPLETE_GROUP: '所选杆件不完整，请先补齐端点、材料和截面。', TRANSFORM_RESOURCE_UNAVAILABLE: '复制内容的材料或截面已不可用，请重新选择。', TRANSFORM_INVALID_VALUE: '请输入完整、有限的数值。', TRANSFORM_SHARED_NODE: '所选群组连接了未选取的相邻杆件，请一并选择相关相邻杆件。' })[e.code] || '目标位置会产生重合或不合法的连接，原模型未改变。');
+  const error = e => tell(({ TRANSFORM_SELECTION_REQUIRED: '請先選擇完整的杆件。', TRANSFORM_INCOMPLETE_GROUP: '所選杆件不完整，請先補齊端點、材料和截面。', TRANSFORM_RESOURCE_UNAVAILABLE: '複製內容的材料或截面已不可用，請重新選擇。', TRANSFORM_INVALID_VALUE: '請輸入完整、有限的數值。', TRANSFORM_SHARED_NODE: '所選群組連線了未選取的相鄰杆件，請一併選擇相關相鄰杆件。' })[e.code] || '目標位置會產生重合或不合法的連線，原模型未改變。');
   const removeGhost = () => svg.querySelector('[data-transform-preview]')?.remove();
   const cancel = (text = '') => { session = null; dragStart = null; panel.hidden = true; applyButton.disabled = true; commandInput.value = ''; removeGhost(); if (text) tell(text); };
   const ghost = draft => {
@@ -43,7 +43,7 @@ export function bindTransformTools({ root, svg, canvasController, materials, sec
     if (!session || !session.action || session.invalidPreview) return false;
     try {
       const current = canvasController.getState();
-      if (current.draft !== session.basis || signature() !== session.selection) { cancel('模型或选择已改变，请重新开始操作。'); return false; }
+      if (current.draft !== session.basis || signature() !== session.selection) { cancel('模型或選擇已改變，請重新開始操作。'); return false; }
       if (session.kind === 'MOVE') session.action.transform = { kind: 'TRANSLATE', dx: number(dx), dy: number(dy) };
       if (session.kind === 'ROTATE') session.action.transform = { kind: 'ROTATE', angle: number(angle), ...(session.center ? { center: session.center } : {}) };
       const planned = applyWorkspaceEditorAction(current, session.action);
@@ -61,17 +61,17 @@ export function bindTransformTools({ root, svg, canvasController, materials, sec
     if (!editing() || !clipboard) return;
     cancel(); const basis = canvasController.getState().draft;
     session = { kind: 'PASTE', basis, selection: signature(), action: { type: 'PASTE_MEMBER_GROUP', group: clipboard, offset: { x: 20 * (pasteIndex + 1), y: 20 * (pasteIndex + 1) }, resources }, previewKeys: [], attachments: 0 };
-    preparePanel('PASTE'); panel.querySelector('[data-transform-title]').textContent = `粘贴预览：ΔX = ${20 * (pasteIndex + 1)} mm，ΔY = ${20 * (pasteIndex + 1)} mm`;
-    tell('复制杆件及节点，不包含支座和荷载。确认预览后应用。'); preview();
+    preparePanel('PASTE'); panel.querySelector('[data-transform-title]').textContent = `貼上預覽：ΔX = ${20 * (pasteIndex + 1)} mm，ΔY = ${20 * (pasteIndex + 1)} mm`;
+    tell('複製杆件及節點，不包含支座和荷載。確認預覽後應用。'); preview();
   };
   const copy = (interactive = false) => {
     if (!editing()) return;
-    try { clipboard = captureMemberGroup(canvasController.getState().draft, memberKeys()); pasteIndex = 0; cancel(); tell('复制杆件及节点，不包含支座和荷载。'); sync(); if (interactive) beginCopy(); } catch (e) { error(e); }
+    try { clipboard = captureMemberGroup(canvasController.getState().draft, memberKeys()); pasteIndex = 0; cancel(); tell('複製杆件及節點，不包含支座和荷載。'); sync(); if (interactive) beginCopy(); } catch (e) { error(e); }
   };
   const beginCopy = () => {
     cancel(); const basis = canvasController.getState().draft;
     session = { kind: 'COPY', phase: 'BASE', basis, selection: signature(), action: { type: 'PASTE_MEMBER_GROUP', group: clipboard, offset: { x: 0, y: 0 }, resources }, previewKeys: [], attachments: 0 };
-    preparePanel('COPY'); applyButton.disabled = true; panel.querySelector('[data-transform-title]').textContent = '复制：指定基点，再指定放置点'; tell('请选择基点。复制杆件及节点，不包含支座和荷载。'); svg.focus({ preventScroll: true });
+    preparePanel('COPY'); applyButton.disabled = true; panel.querySelector('[data-transform-title]').textContent = '複製：指定基點，再指定放置點'; tell('請選擇基點。複製杆件及節點，不包含支座和荷載。'); svg.focus({ preventScroll: true });
   };
   const openTransform = kind => {
     if (!editing()) return;
@@ -84,47 +84,47 @@ export function bindTransformTools({ root, svg, canvasController, materials, sec
       const supports = current.draft.supports.filter(row => nodeKeys.has(row.target_node_client_key)).length;
       const loads = current.draft.node_loads.filter(row => nodeKeys.has(row.target_node_client_key)).length;
       session = { kind, phase: kind === 'MOVE' ? 'BASE' : 'CENTER', basis: current.draft, selection: signature(), action, previewKeys: keys, attachments: supports + loads };
-      preparePanel(kind); dx.value = '0'; dy.value = '0'; angle.value = '0'; panel.querySelector('[data-transform-title]').textContent = kind === 'MOVE' ? '移动杆件组' : '旋转杆件组（唯一端点中心，逆时针为正）';
-      panel.querySelector('[data-transform-attachments]').textContent = `支座 ${supports}，荷载 ${loads}。附件随节点移动，保持原全局方向、分量和引用。`;
+      preparePanel(kind); dx.value = '0'; dy.value = '0'; angle.value = '0'; panel.querySelector('[data-transform-title]').textContent = kind === 'MOVE' ? '移動杆件組' : '旋轉杆件組（唯一端點中心，逆時針為正）';
+      panel.querySelector('[data-transform-attachments]').textContent = `支座 ${supports}，荷載 ${loads}。附件隨節點移動，保持原全域性方向、分量和引用。`;
       panel.querySelector('[data-transform-ack-label]').hidden = !session.attachments;
       svg.focus({ preventScroll: true });
-      tell(kind === 'MOVE' ? '请选择基点和目标点；也可拖动已选杆件，松开应用；或输入 ΔX / ΔY 后预览、应用。' : '请选择旋转中心；或直接输入角度（°）使用群组中心；支座方向和荷载分量保持全局定义。'); preview();
+      tell(kind === 'MOVE' ? '請選擇基點和目標點；也可拖動已選杆件，鬆開應用；或輸入 ΔX / ΔY 後預覽、應用。' : '請選擇旋轉中心；或直接輸入角度（°）使用群組中心；支座方向和荷載分量保持全域性定義。'); preview();
     } catch (e) { error(e); }
   };
   const chooseNode = key => {
     const draft = canvasController.getState().draft, node = draft.nodes.find(row => row.client_key === key);
     const endpoints = draft.physical_members.filter(row => session.memberKeys.includes(row.client_key)).flatMap(row => [row.start_node_client_key,row.end_node_client_key]);
-    if (!node || (endpoints.length && !endpoints.includes(key))) { tell('请选择所选杆件的端点。'); return; }
+    if (!node || (endpoints.length && !endpoints.includes(key))) { tell('請選擇所選杆件的端點。'); return; }
     session.nodeKey = key; session.base = {x:node.x_mm,y:node.y_mm}; session.phase = session.kind === 'STRETCH' ? 'TARGET' : 'VALUE';
     session.previewKeys = [...(memberParticipationByNode(draft).get(key) || [])];
     const supports = draft.supports.filter(row => row.target_node_client_key === key).length, loads = draft.node_loads.filter(row => row.target_node_client_key === key).length;
-    panel.querySelector('[data-transform-attachments]').textContent = `支座 ${supports}，荷载 ${loads}；随节点移动，保持全局方向、分量和引用。相连杆件将同步变形。`;
-    tell(session.kind === 'STRETCH' ? '指定目标点，或直接输入绝对坐标 X,Y。' : '输入总长度（mm），或 +40 / -20 增减量；Enter 应用。');
+    panel.querySelector('[data-transform-attachments]').textContent = `支座 ${supports}，荷載 ${loads}；隨節點移動，保持全域性方向、分量和引用。相連桿件將同步變形。`;
+    tell(session.kind === 'STRETCH' ? '指定目標點，或直接輸入絕對座標 X,Y。' : '輸入總長度（mm），或 +40 / -20 增減量；Enter 應用。');
   };
   const openNodeEdit = (kind, nodeKey = null) => {
     if (!editing()) return;
     cancel(); const current = canvasController.getState(), keys = memberKeys();
-    if (kind === 'LENGTH' && keys.length !== 1) { tell('修改长度需要只选择一根完整杆件。'); return; }
+    if (kind === 'LENGTH' && keys.length !== 1) { tell('修改長度需要只選擇一根完整杆件。'); return; }
     if (!keys.length && !nodeKey) nodeKey = current.selectedObjects.find(row => row.kind === 'GEOMETRY_NODE')?.clientKey;
-    if (!keys.length && !nodeKey) { tell('请先选择杆件或节点。'); return; }
+    if (!keys.length && !nodeKey) { tell('請先選擇杆件或節點。'); return; }
     session = { kind, phase:'NODE', basis:current.draft, selection:signature(), memberKeys:keys, previewKeys:[], action:null, attachments:0 };
-    preparePanel(kind); applyButton.disabled = true; panel.querySelector('[data-transform-title]').textContent = kind === 'STRETCH' ? '拉伸：移动节点，保留连接' : '修改长度：选择移动端点';
-    tell('请选择要移动的端点。'); if (nodeKey) chooseNode(nodeKey); svg.focus({preventScroll:true});
+    preparePanel(kind); applyButton.disabled = true; panel.querySelector('[data-transform-title]').textContent = kind === 'STRETCH' ? '拉伸：移動節點，保留連線' : '修改長度：選擇移動端點';
+    tell('請選擇要移動的端點。'); if (nodeKey) chooseNode(nodeKey); svg.focus({preventScroll:true});
   };
   const apply = () => {
     if (!session || !editing() || !preview()) return;
-    if (session.attachments && !ack.checked) { tell('请先确认附件随节点移动，方向和数值保持不变。'); return; }
+    if (session.attachments && !ack.checked) { tell('請先確認附件隨節點移動，方向和數值保持不變。'); return; }
     try {
       const current = canvasController.getState(), next = applyWorkspaceEditorAction(current, session.action), kind = session.kind;
       const repeat = kind === 'COPY' ? { group: session.action.group, base: session.base } : null;
       const selectedObjects = ['STRETCH','LENGTH'].includes(kind) ? current.selectedObjects : session.previewKeys.map(clientKey => ({ kind: 'PHYSICAL_MEMBER', clientKey }));
       cancel(); if (kind === 'PASTE') pasteIndex++;
       canvasController.replaceState({ ...next, selectedObjects, selectedObject: selectedObjects.at(-1) || null, focusedObject: null });
-      root.querySelector('#workspace-save-status').textContent = next.dirty ? '未保存修改：有' : '未保存修改：无';
+      root.querySelector('#workspace-save-status').textContent = next.dirty ? '未儲存修改：有' : '未儲存修改：無';
       if (repeat) {
         session = { kind: 'COPY', phase: 'TARGET', base: repeat.base, basis: next.draft, selection: signature(), action: { type: 'PASTE_MEMBER_GROUP', group: repeat.group, offset: {x:0,y:0}, resources }, previewKeys: [], attachments: 0 };
-        preparePanel('COPY'); applyButton.disabled = true; tell('复制完成。继续指定放置点；Esc 或结束命令退出。不包含支座和荷载。');
-      } else tell(kind === 'PASTE' ? '粘贴完成；新杆件已选中。' : kind === 'MOVE' ? '移动完成；杆件与节点标识保持不变。' : kind === 'ROTATE' ? '旋转完成；杆件与节点标识保持不变。' : '节点已更新；标识、连接与附件引用保持不变。'); svg.focus({ preventScroll: true });
+        preparePanel('COPY'); applyButton.disabled = true; tell('複製完成。繼續指定放置點；Esc 或結束命令退出。不包含支座和荷載。');
+      } else tell(kind === 'PASTE' ? '貼上完成；新杆件已選中。' : kind === 'MOVE' ? '移動完成；杆件與節點標識保持不變。' : kind === 'ROTATE' ? '旋轉完成；杆件與節點標識保持不變。' : '節點已更新；標識、連線與附件引用保持不變。'); svg.focus({ preventScroll: true });
     } catch (e) { error(e); }
   };
   const inputValue = () => {
@@ -157,7 +157,7 @@ export function bindTransformTools({ root, svg, canvasController, materials, sec
     if (!session && ['CO', 'M', 'RO', 'ST', 'LEN'].includes(verb)) {
       if (verb === 'ST' || verb === 'LEN') openNodeEdit(verb === 'ST' ? 'STRETCH' : 'LENGTH'); else if (verb === 'CO') copy(true); else openTransform(verb === 'M' ? 'MOVE' : 'ROTATE'); commandInput.value = ''; svg.focus({ preventScroll: true });
     } else if (session && inputValue()) apply();
-    else tell('命令或数值无效，请输入 M / RO、位移 ΔX,ΔY 或角度。');
+    else tell('命令或數值無效，請輸入 M / RO、位移 ΔX,ΔY 或角度。');
   });
   const sync = () => {
     const active = editing(); toolbar.hidden = root.dataset.uxStage !== 'build';
@@ -175,7 +175,7 @@ export function bindTransformTools({ root, svg, canvasController, materials, sec
   toolbar.querySelector('[data-cad-stretch]').addEventListener('click', () => openNodeEdit('STRETCH'));
   toolbar.querySelector('[data-cad-length]').addEventListener('click', () => openNodeEdit('LENGTH'));
   toolbar.querySelector('[data-cad-clear-selection]').addEventListener('click', () => { cancel(); const current = canvasController.getState(); canvasController.replaceState({ ...current, selectedObjects: [], selectedObject: null, focusedObject: null }); svg.focus({ preventScroll: true }); });
-  panel.querySelector('[data-transform-cancel]').addEventListener('click', () => { cancel('已取消，模型未改变。'); svg.focus({ preventScroll: true }); });
+  panel.querySelector('[data-transform-cancel]').addEventListener('click', () => { cancel('已取消，模型未改變。'); svg.focus({ preventScroll: true }); });
   applyButton.addEventListener('click', apply); previewButton.addEventListener('click', preview);
   for (const field of [dx, dy, angle]) field.addEventListener('input', () => { commandInput.value = ''; if (session) session.invalidPreview = false; preview(); });
   root.addEventListener('compositionstart', () => { composing = true; });
@@ -183,7 +183,7 @@ export function bindTransformTools({ root, svg, canvasController, materials, sec
   root.addEventListener('focusout', () => { composing = false; });
   root.addEventListener('keydown', event => {
     if (event.key === 'Escape' && (composing || event.isComposing || event.keyCode === 229)) { event.stopPropagation(); return; }
-    if (event.key === 'Escape' && (session || commandInput.value || event.target === commandInput)) { event.preventDefault(); event.stopPropagation(); cancel('已取消，模型未改变。'); svg.focus({ preventScroll: true }); return; }
+    if (event.key === 'Escape' && (session || commandInput.value || event.target === commandInput)) { event.preventDefault(); event.stopPropagation(); cancel('已取消，模型未改變。'); svg.focus({ preventScroll: true }); return; }
     const canvasFocus = event.target === svg || svg.contains(event.target);
     if (event.key === 'Enter' && session && editing() && canvasFocus && !event.defaultPrevented && !composing && !event.isComposing && event.keyCode !== 229 && !event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) { event.preventDefault(); event.stopPropagation(); if (!applyButton.disabled) apply(); return; }
     if (!event.defaultPrevented && editing() && canvasFocus && !composing && !event.isComposing && event.keyCode !== 229 && !event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey && (session ? /^[0-9+.\-]$/.test(event.key) : /^[a-z]$/i.test(event.key))) {
@@ -216,19 +216,19 @@ export function bindTransformTools({ root, svg, canvasController, materials, sec
       if (!session || !world) return;
       commandInput.value = ''; svg.focus({ preventScroll: true });
       try {
-        if (session.phase === 'NODE') { if (target?.kind === 'GEOMETRY_NODE') chooseNode(target.clientKey); else tell('请选择要移动的端点。'); return; }
-        if (session.phase === 'VALUE') { tell('请输入长度或增减量并按 Enter。'); return; }
+        if (session.phase === 'NODE') { if (target?.kind === 'GEOMETRY_NODE') chooseNode(target.clientKey); else tell('請選擇要移動的端點。'); return; }
+        if (session.phase === 'VALUE') { tell('請輸入長度或增減量並按 Enter。'); return; }
         if (session.phase === 'BASE' || session.phase === 'CENTER') {
           const p = resolvePoint(world, screen);
           if (session.phase === 'CENTER') session.center = p; else session.base = p;
-          session.phase = 'TARGET'; tell(session.kind === 'ROTATE' ? '指定方向预览角度，或直接输入角度并按 Enter。' : '指定目标点，或直接输入相对位移 ΔX,ΔY 并按 Enter。'); return;
+          session.phase = 'TARGET'; tell(session.kind === 'ROTATE' ? '指定方向預覽角度，或直接輸入角度並按 Enter。' : '指定目標點，或直接輸入相對位移 ΔX,ΔY 並按 Enter。'); return;
         }
         if (pointPreview(world, screen)) apply();
       } catch (e) { invalidatePreview(); error(e); }
     },
   });
-  svg.addEventListener('cad-coordinate-error', () => cancel('坐标暂不可用，命令已取消。'));
-  svg.addEventListener('cad-gesture-cancel', () => { if (session) cancel('已取消，模型未改变。'); });
+  svg.addEventListener('cad-coordinate-error', () => cancel('座標暫不可用，命令已取消。'));
+  svg.addEventListener('cad-gesture-cancel', () => { if (session) cancel('已取消，模型未改變。'); });
   const dragPreview = point => {
     if (!session || session.kind !== 'MOVE' || !dragStart || !point) return false;
     const x = point.x-dragStart.x, y = point.y-dragStart.y;
@@ -239,7 +239,7 @@ export function bindTransformTools({ root, svg, canvasController, materials, sec
     onStart: (target, point) => { if (!editing() || session?.kind !== 'MOVE' || target?.kind !== 'PHYSICAL_MEMBER' || !session.action.memberKeys.includes(target.clientKey) || !point) return false; dragStart = point; return true; },
     onPreview: dragPreview,
     onCommit: point => { if (dragPreview(point)) apply(); dragStart = null; },
-    onCancel: () => cancel('已取消，模型未改变。'),
+    onCancel: () => cancel('已取消，模型未改變。'),
   });
   window.addEventListener('blur', () => { composing = false; cancel(); });
   canvasController.subscribeStateChange(state => { if (session && (state.draft !== session.basis || signature() !== session.selection || !editing())) cancel(); sync(); if (session?.previewDraft) ghost(session.previewDraft); });
@@ -250,8 +250,8 @@ export function bindTransformTools({ root, svg, canvasController, materials, sec
     active: () => Boolean(session || canvasController.getState().cad?.activeCommand !== 'SELECT'),
     canApply: () => Boolean(session && !applyButton.disabled && (!session.attachments || ack.checked)),
     confirm: apply,
-    finish: () => { if (!session) root.querySelector('[data-workspace-tool="SELECT"]').click(); cancel('命令已结束；未应用的预览已取消。'); svg.focus({preventScroll:true}); },
-    cancel: () => { if (!session) root.querySelector('[data-workspace-tool="SELECT"]').click(); cancel('已取消，模型未改变。'); svg.focus({preventScroll:true}); },
+    finish: () => { if (!session) root.querySelector('[data-workspace-tool="SELECT"]').click(); cancel('命令已結束；未應用的預覽已取消。'); svg.focus({preventScroll:true}); },
+    cancel: () => { if (!session) root.querySelector('[data-workspace-tool="SELECT"]').click(); cancel('已取消，模型未改變。'); svg.focus({preventScroll:true}); },
     paste,
     hasClipboard: () => Boolean(clipboard),
     start: (code, nodeKey = null) => {

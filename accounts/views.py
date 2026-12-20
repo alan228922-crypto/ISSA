@@ -26,7 +26,7 @@ class AccountLogoutView(LogoutView):
 
 @login_required
 def event_landing(request):
-    """仅显示当前用户依既有赛事/项目读取策略可进入的项目。"""
+    """僅顯示當前使用者依既有賽事/專案讀取策略可進入的專案。"""
     from competitions.models import CompetitionEvent
 
     events = [
@@ -55,15 +55,15 @@ def event_landing(request):
     ):
         if can_view_project(request.user, project):
             if not project.ux_has_nodes:
-                project.ux_status, project.ux_next = "尚未建模", "从第一根构件开始"
+                project.ux_status, project.ux_next = "尚未建模", "從第一根構件開始"
             elif project.ux_has_current_result:
-                project.ux_status, project.ux_next = "已完成分析", "查看结果并总结"
+                project.ux_status, project.ux_next = "已完成分析", "檢視結果並總結"
             elif project.ux_has_current_prediction:
-                project.ux_status, project.ux_next = "已完成预测", "开始分析"
+                project.ux_status, project.ux_next = "已完成預測", "開始分析"
             elif project.ux_has_result:
-                project.ux_status, project.ux_next = "模型已修改", "检查修改后的模型"
+                project.ux_status, project.ux_next = "模型已修改", "檢查修改後的模型"
             else:
-                project.ux_status, project.ux_next = "已有模型", "检查模型并进行预测或分析"
+                project.ux_status, project.ux_next = "已有模型", "檢查模型並進行預測或分析"
             projects_by_event[project.event_id].append(project)
     owned_by_event = {event.id: [] for event in events}
     for project in Project.objects.filter(event_id__in=owned_by_event, owner_user=request.user).order_by('pk'):

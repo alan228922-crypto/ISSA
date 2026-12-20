@@ -1,4 +1,4 @@
-// 只做几何投影与标注；不计算面积、形心、惯性矩或任何力学结果。
+// 只做幾何投影與標註；不計算面積、形心、慣性矩或任何力學結果。
 const NS = 'http://www.w3.org/2000/svg';
 
 export function sectionView(rectangles, width, height) {
@@ -30,7 +30,7 @@ export function drawSection(svg,rectangles,properties=null,rectangle=false) {
   const width=svg.clientWidth||400,height=svg.clientHeight||300,view=sectionView(rectangles,width,height);
   if(!Number.isFinite(view.scale)||view.scale<=0)return;
   svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
-  element(svg,'title',{},'当前输入的截面几何；计算属性由服务器提供');
+  element(svg,'title',{},'當前輸入的截面幾何；計算屬性由伺服器提供');
   for(const [i,r] of view.rectangles.entries()) {
     const source=rectangles[i];
     element(svg,'rect',{x:r.x-r.width/2,y:r.y-r.height/2,width:r.width,height:r.height,transform:`rotate(${r.angle} ${r.x} ${r.y})`,
@@ -43,12 +43,12 @@ export function drawSection(svg,rectangles,properties=null,rectangle=false) {
   const dy=rb.y+24,dx=rb.x+25;
   line(svg,lt.x,rb.y+7,lt.x,dy+5);line(svg,rb.x,rb.y+7,rb.x,dy+5);line(svg,lt.x,dy,rb.x,dy);
   for(const x of [lt.x,rb.x])line(svg,x-3,dy+3,x+3,dy-3);
-  text(svg,(lt.x+rb.x)/2,dy+18,rectangle ? `b = ${rectangles[0].width_mm} mm` : `包络宽 ≈ ${Number((bounds.right-bounds.left).toPrecision(6))} mm`,{'text-anchor':'middle'});
+  text(svg,(lt.x+rb.x)/2,dy+18,rectangle ? `b = ${rectangles[0].width_mm} mm` : `包絡寬 ≈ ${Number((bounds.right-bounds.left).toPrecision(6))} mm`,{'text-anchor':'middle'});
   line(svg,rb.x+7,lt.y,dx+5,lt.y);line(svg,rb.x+7,rb.y,dx+5,rb.y);line(svg,dx,lt.y,dx,rb.y);
   for(const y of [lt.y,rb.y])line(svg,dx-3,y+3,dx+3,y-3);
-  text(svg,dx+13,(lt.y+rb.y)/2,rectangle ? `h = ${rectangles[0].height_mm} mm` : `包络高 ≈ ${Number((bounds.top-bounds.bottom).toPrecision(6))} mm`,{'text-anchor':'middle',transform:`rotate(-90 ${dx+13} ${(lt.y+rb.y)/2})`});
-  // 坐标方向指示与工程原点分离，偏置截面也不会误标原点位置。
-  const axes=element(svg,'g',{'aria-label':'全局X向右、Y向上'});
+  text(svg,dx+13,(lt.y+rb.y)/2,rectangle ? `h = ${rectangles[0].height_mm} mm` : `包絡高 ≈ ${Number((bounds.top-bounds.bottom).toPrecision(6))} mm`,{'text-anchor':'middle',transform:`rotate(-90 ${dx+13} ${(lt.y+rb.y)/2})`});
+  // 座標方向指示與工程原點分離，偏置截面也不會誤標原點位置。
+  const axes=element(svg,'g',{'aria-label':'全域性X向右、Y向上'});
   element(axes,'path',{d:`M16 ${height-17}v-23m-3 4 3-4 3 4M16 ${height-17}h23m-4-3 4 3-4 3`,fill:'none',stroke:'var(--muted,#526570)','stroke-width':.9});
   text(axes,43,height-13,'X',{'font-size':10});text(axes,21,height-38,'Y',{'font-size':10});
   if(properties&&Number.isFinite(properties.centroid_x_mm)&&Number.isFinite(properties.centroid_y_mm)) {

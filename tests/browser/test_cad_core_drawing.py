@@ -102,7 +102,7 @@ def test_core_direct_node_click_cannot_bypass_ortho(context, workspace_page):
     page.locator('[data-cad-ortho]').click()
     move_world(page, 100, 10, click=True)
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     draft = page.evaluate("JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft")
     member = draft['physical_members'][0]
@@ -142,7 +142,7 @@ def test_core_singular_canvas_coordinate_cancels_without_commit(context, workspa
     page.mouse.click(box['x'] + box['width'] / 2, box['y'] + box['height'] / 2)
     assert page.locator('[data-workspace-tool="SELECT"]').get_attribute('aria-pressed') == 'true'
     assert page.locator('[data-object-kind="GeometryNode"]').count() == 0
-    assert '无' in page.locator('#workspace-save-status').inner_text()
+    assert '無' in page.locator('#workspace-save-status').inner_text()
 
 
 def test_core_member_first_point_does_not_inherit_node_tool_origin(context, workspace_page):
@@ -210,7 +210,7 @@ def test_core_blank_start_pending_cancel_and_atomic_commit(context, workspace_pa
     page.locator('[data-workspace-tool="MEMBER"]').click()
     move_world(page, 200, -100, click=True)
     assert page.locator('[data-object-kind="GeometryNode"]').count() == 0
-    assert '无' in page.locator('#workspace-save-status').inner_text()
+    assert '無' in page.locator('#workspace-save-status').inner_text()
     page.keyboard.press('Escape')
     page.locator('[data-workspace-tool="MEMBER"]').click()
     move_world(page, 200, -100, click=True)
@@ -232,7 +232,7 @@ def test_core_node_endpoint_identity_and_no_chaining(context, workspace_page):
     assert page.locator('[data-object-kind="GeometryNode"]').count() == 2
     assert page.locator('[data-object-kind="PhysicalMember"]').count() == 1
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     draft=page.evaluate("JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft")
     assert draft['physical_members'][0]['start_node_client_key'] == 'a'
@@ -250,7 +250,7 @@ def test_core_crossing_requires_node_tool(context, workspace_page):
     move_world(page,0,0,click=True)
     assert page.locator('[data-object-kind="GeometryNode"]').count()==5
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     draft=page.evaluate("JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft")
     assert len(draft['member_joint_incidences'])==2
@@ -297,13 +297,13 @@ def test_core_shift_and_fkeys_respect_input_focus_and_blur(context, workspace_pa
     move_world(page,30,30)
     page.locator('#workspace-canvas').focus()
     page.keyboard.down('Shift')
-    assert 'ORTHO: 开' in page.locator('#workspace-snap-indicator').inner_text()
+    assert 'ORTHO: 開' in page.locator('#workspace-snap-indicator').inner_text()
     page.evaluate("window.dispatchEvent(new Event('blur'))")
-    assert 'ORTHO: 关' in page.locator('#workspace-snap-indicator').inner_text()
+    assert 'ORTHO: 關' in page.locator('#workspace-snap-indicator').inner_text()
     page.keyboard.up('Shift')
     page.keyboard.down('Shift')
     page.locator('[data-cad-x]').focus()
-    assert 'ORTHO: 关' in page.locator('#workspace-snap-indicator').inner_text()
+    assert 'ORTHO: 關' in page.locator('#workspace-snap-indicator').inner_text()
     page.keyboard.up('Shift')
     page.locator('#workspace-canvas').focus()
     for key,selector in [('F7','grid-visible'),('F8','ortho'),('F9','snap'),('F3','object-snap')]:
@@ -361,7 +361,7 @@ def test_core_dynamic_xy_polar_relative_and_cancel(context,workspace_page):
     move_world(page,170,30,click=True)
     page.keyboard.press('Escape')
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     draft=page.evaluate("JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft")
     first,second=draft['physical_members']
@@ -403,7 +403,7 @@ def test_core_middle_pan_preserves_pending_member_and_updates_preview(context,wo
     assert float(preview.get_attribute('y2'))==pytest.approx(expected['y'])
     page.mouse.up(button='middle')
     assert page.evaluate("window.coreMember===document.querySelector('[data-object-kind=PhysicalMember]')")
-    assert '无' in page.locator('#workspace-save-status').inner_text()
+    assert '無' in page.locator('#workspace-save-status').inner_text()
     assert page.locator('[data-object-kind="GeometryNode"]').count()==2
     move_world(page,80,40,click=True)
     assert page.locator('[data-object-kind="PhysicalMember"]').count()==2
@@ -413,7 +413,7 @@ def test_core_middle_pan_preserves_pending_member_and_updates_preview(context,wo
 def test_core_pointercancel_blur_release_pan_without_commit(context,workspace_page,cleanup):
     page,_=open_core(context,workspace_page,[('a',0,0),('b',100,100)])
     page.locator('[data-workspace-tool="MEMBER"]').click();move_world(page,0,0,click=True)
-    assert '请选择构件的终点' in page.locator('[data-modeling-instruction]').inner_text()
+    assert '請選擇構件的終點' in page.locator('[data-modeling-instruction]').inner_text()
     p=client_point(page,50,50);page.mouse.move(p['x'],p['y']);page.mouse.down(button='middle')
     page.mouse.move(p['x']+15,p['y'])
     page.evaluate("event=>{const target=event==='blur'?window:document.querySelector('#workspace-canvas');target.dispatchEvent(new Event(event));}",cleanup)
@@ -498,7 +498,7 @@ def test_core_dynamic_numeric_topology_preview_requires_confirmation(context,wor
     p=client_point(page,0,0)
     assert page.evaluate("p=>!!document.elementFromPoint(p.x,p.y)?.closest('#workspace-canvas')",p),page.evaluate("p=>({p,hit:document.elementFromPoint(p.x,p.y)?.outerHTML,rect:document.querySelector('#workspace-canvas').getBoundingClientRect().toJSON()})",p)
     move_world(page,0,0,click=True)
-    assert '终点' in page.locator('[data-modeling-instruction]').inner_text()
+    assert '終點' in page.locator('[data-modeling-instruction]').inner_text()
     move_world(page,90,10)
     length=page.locator('[data-cad-dynamic-length]');angle=page.locator('[data-cad-dynamic-angle]')
     assert length.is_visible(), page.evaluate("({tool:document.querySelector('#workspace-root').dataset.uxTool,overlay:document.querySelector('[data-cad-dynamic-overlay]').outerHTML,instruction:document.querySelector('[data-modeling-instruction]').textContent})")
@@ -555,13 +555,13 @@ def test_core_provisional_numeric_topology_requires_confirmation(context, worksp
     dy.press('Enter')
     assert page.locator('[data-object-kind="PhysicalMember"]').count() == len(members)
     assert page.locator('[data-object-kind="GeometryNode"]').count() == len(nodes)
-    assert '再次确认' in page.locator('[data-modeling-instruction]').inner_text()
+    assert '再次確認' in page.locator('[data-modeling-instruction]').inner_text()
     dy.press('Enter')
     assert page.locator('[data-object-kind="PhysicalMember"]').count() == len(members)+1
     with page.expect_response('**/model/save/') as saved:
         page.locator('#workspace-save').click()
     assert saved.value.ok
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     draft=page.evaluate("JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft")
     assert len(draft['member_joint_incidences']) == 1
@@ -626,10 +626,10 @@ def test_core_node_numeric_confirmation_invalidates_on_save(context,workspace_pa
     with page.expect_response('**/model/save/') as saved:
         page.locator('#workspace-save').click()
     assert saved.value.ok
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     y.press('Enter')
     assert page.locator('[data-object-kind="GeometryNode"]').count()==3
-    assert '再次确认' in page.locator('[data-modeling-instruction]').inner_text()
+    assert '再次確認' in page.locator('[data-modeling-instruction]').inner_text()
     y.press('Enter')
     assert page.locator('[data-object-kind="GeometryNode"]').count()==4
 
@@ -641,7 +641,7 @@ def test_core_cancelled_pan_releases_shift_without_losing_start(context,workspac
     page.locator('#workspace-canvas').focus();page.keyboard.down('Shift')
     p=client_point(page,70,70);page.mouse.move(p['x'],p['y']);page.mouse.down(button='middle')
     page.evaluate("event=>document.querySelector('#workspace-canvas').dispatchEvent(new PointerEvent(event,{pointerId:1,bubbles:true}))",event)
-    assert 'ORTHO: 关' in page.locator('#workspace-snap-indicator').inner_text()
+    assert 'ORTHO: 關' in page.locator('#workspace-snap-indicator').inner_text()
     page.mouse.up(button='middle');page.keyboard.up('Shift')
     assert page.locator('[data-cad-polar-fields]').is_visible()
     move_world(page,70,70,click=True)

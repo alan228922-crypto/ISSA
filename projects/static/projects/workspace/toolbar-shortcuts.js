@@ -4,27 +4,27 @@ const AIDS = Object.freeze([
   ['tracking', 'F11', 'TRACK'], ['dynamic-input', 'F12', 'DYN'],
 ]);
 const TOOLTIPS = Object.freeze([
-  ['[data-cad-grid-visible]', '网格', '显示或隐藏画布网格，不改变几何。', 'F7 / GRID'],
-  ['[data-cad-snap]', '网格吸附', '指针定位吸附到现有 1 mm 网格。', 'F9 / GSNAP'],
-  ['[data-cad-object-snap]', '物件捕捉', '捕捉节点或构件交点；交叉不自动连接。', 'F3 / OSNAP'],
-  ['[data-cad-ortho]', '正交', '限制指针方向为水平或竖直。', 'F8 / ORTHO'],
-  ['[data-cad-tracking]', '追踪', '沿已取得的捕捉位置显示追踪辅助。', 'F11 / TRACK'],
-  ['[data-cad-dynamic-input]', '动态输入', '切换随指针显示的动态数值；直接键盘输入仍可用。', 'F12 / DYN'],
-  ['[data-cad-undo]', '撤销', '撤销上一笔已提交的模型编辑。', 'Ctrl/Cmd+Z'],
-  ['[data-cad-redo]', '重做', '恢复刚撤销的模型编辑。', 'Ctrl+Y / Cmd+Shift+Z'],
-  ['#workspace-save', '保存模型', '保存已提交的模型，不应用未完成的预览。', 'Ctrl/Cmd+S'],
-  ['[data-cad-copy]', '复制', '选择杆件，指定基点和放置点，可连续复制；不复制支座与荷载。', 'CO → Enter'],
-  ['[data-cad-paste]', '粘贴', '粘贴应用内杆件副本，默认每次偏移 20 mm。', 'Ctrl/Cmd+V（画布）'],
-  ['[data-cad-move]', '平移', '选择杆件组，指定基点与目标点，或直接输入相对位移。', 'M → Enter'],
-  ['[data-cad-rotate]', '旋转', '指定中心并输入角度；直接输入则使用群组端点中心。', 'RO → Enter'],
-  ['[data-cad-stretch]', '拉伸', '移动既有节点；所有相连杆件跟随同一节点。', 'ST → Enter'],
-  ['[data-cad-length]', '修改长度', '选择一根杆件的移动端点，输入总长或带符号增减量。', 'LEN → Enter'],
-  ['[data-workspace-tool="SELECT"]', '选择', '点击或拖框选择对象，Shift 可追加选择。', '工具按钮'],
-  ['[data-workspace-tool="NODE"]', '节点', '启用节点工具后，直接输入绝对坐标 X,Y。', 'Enter 确认 / Esc 取消'],
-  ['[data-workspace-tool="MEMBER"]', '构件', '指定起点与终点，或起点后直接输入长度、Tab、角度。', 'Enter 确认 / Esc 取消'],
-  ['[data-workspace-tool="SUPPORT"]', '支座', '启用支座工具，选择类型后点击节点。', '工具按钮'],
-  ['[data-workspace-tool="LOAD"]', '荷载', '启用荷载工具，点击节点后编辑荷载分量。', '工具按钮'],
-  ['[data-cad-shortcuts-open]', '快捷键说明', '查看命令、绘图辅助和保存操作说明。', '?（画布空闲时）'],
+  ['[data-cad-grid-visible]', '網格', '顯示或隱藏畫布網格，不改變幾何。', 'F7 / GRID'],
+  ['[data-cad-snap]', '網格吸附', '指標定位吸附到現有 1 mm 網格。', 'F9 / GSNAP'],
+  ['[data-cad-object-snap]', '物件捕捉', '捕捉節點或構件交點；交叉不自動連線。', 'F3 / OSNAP'],
+  ['[data-cad-ortho]', '正交', '限制指標方向為水平或豎直。', 'F8 / ORTHO'],
+  ['[data-cad-tracking]', '追蹤', '沿已取得的捕捉位置顯示追蹤輔助。', 'F11 / TRACK'],
+  ['[data-cad-dynamic-input]', '動態輸入', '切換隨指標顯示的動態數值；直接鍵盤輸入仍可用。', 'F12 / DYN'],
+  ['[data-cad-undo]', '撤銷', '撤銷上一筆已提交的模型編輯。', 'Ctrl/Cmd+Z'],
+  ['[data-cad-redo]', '重做', '恢復剛撤銷的模型編輯。', 'Ctrl+Y / Cmd+Shift+Z'],
+  ['#workspace-save', '儲存模型', '儲存已提交的模型，不應用未完成的預覽。', 'Ctrl/Cmd+S'],
+  ['[data-cad-copy]', '複製', '選擇杆件，指定基點和放置點，可連續複製；不復制支座與荷載。', 'CO → Enter'],
+  ['[data-cad-paste]', '貼上', '貼上應用內杆件副本，預設每次偏移 20 mm。', 'Ctrl/Cmd+V（畫布）'],
+  ['[data-cad-move]', '平移', '選擇杆件組，指定基點與目標點，或直接輸入相對位移。', 'M → Enter'],
+  ['[data-cad-rotate]', '旋轉', '指定中心並輸入角度；直接輸入則使用群組端點中心。', 'RO → Enter'],
+  ['[data-cad-stretch]', '拉伸', '移動既有節點；所有相連桿件跟隨同一節點。', 'ST → Enter'],
+  ['[data-cad-length]', '修改長度', '選擇一根杆件的移動端點，輸入總長或帶符號增減量。', 'LEN → Enter'],
+  ['[data-workspace-tool="SELECT"]', '選擇', '點選或拖框選擇物件，Shift 可追加選擇。', '工具按鈕'],
+  ['[data-workspace-tool="NODE"]', '節點', '啟用節點工具後，直接輸入絕對座標 X,Y。', 'Enter 確認 / Esc 取消'],
+  ['[data-workspace-tool="MEMBER"]', '構件', '指定起點與終點，或起點後直接輸入長度、Tab、角度。', 'Enter 確認 / Esc 取消'],
+  ['[data-workspace-tool="SUPPORT"]', '支座', '啟用支座工具，選擇型別後點選節點。', '工具按鈕'],
+  ['[data-workspace-tool="LOAD"]', '荷載', '啟用荷載工具，點選節點後編輯荷載分量。', '工具按鈕'],
+  ['[data-cad-shortcuts-open]', '快捷鍵說明', '檢視命令、繪圖輔助和儲存操作說明。', '?（畫布空閒時）'],
 ]);
 
 function bindGuidance(root, svg) {
@@ -40,7 +40,7 @@ function bindGuidance(root, svg) {
   const update = () => {
     if (!anchor || !activeRow) return;
     const selected = anchor.matches('[data-workspace-tool]'), pressed = anchor.getAttribute('aria-pressed');
-    tooltip.textContent = `${activeRow[1]}\n${activeRow[2]}\n快捷键：${activeRow[3]}` + (pressed === null ? '' : `\n当前：${selected ? pressed === 'true' ? '已选择' : '未选择' : pressed === 'true' ? '开启' : '关闭'}`) + (anchor.disabled ? '\n当前不可用' : '');
+    tooltip.textContent = `${activeRow[1]}\n${activeRow[2]}\n快捷鍵：${activeRow[3]}` + (pressed === null ? '' : `\n當前：${selected ? pressed === 'true' ? '已選擇' : '未選擇' : pressed === 'true' ? '開啟' : '關閉'}`) + (anchor.disabled ? '\n當前不可用' : '');
     const a = anchor.getBoundingClientRect(), b = tooltip.getBoundingClientRect();
     tooltip.style.left = `${Math.max(8, Math.min(a.left, innerWidth - b.width - 8))}px`;
     tooltip.style.top = `${Math.max(8, Math.min(a.top - b.height - 8, innerHeight - b.height - 8))}px`;
@@ -52,13 +52,13 @@ function bindGuidance(root, svg) {
     new MutationObserver(update).observe(button, { attributes: true, attributeFilter: ['aria-pressed', 'disabled'] });
   }
   const dialog = document.createElement('dialog'); dialog.dataset.cadShortcutsDialog = ''; dialog.setAttribute('aria-labelledby', 'cad-shortcuts-title');
-  dialog.innerHTML = `<header><h2 id="cad-shortcuts-title">快捷键说明</h2><button type="button" data-close>关闭</button></header>
-    <p>仅在可编辑建模区使用。文字编辑和输入法组字优先。Mac 可能需要 Fn；浏览器或系统可能保留 F11/F12，请使用按钮或文字命令备援。</p>
-    <section><h3>建模命令</h3><p>节点：点击工具后直接输入 X,Y → Enter（绝对坐标）。构件：点击工具并指定起点，再输入长度 → Tab → 角度 → Enter。高级坐标格式保留在精确绘制区。</p></section>
-    <section><h3>几何编辑</h3><p>选择杆件后输入 CO（复制）、M（平移）、RO（旋转）、ST（拉伸）、LEN（修改长度），再按 Enter。指定基点／中心／端点后可直接输入数值，无须点击输入框。</p><p>M：ΔX,ΔY；RO：角度（°），未指定中心时使用唯一端点中心；ST：绝对 X,Y；LEN：总长或 +40 / -20。CO 指定基点后连续放置。共享节点与非法几何仍受现有验证约束。</p></section>
-    <section><h3>绘图辅助</h3><p>F7 网格 / GRID；F9 网格吸附 / GSNAP；F3 物件捕捉 / OSNAP；F8 正交 / ORTHO；F11 追踪 / TRACK；F12 动态输入 / DYN。</p><p>文字备援：选择工具处于空闲时，在画布直接键入命令并 Enter；当前几何命令中不会解释为辅助命令。交叉不自动连接。</p></section>
-    <section><h3>撤销／保存</h3><p>Ctrl/Cmd+Z 撤销；Ctrl+Y / Cmd+Shift+Z 重做；Ctrl/Cmd+S 保存已提交模型，未完成的命令预览不会保存。Ctrl/Cmd+C / V 在画布使用应用内杆件剪贴簿；Copy 不包含支座／荷载。</p></section>
-    <section><h3>取消／确认</h3><p>Enter 确认当前合法输入；Esc 按原命令规则取消。? 在画布空闲时打开本说明；Esc 关闭说明并返回原焦点。右键菜单提供当前可用操作。</p></section>`;
+  dialog.innerHTML = `<header><h2 id="cad-shortcuts-title">快捷鍵說明</h2><button type="button" data-close>關閉</button></header>
+    <p>僅在可編輯建模區使用。文字編輯和輸入法組字優先。Mac 可能需要 Fn；瀏覽器或系統可能保留 F11/F12，請使用按鈕或文字命令備援。</p>
+    <section><h3>建模命令</h3><p>節點：點選工具後直接輸入 X,Y → Enter（絕對座標）。構件：點選工具並指定起點，再輸入長度 → Tab → 角度 → Enter。高階座標格式保留在精確繪製區。</p></section>
+    <section><h3>幾何編輯</h3><p>選擇杆件後輸入 CO（複製）、M（平移）、RO（旋轉）、ST（拉伸）、LEN（修改長度），再按 Enter。指定基點／中心／端點後可直接輸入數值，無須點選輸入框。</p><p>M：ΔX,ΔY；RO：角度（°），未指定中心時使用唯一端點中心；ST：絕對 X,Y；LEN：總長或 +40 / -20。CO 指定基點後連續放置。共享節點與非法幾何仍受現有驗證約束。</p></section>
+    <section><h3>繪圖輔助</h3><p>F7 網格 / GRID；F9 網格吸附 / GSNAP；F3 物件捕捉 / OSNAP；F8 正交 / ORTHO；F11 追蹤 / TRACK；F12 動態輸入 / DYN。</p><p>文字備援：選擇工具處於空閒時，在畫布直接鍵入命令並 Enter；當前幾何命令中不會解釋為輔助命令。交叉不自動連線。</p></section>
+    <section><h3>撤銷／儲存</h3><p>Ctrl/Cmd+Z 撤銷；Ctrl+Y / Cmd+Shift+Z 重做；Ctrl/Cmd+S 儲存已提交模型，未完成的命令預覽不會儲存。Ctrl/Cmd+C / V 在畫布使用應用內杆件剪貼簿；Copy 不包含支座／荷載。</p></section>
+    <section><h3>取消／確認</h3><p>Enter 確認當前合法輸入；Esc 按原命令規則取消。? 在畫布空閒時開啟本說明；Esc 關閉說明並返回原焦點。右鍵選單提供當前可用操作。</p></section>`;
   document.body.append(dialog);
   let opener = null;
   const close = () => { dialog.close(); if (opener?.isConnected) opener.focus({ preventScroll: true }); };
@@ -101,8 +101,8 @@ export function bindToolbarShortcuts({ root, svg, canvasController, transforms }
       const save = root.querySelector('#workspace-save');
       if (event.repeat || save.disabled) return;
       const pending = !idle() || canvasController.getState().cad?.gripPreview;
-      notice((pending ? '当前命令尚未完成，预览不会保存；仅保存已提交的模型。' : '') +
-        (!canvasController.getState().dirty ? '当前没有未保存修改。' : ''));
+      notice((pending ? '當前命令尚未完成，預覽不會儲存；僅儲存已提交的模型。' : '') +
+        (!canvasController.getState().dirty ? '當前沒有未儲存修改。' : ''));
       save.click();
       return;
     }

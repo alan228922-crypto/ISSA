@@ -1,8 +1,8 @@
 # TEST_ARCHITECTURE.md
 
-## 0. 文件狀態
+## 0. 檔案狀態
 
-- 文件角色：Mechanics unit/benchmark、Django integration、permission、purge、contract 與 Future Frame regression 測試策略。
+- 檔案角色：Mechanics unit/benchmark、Django integration、permission、purge、contract 與 Future Frame regression 測試策略。
 - 階段：Truss-first P0。
 - 核心原則：**Mechanics correctness 必須先於 UI polish，Benchmark 是 gate，不是 demo。**
 - Source of Truth：MASTER_SPEC.md v1.3；本 Test Architecture 已完成 reconciliation。
@@ -23,9 +23,9 @@ Pure domain + application unit tests
 Mechanics unit tests + benchmark tests
 ```
 
-不為了「完整 E2E 自動化」導入大型 browser farm。P0 最重要的是 mechanics、permission、purge 可重現。
+不為了「完整 E2E 自動化」匯入大型 browser farm。P0 最重要的是 mechanics、permission、purge 可重現。
 
-【Confirmed】未来 UI、Teaching copy 与用户可见 validation message 的测试使用简体中文（zh-CN）。Mechanics machine-readable code 不中文化；例如 `ZERO_LENGTH_MEMBER` 与 `SINGULAR_GLOBAL_STIFFNESS` 保持英文稳定 identifier。
+【Confirmed】未來 UI、Teaching copy 與使用者可見 validation message 的測試使用簡體中文（zh-CN）。Mechanics machine-readable code 不中文化；例如 `ZERO_LENGTH_MEMBER` 與 `SINGULAR_GLOBAL_STIFFNESS` 保持英文穩定 identifier。
 
 ---
 
@@ -39,7 +39,7 @@ Mechanics unit tests + benchmark tests
 - Django test client
 - fixtures/factories 採最小自建 helper 或 pytest fixtures
 
-不強制導入大型 factory framework、property-based framework；若後續測試價值明確再加。
+不強制匯入大型 factory framework、property-based framework；若後續測試價值明確再加。
 
 ---
 
@@ -193,13 +193,13 @@ Reference：解析公式。
 
 ### Event provisioning policy tests
 
-【Open Decision — Master O-006】测试必须区分产品政策与临时安全 fallback：
+【Open Decision — Master O-006】測試必須區分產品政策與臨時安全 fallback：
 
-- DRAFT provisioning 必须成功。
-- PURGED provisioning 必须拒绝。
-- ACTIVE provisioning 在 O-006 未关闭时，必须验证 fail-closed / PROVISIONING_STATUS_POLICY_GAP 行为。
+- DRAFT provisioning 必須成功。
+- PURGED provisioning 必須拒絕。
+- ACTIVE provisioning 在 O-006 未關閉時，必須驗證 fail-closed / PROVISIONING_STATUS_POLICY_GAP 行為。
 
-测试名称不得暗示 ACTIVE 的当前阻断是永久产品规则。Product Owner 决策 O-006 后，测试必须随最终政策更新。
+測試名稱不得暗示 ACTIVE 的當前阻斷是永久產品規則。Product Owner 決策 O-006 後，測試必須隨最終政策更新。
 
 ## 6. Stage 2 Benchmarks
 
@@ -236,7 +236,7 @@ abs(actual - expected) <= atol + rtol * abs(expected)
 - 每個 benchmark fixture 明確寫自己的 `atol` / `rtol`。
 - 對解析且尺度良好的簡單案例，可從 `rtol ~ 1e-8` 作起點。
 - 接近 0 的反力/位移必須靠 meaningful `atol`，不可只看 relative error。
-- 若模型 conditioning 造成合理 tolerance 差異，應由 benchmark 註明，不可任意放寬全局門檻。
+- 若模型 conditioning 造成合理 tolerance 差異，應由 benchmark 註明，不可任意放寬全域性門檻。
 
 這些是推薦測試策略，不是工程設計安全係數。
 
@@ -381,7 +381,7 @@ Tests：
 
 ### Analyze
 
-- ACTIVE Event 依 server-side 權限可 Analyze；PURGED 不可操作已 purge 的 Project Operational Data。FINISHED_GRACE 依 Master O-003 保持未決，不建立永久 allow/deny edit/analyze assertions。
+- ACTIVE Event 依 server-side 許可權可 Analyze；PURGED 不可操作已 purge 的 Project Operational Data。FINISHED_GRACE 依 Master O-003 保持未決，不建立永久 allow/deny edit/analyze assertions。
 - current draft version required。
 - successful flow creates immutable revision + run。
 - result endpoint maps analysis IDs back to physical IDs。
@@ -563,13 +563,13 @@ UI cosmetic test failure 不應被拿來掩蓋 mechanics gate failure。
 - common geometry/numeric utility 改動必須跑兩套 mechanics regression。
 - 不把 Frame expected result 塞到 Truss result schema。
 
-成功標準：新增 Frame 不造成任何已通過 Truss benchmark drift，除非有明確 bug fix + version/change record。
+成功標準：新增 Frame 不造成任何已透過 Truss benchmark drift，除非有明確 bug fix + version/change record。
 
 ---
 
 ## 24. Manual Acceptance Checks
 
-自動測試外，P0 發佈前最少人工走一次：
+自動測試外，P0 釋出前最少人工走一次：
 
 ```text
 Login
@@ -599,7 +599,7 @@ Login
 
 ### Resolved — Roller orientation（Master O-002）
 
-Support fixture 必须覆盖 PINNED/null、ROLLER/X、ROLLER/Y 和无效组合。
+Support fixture 必須覆蓋 PINNED/null、ROLLER/X、ROLLER/Y 和無效組合。
 
 ### OD-TEST-03 — Composite strip overlap
 

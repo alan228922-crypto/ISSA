@@ -1,9 +1,9 @@
 const DEFINITIONS = Object.freeze({
-  GEOMETRY_NODE: { collection: "nodes", name: "节点", prefix: "N" },
-  PHYSICAL_MEMBER: { collection: "physical_members", name: "构件", prefix: "M" },
-  CONNECTION: { collection: "connections", name: "连接", prefix: "C" },
+  GEOMETRY_NODE: { collection: "nodes", name: "節點", prefix: "N" },
+  PHYSICAL_MEMBER: { collection: "physical_members", name: "構件", prefix: "M" },
+  CONNECTION: { collection: "connections", name: "連線", prefix: "C" },
   SUPPORT: { collection: "supports", name: "支座", prefix: "S" },
-  NODE_LOAD: { collection: "node_loads", name: "荷载", prefix: "L" },
+  NODE_LOAD: { collection: "node_loads", name: "荷載", prefix: "L" },
 });
 
 const KIND_ALIASES = Object.freeze({
@@ -84,23 +84,23 @@ export function createStudentLabelResolver(draft = {}) {
     label(kind, key) {
       const canonical = Object.hasOwn(KIND_ALIASES, kind) ? KIND_ALIASES[kind] : kind;
       const definition = Object.hasOwn(DEFINITIONS, canonical) ? DEFINITIONS[canonical] : null;
-      if (!definition) return "对象";
+      if (!definition) return "物件";
       return maps[canonical].get(key) || definition.name;
     },
     analysisNode(id) {
-      if (typeof id !== 'string') return '节点';
-      if (id.startsWith('node:')) return maps.GEOMETRY_NODE.get(id.slice(5)) || '节点';
-      if (id.startsWith('connection:')) return maps.CONNECTION.get(id.slice(11)) || '连接';
+      if (typeof id !== 'string') return '節點';
+      if (id.startsWith('node:')) return maps.GEOMETRY_NODE.get(id.slice(5)) || '節點';
+      if (id.startsWith('connection:')) return maps.CONNECTION.get(id.slice(11)) || '連線';
       const endpoint = id.match(/^free:(.*):(START|END)$/);
       if (endpoint) {
         const member = (draft.physical_members || []).find(row=>identity(row)===endpoint[1]);
         const nodeKey = endpoint[2] === 'START' ? member?.start_node_id ?? member?.start_node_client_key : member?.end_node_id ?? member?.end_node_client_key;
-        return maps.GEOMETRY_NODE.get(nodeKey) || `${maps.PHYSICAL_MEMBER.get(endpoint[1]) || '构件'} ${endpoint[2] === 'START' ? '起点' : '终点'}`;
+        return maps.GEOMETRY_NODE.get(nodeKey) || `${maps.PHYSICAL_MEMBER.get(endpoint[1]) || '構件'} ${endpoint[2] === 'START' ? '起點' : '終點'}`;
       }
-      return '分析节点';
+      return '分析節點';
     },
     analysisMember(physicalKey, analysisKey) {
-      const name = maps.PHYSICAL_MEMBER.get(physicalKey) || '构件';
+      const name = maps.PHYSICAL_MEMBER.get(physicalKey) || '構件';
       const segments = draft.analysis_member_mapping?.[physicalKey] || [];
       const index = segments.indexOf(analysisKey);
       return segments.length > 1 && index >= 0 ? `${name} · 分析段 ${index+1}` : name;

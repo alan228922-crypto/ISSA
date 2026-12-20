@@ -113,7 +113,7 @@
       "owner": project.owner_user.get_username(),
       "event": project.event.name,
       "editable": request.user.id == project.owner_user_id,
-      "read_only_reason": "你正在以只读身份查看此项目。" if request.user.id != project.owner_user_id else "",
+      "read_only_reason": "你正在以只讀身份檢視此專案。" if request.user.id != project.owner_user_id else "",
   }
   ```
 
@@ -189,7 +189,7 @@
 
 - [ ] **Step 7: Implement complete frozen property controls and safe Delete**
 
-  Every edit dispatches the existing `UPDATE_OBJECT` whitelist. Connection shows node and participating members read-only. Delete dispatches `DELETE_OBJECT`; map `EDITOR_DEPENDENCY_CONFLICT` to “请先删除或调整依赖该对象的构件、连接、支座或荷载。” No cascade is added.
+  Every edit dispatches the existing `UPDATE_OBJECT` whitelist. Connection shows node and participating members read-only. Delete dispatches `DELETE_OBJECT`; map `EDITOR_DEPENDENCY_CONFLICT` to “請先刪除或調整依賴該物件的構件、連線、支座或荷載。” No cascade is added.
 
 - [ ] **Step 8: Run property/delete GREEN and Save/reload regression**
 

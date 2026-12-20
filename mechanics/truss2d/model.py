@@ -1,4 +1,4 @@
-"""純值輸入；幾何與連接已由上層明確決定，核心不合併節點。"""
+"""純值輸入；幾何與連線已由上層明確決定，核心不合併節點。"""
 from dataclasses import dataclass
 
 # 閱讀提示：這個檔案只定義分析資料，不負責計算。
@@ -43,7 +43,7 @@ class NodalLoad:
 class TrussModel:
     """分析輸入快照；序列複製成 tuple，避免呼叫者改動 list 改變分析語意。"""
     # 這是 Solver 真正使用的模型。
-    # 上層會先把資料庫中的設計資料整理成節點、構件、支承和荷載，Solver 不會自行猜測連接方式。
+    # 上層會先把資料庫中的設計資料整理成節點、構件、支承和荷載，Solver 不會自行猜測連線方式。
     schema_version: str
     nodes: tuple[Node, ...]
     members: tuple[Member, ...]
@@ -95,7 +95,7 @@ class SolveDiagnostics:
 @dataclass(frozen=True)
 class TrussSolveResult:
     """核心權威輸出 u/R/N；stress、mass 與 Euler 留在獨立純計算層。"""
-    # 這裡保存 Solver 的基本結果：位移、支承反力和構件軸力。
+    # 這裡儲存 Solver 的基本結果：位移、支承反力和構件軸力。
     # 應力、質量和屈曲提示會在後面另外計算。
     solver_version: str
     input_schema_version: str

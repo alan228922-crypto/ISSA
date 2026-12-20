@@ -27,7 +27,7 @@ Stable order is grid; CAD guides/member previews; members; supports; loads; expl
 
 ## Student-facing controls and feedback
 
-The Support tool exposes three illustrated choices: 铰支座, 滚动支座／限制竖向移动, 滚动支座／限制水平移动. Values continue to map to `PINNED`, `ROLLER_Y`, and `ROLLER_X`; the backend contract stays unchanged. The Load tool exposes only 集中力 and explains 水平力 Fx／竖向力 Fy alongside numeric inputs. Property edits update the Canvas immediately through the existing state/render path. Do not add disabled future-mechanics noise unless needed for comprehension.
+The Support tool exposes three illustrated choices: 鉸支座, 滾動支座／限制豎向移動, 滾動支座／限制水平移動. Values continue to map to `PINNED`, `ROLLER_Y`, and `ROLLER_X`; the backend contract stays unchanged. The Load tool exposes only 集中力 and explains 水平力 Fx／豎向力 Fy alongside numeric inputs. Property edits update the Canvas immediately through the existing state/render path. Do not add disabled future-mechanics noise unless needed for comprehension.
 
 ## Verification
 

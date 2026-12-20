@@ -10,12 +10,12 @@ class Rectangle:
     density_g_per_mm3: float
     center_x_mm: float = 0.0
     center_y_mm: float = 0.0
-    angle_deg: float = 0.0  # 矩形局部 x 軸相對截面 x 軸逆時針角度。
+    angle_deg: float = 0.0  # 矩形區域性 x 軸相對截面 x 軸逆時針角度。
 
 
 @dataclass(frozen=True)
 class SectionProperties:
-    """Ix/Iy 是通過組合重心、平行截面 x/y 的面積二次矩（mm⁴）。
+    """Ix/Iy 是透過組合重心、平行截面 x/y 的面積二次矩（mm⁴）。
 
     strong/weak 僅比較這兩條座標軸，不宣稱為主軸，亦不決定 Euler 控制軸。
     """

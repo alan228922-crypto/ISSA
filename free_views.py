@@ -12,10 +12,10 @@ from math import hypot
 
 
 MATERIALS = [
-    {"id": 1, "name": "默认钢材", "E_MPa": 200000.0, "density_g_per_mm3": 0.00000785},
+    {"id": 1, "name": "預設鋼材", "E_MPa": 200000.0, "density_g_per_mm3": 0.00000785},
 ]
 SECTIONS = [
-    {"id": 1, "name": "默认矩形 10×10", "section_type": "RECTANGLE", "A_mm2": 100.0, "Ix_mm4": 833.3333333333, "Iy_mm4": 833.3333333333},
+    {"id": 1, "name": "預設矩形 10×10", "section_type": "RECTANGLE", "A_mm2": 100.0, "Ix_mm4": 833.3333333333, "Iy_mm4": 833.3333333333},
 ]
 
 
@@ -40,7 +40,7 @@ def free_workspace(request):
         "draft": empty_draft(),
         "read_only": False,
         "migration_blocked": False,
-        "access": {"current_user": {"id": None, "username": "ISSA", "role": "USER"}, "owner": {"id": None, "username": "ISSA"}, "event": {"id": None, "name": "结构分析工作区"}, "editable": True, "read_only_reason": ""},
+        "access": {"current_user": {"id": None, "username": "ISSA", "role": "USER"}, "owner": {"id": None, "username": "ISSA"}, "event": {"id": None, "name": "結構分析工作區"}, "editable": True, "read_only_reason": ""},
         "materials": MATERIALS,
         "sections": SECTIONS,
         "urls": {
@@ -111,17 +111,17 @@ def free_check(request):
     members = draft.get("physical_members", [])
     for member in members:
         if member.get("start_node_client_key") not in nodes or member.get("end_node_client_key") not in nodes:
-            issues.append({"code": "MEMBER_ENDPOINT_MISSING", "message": "构件端点不完整。"})
+            issues.append({"code": "MEMBER_ENDPOINT_MISSING", "message": "構件端點不完整。"})
         if not member.get("material_id") or not member.get("section_id"):
-            issues.append({"code": "MEMBER_PROPERTIES_REQUIRED", "message": "构件未指定材料和截面。"})
+            issues.append({"code": "MEMBER_PROPERTIES_REQUIRED", "message": "構件未指定材料和截面。"})
     if not nodes:
-        issues.append({"code": "NO_NODES", "message": "模型没有节点。"})
+        issues.append({"code": "NO_NODES", "message": "模型沒有節點。"})
     if not members:
-        issues.append({"code": "NO_MEMBERS", "message": "模型没有构件。"})
+        issues.append({"code": "NO_MEMBERS", "message": "模型沒有構件。"})
     if not draft.get("supports"):
-        issues.append({"code": "NO_SUPPORT", "message": "模型没有支座。"})
+        issues.append({"code": "NO_SUPPORT", "message": "模型沒有支座。"})
     if not draft.get("node_loads"):
-        issues.append({"code": "NO_LOAD", "message": "模型没有荷载。"})
+        issues.append({"code": "NO_LOAD", "message": "模型沒有荷載。"})
     return JsonResponse({"ok": True, "issues": issues, "valid": not issues})
 
 
@@ -261,7 +261,7 @@ def build_free_contract(draft, snapshot, ideal, result, model_hash, input_hash):
             "type": "MEMBER_FORCE_STATE",
             "subject": {"kind": "PHYSICAL_MEMBER", "physical_member_client_key": physical_id},
             "facts": {"actual_state": actual, "segments": segments},
-            "message_zh_CN": {"level_1": f"该构件的分析结果状态为{actual}。", "level_2": "可结合各分析段的真实轴力数值进一步观察。", "level_3": "轴力符号和大小来自本次求解。"},
+            "message_zh_CN": {"level_1": f"該構件的分析結果狀態為{actual}。", "level_2": "可結合各分析段的真實軸力數值進一步觀察。", "level_3": "軸力符號和大小來自本次求解。"},
             "professional_values": {"segments": [
                 {"analysis_member_id": segment["analysis_member_id"], "axial_force_N": segment["axial_force_N"], "teaching_state": segment["teaching_state"]}
                 for segment in segments
@@ -282,7 +282,7 @@ def build_free_contract(draft, snapshot, ideal, result, model_hash, input_hash):
         "type": "MAXIMUM_DISPLACEMENT",
         "subject": {"kind": "ANALYSIS_NODE_SET", "analysis_node_ids": candidate_ids},
         "facts": {"maximum_displacement_mm": maximum, "tie_tolerance_mm": tolerance, "candidate_analysis_node_ids": candidate_ids},
-        "message_zh_CN": {"level_1": f"最大位移出现在 {'、'.join(candidate_ids)}，大小为 {maximum} mm。", "level_2": "可以观察该位置和相邻构件的变形关系。", "level_3": "专业数值保留最大位移、候选节点的 ux、uy 和位移大小。"},
+        "message_zh_CN": {"level_1": f"最大位移出現在 {'、'.join(candidate_ids)}，大小為 {maximum} mm。", "level_2": "可以觀察該位置和相鄰構件的變形關係。", "level_3": "專業數值保留最大位移、候選節點的 ux、uy 和位移大小。"},
         "professional_values": {"maximum_displacement_mm": maximum, "tie_tolerance_mm": tolerance, "candidates": [
             {"analysis_node_id": row["analysis_node_id"], "ux_mm": row["ux_mm"], "uy_mm": row["uy_mm"], "displacement_mm": (row["ux_mm"] ** 2 + row["uy_mm"] ** 2) ** 0.5}
             for row in candidates
@@ -322,7 +322,7 @@ def free_analyze(request):
     if not isinstance(draft, dict):
         return JsonResponse({"ok": False, "error": {"code": "MODEL_REQUIRED"}}, status=400)
     if len(draft.get("nodes", [])) > 500 or len(draft.get("physical_members", [])) > 1000:
-        return JsonResponse({"ok": False, "error": {"code": "MODEL_TOO_LARGE", "message": "模型规模超过免费运行限制（最多 500 个节点、1000 根构件）。"}}, status=413)
+        return JsonResponse({"ok": False, "error": {"code": "MODEL_TOO_LARGE", "message": "模型規模超過免費執行限制（最多 500 個節點、1000 根構件）。"}}, status=413)
     try:
         snapshot = snapshot_from_draft(draft)
         ideal = idealize(snapshot)

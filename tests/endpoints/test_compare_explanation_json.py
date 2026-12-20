@@ -205,7 +205,7 @@ def test_other_user_and_cross_project_run_cannot_disclose(predicted_run, client,
     other = User.objects.create_user("compare-other")
     client.force_login(other)
     denied = client.get(endpoint(name, project, run))
-    other_project = Project.objects.create(event=project.event, owner_user=owner, name="其他项目")
+    other_project = Project.objects.create(event=project.event, owner_user=owner, name="其他專案")
     client.force_login(owner)
     crossed = client.get(endpoint(name, other_project, run))
 
@@ -235,7 +235,7 @@ def test_non_success_run_returns_frozen_error_without_reveal(analyzed_project, c
         "ok": False,
         "error": {
             "code": "ANALYSIS_NOT_SUCCESS",
-            "message": "分析尚未成功完成，暂无可用的比较或解释结果。",
+            "message": "分析尚未成功完成，暫無可用的比較或解釋結果。",
             "details": {},
         },
     }
@@ -283,7 +283,7 @@ def test_reveal_persistence_failure_returns_no_derived_facts(predicted_run, clie
         "ok": False,
         "error": {
             "code": "RESULT_REVEAL_FAILED",
-            "message": "无法安全记录结果查看，请稍后重试。",
+            "message": "無法安全記錄結果檢視，請稍後重試。",
             "details": {},
         },
     }

@@ -103,7 +103,7 @@ def test_locked_retry_restarts_whole_transaction(creation_context, monkeypatch):
         return execute(sql, params, many, context)
 
     with connection.execute_wrapper(fail_first_insert):
-        result = create_or_open_project(actor=owner, event_id=event.pk, name='重试')
+        result = create_or_open_project(actor=owner, event_id=event.pk, name='重試')
     assert result.created is True
     assert len(attempts) == 2
     assert Project.objects.count() == 1

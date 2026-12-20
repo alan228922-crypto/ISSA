@@ -62,7 +62,7 @@ def test_success_audit_requires_transaction_and_rollback():
     now = timezone.now()
     actor = User.objects.create_user('dev', role='DEVELOPER')
     event = CompetitionEvent.objects.create(
-        name='审计', event_code='AUDIT', competition_date=now.date(),
+        name='審計', event_code='AUDIT', competition_date=now.date(),
         starts_at=now, ends_at=now + timedelta(days=1),
     )
     kwargs = dict(actor=actor, event=event, details=receipt(), row_count=1,

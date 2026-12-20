@@ -1,11 +1,11 @@
 # TRUSS_SOLVER_CONTRACT.md
 
-## 0. 文件狀態
+## 0. 檔案狀態
 
-- 文件角色：P0 `TRUSS_2D` Mechanics Core 正式邊界規格
+- 檔案角色：P0 `TRUSS_2D` Mechanics Core 正式邊界規格
 - 範圍：pure Python domain contract；不描述 ORM、HTTP、Template
 - 目標：讓 solver 可獨立 benchmark、可重現、可被 Idealizer 呼叫
-- 本文件不是 production code。
+- 本檔案不是 production code。
 - Source of Truth：`MASTER_SPEC.md v1.0`；本 Solver Contract 已完成 reconciliation。
 
 ### 狀態標記
@@ -471,7 +471,7 @@ SupportReaction
 - ry_N
 ```
 
-只輸出被 restraint 產生的 reaction；若 API 最終希望固定欄位，也可對自由方向回 0，但 contract 必須全局一致。
+只輸出被 restraint 產生的 reaction；若 API 最終希望固定欄位，也可對自由方向回 0，但 contract 必須全域性一致。
 
 ### 15.3 Member Axial Force
 
@@ -664,7 +664,7 @@ IdealizationResult
 - idealization_warnings
 ```
 
-mapping 最少支持：
+mapping 最少支援：
 
 ```text
 analysis_node_id → physical connection/geometry entity
@@ -837,7 +837,7 @@ code = SINGULAR_GLOBAL_STIFFNESS
 
 Teaching example：
 
-> 模型目前無法得到唯一位移解；可能存在剛體移動或機構。請檢查支座約束與構件是否真的在節點連接。
+> 模型目前無法得到唯一位移解；可能存在剛體移動或機構。請檢查支座約束與構件是否真的在節點連線。
 
 Solver 不直接回傳這段學生文案。
 
@@ -899,8 +899,8 @@ FrameModel → Frame2DSolver
 `TRUSS_2D` 不應被標記為 mechanics-complete，除非：
 
 1. Input contract 有 validation。
-2. 所有核心 benchmark 通過預設 tolerance。
-3. sign convention tests 通過。
+2. 所有核心 benchmark 透過預設 tolerance。
+3. sign convention tests 透過。
 4. reactions / displacement / N 可追溯。
 5. singular model 有 structured failure。
 6. Django-independent tests 可直接執行。

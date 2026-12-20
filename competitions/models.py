@@ -4,15 +4,15 @@ from django.core.exceptions import ValidationError
 from django.db import models
 
 
-# 閱讀提示：這裡保存競賽活動、活動成員，以及批次建立帳戶的紀錄。
+# 閱讀提示：這裡儲存競賽活動、活動成員，以及批次建立帳戶的紀錄。
 
 
 class CompetitionEvent(models.Model):
     # 活動狀態會影響目前能做的事情，例如是否可以建立參賽帳戶。
     class Status(models.TextChoices):
         DRAFT='DRAFT','草稿'
-        ACTIVE='ACTIVE','进行中'
-        FINISHED_GRACE='FINISHED_GRACE','赛后宽限期'
+        ACTIVE='ACTIVE','進行中'
+        FINISHED_GRACE='FINISHED_GRACE','賽後寬限期'
         PURGED='PURGED','已清理'
 
     name=models.CharField(max_length=200)
@@ -27,7 +27,7 @@ class CompetitionEvent(models.Model):
 
     def clean(self):
         if self.ends_at and self.starts_at and self.ends_at < self.starts_at:
-            raise ValidationError({'ends_at':'结束时间不得早于开始时间。'})
+            raise ValidationError({'ends_at':'結束時間不得早於開始時間。'})
 
     def save(self,*args,**kwargs):
         if self.ends_at:
@@ -39,8 +39,8 @@ class CompetitionEvent(models.Model):
 class EventMembership(models.Model):
     # 這筆資料表示某位使用者在某場活動中的身分，以及該身分是否仍有效。
     class Type(models.TextChoices):
-        PARTICIPANT='PARTICIPANT','参赛队伍'
-        MANAGER='MANAGER','赛事管理员'
+        PARTICIPANT='PARTICIPANT','參賽隊伍'
+        MANAGER='MANAGER','賽事管理員'
 
     user=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE)
     event=models.ForeignKey(CompetitionEvent,on_delete=models.CASCADE)
@@ -53,7 +53,7 @@ class EventMembership(models.Model):
 
 
 class BulkImportBatch(models.Model):
-    # 保存 CSV 批次處理的結果，但不保存隊長學號等敏感輸入內容。
+    # 儲存 CSV 批次處理的結果，但不儲存隊長學號等敏感輸入內容。
     actor=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
     event=models.ForeignKey(CompetitionEvent,on_delete=models.PROTECT)
     source_filename=models.CharField(max_length=255)

@@ -23,9 +23,9 @@ def test_incomplete_inventory_rebinds_without_recreating_objects(context, worksp
     assert page.locator('[data-client-key="c2"][data-object-kind="Connection"]').count() == 1
     entry.click()
     connection = page.locator('[data-incomplete-object-kind="CONNECTION"][data-incomplete-object-key="c1"]')
-    assert "连接" in connection.inner_text()
-    assert "位置节点" in connection.inner_text()
-    assert "参与构件" in connection.inner_text()
+    assert "連線" in connection.inner_text()
+    assert "位置節點" in connection.inner_text()
+    assert "參與構件" in connection.inner_text()
     assert "c1" not in connection.inner_text()
     connection.get_by_role("button", name="重新指定").click()
     page.locator("[data-property-connection-node]").select_option("n1")
@@ -88,7 +88,7 @@ def test_anchored_partial_geometry_is_not_described_as_invisible(context, worksp
     assert page.locator('[data-client-key="m1"][data-object-kind="PhysicalMember"]').count() == 1
     assert page.locator('[data-client-key="c1"][data-object-kind="Connection"]').count() == 1
     page.locator("[data-incomplete-inventory] summary").click()
-    assert "有真实位置的部分仍可能显示" in page.locator("[data-incomplete-inventory]").inner_text()
+    assert "有真實位置的部分仍可能顯示" in page.locator("[data-incomplete-inventory]").inner_text()
 
 
 @pytest.mark.browser
@@ -104,14 +104,14 @@ def test_incomplete_inventory_multi_delete_is_independent_and_persists(context, 
     page.locator("[data-incomplete-inventory] summary").click()
     page.locator('[data-incomplete-object-key="c1"] input[type="checkbox"]').check()
     page.locator('[data-incomplete-object-key="s1"] input[type="checkbox"]').check()
-    page.get_by_role("button", name="删除所选未完成物件").click()
+    page.get_by_role("button", name="刪除所選未完成物件").click()
     assert "未完成物件 1" in page.locator("[data-incomplete-inventory] summary").inner_text()
     assert page.locator('[data-draft-object-key="c2"]').count() == 1
     assert page.locator('[data-incomplete-object-key="l1"]').count() == 1
     page.locator('[data-incomplete-object-key="l1"] button[data-incomplete-delete]').click()
     assert "未完成物件 0" in page.locator("[data-incomplete-inventory] summary").inner_text()
     page.locator("#workspace-save").click()
-    page.get_by_text("未保存修改：无").wait_for()
+    page.get_by_text("未儲存修改：無").wait_for()
     page.reload()
     assert "未完成物件 0" in page.locator("[data-incomplete-inventory] summary").inner_text()
     page.locator('[data-ux-stage-target="check"]').click()
@@ -135,7 +135,7 @@ def test_delete_then_redraw_keeps_old_incomplete_connection_visible_until_explic
     page.keyboard.press("Delete")
     assert "未完成物件 1" in page.locator("[data-incomplete-inventory] summary").inner_text()
     page.locator("#workspace-save").click()
-    page.get_by_text("未保存修改：无").wait_for()
+    page.get_by_text("未儲存修改：無").wait_for()
     page.reload()
     assert "未完成物件 1" in page.locator("[data-incomplete-inventory] summary").inner_text()
     page.locator('[data-workspace-tool="MEMBER"]').click()
@@ -147,7 +147,7 @@ def test_delete_then_redraw_keeps_old_incomplete_connection_visible_until_explic
     page.locator('[data-incomplete-object-key="c1"] [data-incomplete-delete]').click()
     assert "未完成物件 0" in page.locator("[data-incomplete-inventory] summary").inner_text()
     page.locator("#workspace-save").click()
-    page.get_by_text("未保存修改：无").wait_for()
+    page.get_by_text("未儲存修改：無").wait_for()
     page.locator('[data-ux-stage-target="check"]').click()
     page.locator("#workspace-model-check").click()
     page.wait_for_function("document.querySelector('#workspace-check-issues').textContent.trim().length > 0")
@@ -185,17 +185,17 @@ def test_model_check_groups_audit_case_by_six_incomplete_objects(context, worksp
     cards = page.locator("[data-incomplete-check-card]")
     cards.first.wait_for()
     assert cards.count() == 6
-    assert "发现 6 个未完成物件" in page.locator("#workspace-check-issues").inner_text()
-    assert "5 个连接" in page.locator("#workspace-check-issues").inner_text()
-    assert "1 个支座" in page.locator("#workspace-check-issues").inner_text()
+    assert "發現 6 個未完成物件" in page.locator("#workspace-check-issues").inner_text()
+    assert "5 個連線" in page.locator("#workspace-check-issues").inner_text()
+    assert "1 個支座" in page.locator("#workspace-check-issues").inner_text()
     first = cards.first.inner_text()
-    assert "位置节点" in first and "参与构件" in first
+    assert "位置節點" in first and "參與構件" in first
     assert "connection-1" not in first
-    assert "连接 C1" in first
-    assert "连接 C5" in cards.nth(4).inner_text()
+    assert "連線 C1" in first
+    assert "連線 C5" in cards.nth(4).inner_text()
     page.screenshot(path=str(captures / "audit-check.png"))
     page.locator('[data-ux-stage-target="analyze"]').click()
     with page.expect_response(lambda response: response.url.endswith("/analyze/")) as response_info:
         page.locator("#workspace-analyze").click()
     assert response_info.value.status == 422
-    page.get_by_text("模型暂时无法完成分析。请检查连接、支座和荷载，也可以返回建模。").wait_for()
+    page.get_by_text("模型暫時無法完成分析。請檢查連線、支座和荷載，也可以返回建模。").wait_for()

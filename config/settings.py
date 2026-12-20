@@ -1,4 +1,4 @@
-"""M2 所需的最小 Django 配置。产品默认 locale 为 zh-CN。"""
+"""M2 所需的最小 Django 配置。產品預設 locale 為 zh-CN。"""
 from pathlib import Path
 
 BASE_DIR=Path(__file__).resolve().parent.parent

@@ -41,7 +41,7 @@ def test_material_rejects_nonfinite_engineering_values(owner,value):
 def test_strip_rejects_nonpositive_dimensions(owner,field,value):
     from materials.models import Material,Strip
     material=Material.objects.create(owner_user=owner,name='竹材',E_MPa=100,density_g_per_mm3=0,source_type='MEASURED')
-    strip=Strip(owner_user=owner,material=material,name='条材',width_mm=1,thickness_mm=1)
+    strip=Strip(owner_user=owner,material=material,name='條材',width_mm=1,thickness_mm=1)
     setattr(strip,field,value)
     with pytest.raises(ValidationError):
         strip.full_clean()
@@ -53,6 +53,6 @@ def test_strip_cannot_reference_another_users_material(owner):
     from materials.models import Material,Strip
     other=User.objects.create_user('team2')
     material=Material.objects.create(owner_user=other,name='竹材',E_MPa=100,density_g_per_mm3=0,source_type='MEASURED')
-    strip=Strip(owner_user=owner,material=material,name='条材',width_mm=1,thickness_mm=1)
+    strip=Strip(owner_user=owner,material=material,name='條材',width_mm=1,thickness_mm=1)
     with pytest.raises(ValidationError):
         strip.full_clean()

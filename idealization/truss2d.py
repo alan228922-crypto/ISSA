@@ -1,4 +1,4 @@
-"""纯快照到 TrussModel；只有显式 Connection 才创建共享分析节点。"""
+"""純快照到 TrussModel；只有顯式 Connection 才建立共享分析節點。"""
 from dataclasses import dataclass
 from math import hypot
 from mechanics.truss2d.model import Member, Node, NodalLoad, Support, TrussModel
@@ -23,19 +23,19 @@ def idealize(snapshot):
 
         return idealize_v2(snapshot)
     # ========================================================
-    # 函數用途：把 physical-snapshot-v1 翻譯成 truss2d-input-v1。
+    # 函式用途：把 physical-snapshot-v1 翻譯成 truss2d-input-v1。
     #
     # 輸入是學生設計模型的固定 Snapshot；輸出是 TrussModel 和三張對應表。
     # 程式會依照明確的 Connection 切分物理構件，建立 Solver 的分析節點和分析構件，
     # 再把支承與荷載放到對應的分析節點上。
-    # 如果 Snapshot 格式不支援、連接點不在構件上，或切出零長度分段，會回報錯誤。
+    # 如果 Snapshot 格式不支援、連線點不在構件上，或切出零長度分段，會回報錯誤。
     # ========================================================
-    # 一根物理構件如果中間有連接點，就在連接點切開，變成數根分析構件。
+    # 一根物理構件如果中間有連線點，就在連線點切開，變成數根分析構件。
     if snapshot.get('schema_version')!='physical-snapshot-v1': raise IdealizationError('UNSUPPORTED_SNAPSHOT_SCHEMA')
     nodes={x['id']:x for x in snapshot['nodes']}; members=sorted(snapshot['physical_members'],key=lambda x:x['id'])
     connections={x['id']:x for x in snapshot['connections']}
     participation={m['id']:[] for m in members}
-    # participation 先建立「連接點參與哪些物理構件」的查找表，
+    # participation 先建立「連線點參與哪些物理構件」的查詢表，
     # 之後處理每根構件時，才能快速找到需要切分的位置。
     for c in connections.values():
         for mid in c['participating_member_ids']: participation.setdefault(mid,[]).append(c)
@@ -44,11 +44,11 @@ def idealize(snapshot):
         if key not in node_map: output_nodes.append(Node(key,x,y)); node_map[key]=ref
         return key
     for m in members:
-        # 先依照端點和連接點在構件上的位置排序，再建立連續的分析構件。
+        # 先依照端點和連線點在構件上的位置排序，再建立連續的分析構件。
         a,b=nodes[m['start_node_id']],nodes[m['end_node_id']]; dx=b['x_mm']-a['x_mm']; dy=b['y_mm']-a['y_mm']; length=dx*dx+dy*dy
         points=[(0.0,'free:'+m['id']+':START',a),(1.0,'free:'+m['id']+':END',b)]
         for c in participation.get(m['id'],[]):
-            # cross 和 t 分別檢查連接點是否在構件線段上，以及它位於構件長度的哪個位置。
+            # cross 和 t 分別檢查連線點是否在構件線段上，以及它位於構件長度的哪個位置。
             # 這是幾何資料轉換，不是 Solver 的受力計算；不符合時不能安全建立分析分段。
             p=nodes[c['geometry_node_id']]; cross=dx*(p['y_mm']-a['y_mm'])-dy*(p['x_mm']-a['x_mm']); t=((p['x_mm']-a['x_mm'])*dx+(p['y_mm']-a['y_mm'])*dy)/length
             if abs(cross)>1e-9*max(1.0,hypot(dx,dy)) or t < -1e-12 or t > 1+1e-12: raise IdealizationError('CONNECTION_OFF_MEMBER')
@@ -65,8 +65,8 @@ def idealize(snapshot):
             mid=m['id']+':'+str(i+1); output_members.append(Member(mid,left,right,m['material']['E_MPa'],m['section']['A_mm2'])); member_map[mid]=m['id']; seg.append(mid)
         reverse[m['id']]=seg
     supports=[]
-    # Solver 只需要知道每個分析節點的 x/y 位移是否被固定；這裡把 UI 的支承類型轉成兩個布林值。
-    # 支承和荷載只能放在明確的 Connection 上；沒有連接的自由端不會自動變成共用節點。
+    # Solver 只需要知道每個分析節點的 x/y 位移是否被固定；這裡把 UI 的支承型別轉成兩個布林值。
+    # 支承和荷載只能放在明確的 Connection 上；沒有連線的自由端不會自動變成共用節點。
     for s in snapshot['supports']:
         key='connection:'+s['connection_id']; supports.append(Support(key,s['support_type']=='PINNED' or s['restrained_axis']=='X',s['support_type']=='PINNED' or s['restrained_axis']=='Y'))
     loads=[]

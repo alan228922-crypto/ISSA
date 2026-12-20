@@ -18,9 +18,9 @@ def test_new_student_sees_purpose_stage_and_can_draw_first_member(live_server):
     from materials.services import create_section
 
     student = User.objects.create_user("ux-v2-first-student", password="StudyPass123!")
-    event = make_event(name="新生结构赛", code="UX-V2-ENTRY")
+    event = make_event(name="新生結構賽", code="UX-V2-ENTRY")
     add_membership(user=student, event=event, membership_type=EventMembership.Type.PARTICIPANT)
-    Project.objects.create(event=event, owner_user=student, name="我的第一座桥")
+    Project.objects.create(event=event, owner_user=student, name="我的第一座橋")
     material = Material.objects.create(owner_user=student, name="木材", E_MPa=10000, density_g_per_mm3=0.0005, source_type="MEASURED")
     section = create_section(owner=student, name="方杆", definition={"schema_version": "section-definition-v1", "type": "rectangle", "width_mm": 10, "height_mm": 10, "density_g_per_mm3": 0.0005})
     runtime = playwright.sync_playwright().start()
@@ -28,24 +28,24 @@ def test_new_student_sees_purpose_stage_and_can_draw_first_member(live_server):
     page = browser.new_page(viewport={"width": 1280, "height": 800})
     try:
         page.goto(live_server.url + "/accounts/login/")
-        assert page.get_by_text("建立结构 → 预测 → 分析 → 理解 → 总结").is_visible()
+        assert page.get_by_text("建立結構 → 預測 → 分析 → 理解 → 總結").is_visible()
         page.locator('input[name="username"]').fill(student.username)
         page.locator('input[name="password"]').fill("StudyPass123!")
-        page.get_by_role("button", name="登录").click()
-        assert page.get_by_text("从第一根构件开始").is_visible()
-        page.get_by_role("link", name="继续建模").click()
+        page.get_by_role("button", name="登入").click()
+        assert page.get_by_text("從第一根構件開始").is_visible()
+        page.get_by_role("link", name="繼續建模").click()
         assert page.locator("[data-ux-stage-nav]").get_by_role("button", name="建模").is_visible()
-        assert "构件" in page.locator("[data-ux-next-task]").inner_text()
+        assert "構件" in page.locator("[data-ux-next-task]").inner_text()
         page.locator('[data-member-material]').select_option(str(material.pk))
         page.locator('[data-member-section]').select_option(str(section.pk))
-        page.get_by_role("button", name="开始建模").click()
+        page.get_by_role("button", name="開始建模").click()
         assert page.locator('[data-workspace-tool="MEMBER"]').get_attribute("aria-pressed") == "true"
         canvas = page.locator("#workspace-canvas")
         canvas.click(position={"x": 200, "y": 200})
         canvas.click(position={"x": 400, "y": 200})
         assert page.locator('[data-object-kind="GeometryNode"]').count() == 2
         assert page.locator('[data-object-kind="PhysicalMember"]').count() == 1
-        assert page.get_by_text("下一步：为结构添加支座").is_visible()
+        assert page.get_by_text("下一步：為結構新增支座").is_visible()
         page.set_viewport_size({"width": 1024, "height": 768})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert page.locator("#workspace-canvas").bounding_box()["width"] > 500
@@ -64,23 +64,23 @@ def test_build_guidance_context_save_and_check(context, workspace_page):
     assert tools.count() == 5
     assert all(button.locator("[data-tool-icon]").count() == 1 for button in tools.all())
     page.locator('[data-workspace-tool="NODE"]').click()
-    assert "交叉不会自动连接" in page.locator("[data-modeling-instruction]").inner_text()
+    assert "交叉不會自動連線" in page.locator("[data-modeling-instruction]").inner_text()
     page.locator("#workspace-canvas").click(position={"x": 200, "y": 200})
-    assert page.get_by_text("已放置节点").is_visible()
-    assert page.locator("[data-ux-save-indicator]").inner_text() == "有未保存修改"
+    assert page.get_by_text("已放置節點").is_visible()
+    assert page.locator("[data-ux-save-indicator]").inner_text() == "有未儲存修改"
     page.locator('[data-client-key="node-1"]').click()
     page.set_viewport_size({"width": 1024, "height": 768})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    assert page.get_by_text("这是什么").is_visible()
-    assert page.get_by_text("可以做什么").is_visible()
+    assert page.get_by_text("這是什麼").is_visible()
+    assert page.get_by_text("可以做什麼").is_visible()
     assert page.get_by_text("下一步", exact=True).is_visible()
     page.keyboard.press("Escape")
     assert page.locator('[data-workspace-tool="SELECT"]').get_attribute("aria-pressed") == "true"
     page.locator("#workspace-save").click()
-    page.wait_for_function("document.querySelector('[data-ux-save-indicator]').textContent === '已保存'")
+    page.wait_for_function("document.querySelector('[data-ux-save-indicator]').textContent === '已儲存'")
     page.locator('[data-ux-stage-target="check"]').click()
     assert page.locator("#workspace-canvas").is_visible()
-    assert page.get_by_role("button", name="检查模型").is_visible()
+    assert page.get_by_role("button", name="檢查模型").is_visible()
     page.locator("#workspace-model-check").click()
     page.wait_for_function("document.querySelector('#workspace-check-issues').textContent.trim().length > 0")
     assert page.locator("#workspace-check-issues").inner_text().strip()
@@ -162,7 +162,7 @@ def test_created_support_and_load_show_controls_and_persist(context, workspace_p
     page.locator('[data-property-fy]').fill('0')
     page.locator('[data-property-fy]').press('Tab')
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent === '未保存修改：无'")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent === '未儲存修改：無'")
     page.reload()
 
     page.locator('[data-object-kind="Support"] path').click(force=True)
@@ -253,7 +253,7 @@ def test_saving_draft_clears_previous_summary_selection(context, workspace_page)
     assert page.locator('#workspace-save').is_disabled()
     page.locator('[data-ux-stage-target="build"]').click()
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent === '未保存修改：无'")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent === '未儲存修改：無'")
     page.locator('[data-ux-stage-target="summary"]').click()
     page.wait_for_function("document.querySelector('#workspace-run-select').value === ''")
     assert page.locator('#workspace-report').get_attribute('data-run-selected') == 'false'
@@ -279,11 +279,11 @@ def test_repeat_save_without_changes_preserves_analysis(context, workspace_page)
     page.locator('#workspace-save').click()
     page.locator('[data-ux-stage-target="summary"]').click()
     assert save_requests == []
-    assert page.locator('#workspace-draft-version').inner_text() == '当前草稿 v1'
+    assert page.locator('#workspace-draft-version').inner_text() == '當前草稿 v1'
     assert page.locator('#workspace-run-select').input_value() == str(run.id)
     assert page.locator('#workspace-report').get_attribute('data-run-selected') == 'true'
     page.reload()
-    assert page.locator('#workspace-draft-version').inner_text() == '当前草稿 v1'
+    assert page.locator('#workspace-draft-version').inner_text() == '當前草稿 v1'
 
 
 @pytest.mark.browser
@@ -293,14 +293,14 @@ def test_save_failure_is_visible_and_retry_preserves_draft(context, workspace_pa
     page = workspace_page(user=owner, project=project)
     page.locator('[data-workspace-tool="NODE"]').click()
     page.locator("#workspace-canvas").click(position={"x": 240, "y": 210})
-    assert page.locator("[data-ux-save-indicator]").inner_text() == "有未保存修改"
+    assert page.locator("[data-ux-save-indicator]").inner_text() == "有未儲存修改"
     page.route("**/model/save/", lambda route: route.abort())
     page.locator("#workspace-save").click()
-    page.wait_for_function("document.querySelector('[data-ux-save-indicator]').textContent === '保存失败'")
+    page.wait_for_function("document.querySelector('[data-ux-save-indicator]').textContent === '儲存失敗'")
     assert page.locator('[data-object-kind="GeometryNode"]').count() == 1
     page.unroute("**/model/save/")
     page.locator("#workspace-save").click()
-    page.wait_for_function("document.querySelector('[data-ux-save-indicator]').textContent === '已保存'")
+    page.wait_for_function("document.querySelector('[data-ux-save-indicator]').textContent === '已儲存'")
     page.reload()
     assert page.locator('[data-object-kind="GeometryNode"]').count() == 1
 
@@ -314,30 +314,30 @@ def test_analysis_opens_conclusions_then_evidence_tabs(context, workspace_page):
     save_bt01_draft(owner, project, material, section)
     page = workspace_page(user=owner, project=project)
     page.locator('[data-ux-stage-target="prediction"]').click()
-    assert page.get_by_text("预测是你的判断，不是计算结果。先记录，也可以直接分析。").is_visible()
+    assert page.get_by_text("預測是你的判斷，不是計算結果。先記錄，也可以直接分析。").is_visible()
     page.locator('[data-prediction-skip]').click()
     page.locator('[data-ux-stage-target="analyze"]').click()
-    assert page.get_by_text("将分析已保存的草稿 v1。").is_visible()
+    assert page.get_by_text("將分析已儲存的草稿 v1。").is_visible()
     page.locator('#workspace-analyze').click()
     page.wait_for_function("document.querySelector('#workspace-root').dataset.uxStage === 'understanding'")
     page.set_viewport_size({"width": 1280, "height": 800})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not page.locator('.workspace-member-properties').is_visible()
-    assert page.get_by_role('tab', name='结论').get_attribute('aria-selected') == 'true'
-    page.get_by_role('tab', name='结论').focus()
+    assert page.get_by_role('tab', name='結論').get_attribute('aria-selected') == 'true'
+    page.get_by_role('tab', name='結論').focus()
     page.keyboard.press('End')
-    assert page.get_by_role('tab', name='技术数据').get_attribute('aria-selected') == 'true'
+    assert page.get_by_role('tab', name='技術資料').get_attribute('aria-selected') == 'true'
     page.keyboard.press('Home')
-    assert page.get_by_role('tab', name='结论').get_attribute('aria-selected') == 'true'
+    assert page.get_by_role('tab', name='結論').get_attribute('aria-selected') == 'true'
     expect(page.locator('[data-result-conclusion] [data-av01-conclusion-slot] p').filter(has_text='最大位移')).to_be_visible()
     follow_saved_member_link(page, page.locator('[data-result-conclusion] [data-teaching-member="m1"]'))
-    page.get_by_role('tab', name='预测对比').click()
-    assert page.get_by_text('这次没有保存预测，因此暂时无法比较。').is_visible()
-    page.get_by_role('tab', name='为什么').click()
+    page.get_by_role('tab', name='預測對比').click()
+    assert page.get_by_text('這次沒有儲存預測，因此暫時無法比較。').is_visible()
+    page.get_by_role('tab', name='為什麼').click()
     assert page.locator('[data-result-explanation]').is_visible()
-    assert '轴力' in page.locator('[data-result-explanation]').inner_text()
+    assert '軸力' in page.locator('[data-result-explanation]').inner_text()
     follow_saved_member_link(page, page.locator('[data-result-explanation] [data-teaching-member="m1"]').first)
-    page.get_by_role('tab', name='技术数据').click()
+    page.get_by_role('tab', name='技術資料').click()
     assert page.locator('#workspace-engineering-details').is_visible()
 
 
@@ -348,8 +348,8 @@ def test_analysis_failure_explains_recovery_without_raw_error(context, workspace
     page = workspace_page(user=owner, project=project)
     page.locator('[data-ux-stage-target="analyze"]').click()
     page.locator('#workspace-analyze').click()
-    page.wait_for_function("document.querySelector('[data-ux-analyze-status]').textContent.includes('模型暂时无法完成分析')")
-    assert page.get_by_text('请检查连接、支座和荷载，也可以返回建模。', exact=False).is_visible()
+    page.wait_for_function("document.querySelector('[data-ux-analyze-status]').textContent.includes('模型暫時無法完成分析')")
+    assert page.get_by_text('請檢查連線、支座和荷載，也可以返回建模。', exact=False).is_visible()
     page.locator('[data-ux-back-to-build]').click()
     assert page.locator('#workspace-root').get_attribute('data-ux-stage') == 'build'
 
@@ -369,29 +369,29 @@ def test_summary_run_binding_reasoning_and_optional_reflection(context, workspac
     page = workspace_page(user=owner, project=project)
     page.locator('[data-ux-stage-target="summary"]').click()
     page.locator('#workspace-run-select').select_option(str(first.id))
-    page.wait_for_function("document.querySelector('#workspace-report-view').textContent.includes('计算依据')")
+    page.wait_for_function("document.querySelector('#workspace-report-view').textContent.includes('計算依據')")
     assert '第 1 次分析' in page.locator(f'#workspace-run-select option[value="{first.id}"]').inner_text()
     assert '8.333' in page.locator('#workspace-report-view').inner_text()
     for width, height in ((1024, 768), (1280, 800), (1440, 900)):
         page.set_viewport_size({"width": width, "height": height})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    assert page.get_by_role('tab', name='计算依据').get_attribute('aria-selected') == 'true'
-    page.get_by_role('tab', name='计算依据').focus()
+    assert page.get_by_role('tab', name='計算依據').get_attribute('aria-selected') == 'true'
+    page.get_by_role('tab', name='計算依據').focus()
     page.keyboard.press('ArrowRight')
-    assert page.get_by_role('tab', name='我的设计说明').get_attribute('aria-selected') == 'true'
-    assert page.get_by_role('tab', name='我的设计说明').evaluate('(element) => document.activeElement === element')
+    assert page.get_by_role('tab', name='我的設計說明').get_attribute('aria-selected') == 'true'
+    assert page.get_by_role('tab', name='我的設計說明').evaluate('(element) => document.activeElement === element')
     assert page.locator('#workspace-report-view details').count() >= 1
-    page.get_by_role('tab', name='我的设计说明').click()
-    assert page.get_by_text('由你自己填写，平台不会替你生成设计理由。').is_visible()
+    page.get_by_role('tab', name='我的設計說明').click()
+    assert page.get_by_text('由你自己填寫，平臺不會替你生成設計理由。').is_visible()
     assert page.locator('#workspace-report-reasoning textarea').count() == 7
-    page.locator('#workspace-report-reasoning [name="final_conclusion"]').fill('第一次分析的判断')
-    page.get_by_role('button', name='保存设计说明').click()
-    page.wait_for_function("document.querySelector('#workspace-report-reasoning form p').textContent.includes('已保存')")
-    page.get_by_role('tab', name='反思（可选）').click()
-    page.get_by_role('button', name='开始反思').click()
+    page.locator('#workspace-report-reasoning [name="final_conclusion"]').fill('第一次分析的判斷')
+    page.get_by_role('button', name='儲存設計說明').click()
+    page.wait_for_function("document.querySelector('#workspace-report-reasoning form p').textContent.includes('已儲存')")
+    page.get_by_role('tab', name='反思（可選）').click()
+    page.get_by_role('button', name='開始反思').click()
     page.locator('#workspace-reflection [name="original_reasoning"]').fill('第一次反思')
     with page.expect_response("**/reflection/") as saved_reflection:
-        page.get_by_role('button', name='保存草稿').click()
+        page.get_by_role('button', name='儲存草稿').click()
     assert saved_reflection.value.ok
     page.locator('#workspace-run-select').select_option(str(second.id))
     page.wait_for_function("document.querySelector('#workspace-report-reasoning [name=final_conclusion]')?.value === ''")

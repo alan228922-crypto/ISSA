@@ -6,7 +6,7 @@ from django.utils import timezone
 
 @pytest.mark.django_db(transaction=True)
 def test_audit_addfield_preserves_legacy_and_reverses():
-    # 缺少 migration 是产品 RED；实际 forward/reverse 在隔离测试 DB 验证。
+    # 缺少 migration 是產品 RED；實際 forward/reverse 在隔離測試 DB 驗證。
     executor = MigrationExecutor(connection)
     target = ('competitions', '0003_bulkimportbatch_operation_details')
     assert target in executor.loader.graph.nodes

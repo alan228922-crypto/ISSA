@@ -1,4 +1,4 @@
-"""分析编排只连接应用层与纯层；不实现刚度、求解或教学数学。"""
+"""分析編排只連線應用層與純層；不實現剛度、求解或教學數學。"""
 from math import hypot
 from django.db import transaction
 from django.utils import timezone
@@ -36,23 +36,23 @@ from modeling.completeness import draft_completeness_issues
 # - AnalysisRun：這次分析的歷史紀錄
 # - result_json 或 failure_code：成功結果或失敗原因
 #
-# 它負責流程控制與資料保存，但不負責剛度矩陣公式、數值求解公式或畫面顯示。
+# 它負責流程控制與資料儲存，但不負責剛度矩陣公式、數值求解公式或畫面顯示。
 # ============================================================
 
-# 閱讀提示：這個檔案是分析流程的總管，依序檢查權限、準備模型、執行 Solver，再保存結果。
+# 閱讀提示：這個檔案是分析流程的總管，依序檢查許可權、準備模型、執行 Solver，再儲存結果。
 
-MESSAGES={'SINGULAR_GLOBAL_STIFFNESS':'模型目前无法得到唯一的位移解，可能存在整体移动或机构。请检查支座约束和杆件连接。','CONNECTION_OFF_MEMBER':'连接点不位于指定杆件上。请检查连接点位置和参与杆件。'}
+MESSAGES={'SINGULAR_GLOBAL_STIFFNESS':'模型目前無法得到唯一的位移解，可能存在整體移動或機構。請檢查支座約束和杆件連線。','CONNECTION_OFF_MEMBER':'連線點不位於指定杆件上。請檢查連線點位置和參與杆件。'}
 
-# 這裡把程式錯誤代碼整理成使用者看得懂的提示；底層仍保留穩定的錯誤代碼。
+# 這裡把程式錯誤程式碼整理成使用者看得懂的提示；底層仍保留穩定的錯誤程式碼。
 class AnalysisError(ValueError):
-    # 這個例外把穩定的錯誤代碼和 HTTP 狀態碼一起帶回上層。
+    # 這個例外把穩定的錯誤程式碼和 HTTP 狀態碼一起帶回上層。
     # View 可以用 code 顯示對應提示，用 status_code 回傳合適的 HTTP 回應，
     # 不需要解析一大段例外文字來猜測發生什麼事。
     def __init__(self,code,status_code=400): super().__init__(code); self.code=code; self.status_code=status_code
 
 def canonical_solver_input(model, mapping):
     # ========================================================
-    # 函數用途：建立「可穩定比較」的 Solver 輸入資料。
+    # 函式用途：建立「可穩定比較」的 Solver 輸入資料。
     #
     # model 是 Idealizer 已經產生的 TrussModel，包含節點、分析構件、支承和荷載。
     # mapping 記錄 analysis member 如何對回學生原本的 physical member。
@@ -62,7 +62,7 @@ def canonical_solver_input(model, mapping):
     # 欄位意義如下：
     # - schema_version：告訴讀取者這份輸入遵循哪一版資料格式。
     # - nodes：每個分析節點的 ID 和 x/y 座標，單位是 mm。
-    # - members：分析構件的兩端節點、彈性模數 E（MPa）和面積 A（mm²）。
+    # - members：分析構件的兩端節點、彈性模數 E（MPa）和麵積 A（mm²）。
     # - supports：哪些分析節點的水平或垂直位移被固定。
     # - loads：作用在分析節點上的 fx / fy 外力，單位是 N。
     # - physical_member_mapping：分析構件如何對回學生原本看到的物理構件。
@@ -72,14 +72,14 @@ def canonical_solver_input(model, mapping):
 
 def _solver_version():
     # SolverVersion 是資料庫中的 Solver 版本紀錄。
-    # 分析結果保存它，是為了讓日後查看歷史結果時知道當時使用哪一版計算程式，
+    # 分析結果儲存它，是為了讓日後檢視歷史結果時知道當時使用哪一版計算程式，
     # 而不是把舊結果誤認為一定是目前版本重新計算的結果。
-    # 保存 Solver 版本，讓日後查看舊結果時知道當時使用的是哪一版計算程式。
+    # 儲存 Solver 版本，讓日後檢視舊結果時知道當時使用的是哪一版計算程式。
     return SolverVersion.objects.get_or_create(solver_version=Truss2DSolver.version,defaults={'analysis_type':'TRUSS_2D','input_schema_version':'truss2d-input-v1','result_schema_version':'truss2d-result-v1'})[0]
 
 def _result(model, solved, mapping, snapshot):
     # ========================================================
-    # 函數用途：把 Solver 的純數值結果整理成 API / 資料庫使用的結果格式。
+    # 函式用途：把 Solver 的純數值結果整理成 API / 資料庫使用的結果格式。
     #
     # solved 已經包含節點位移、支承反力、構件軸力和診斷資料。
     # 這裡再補上學生介面需要的物理構件對應、應力、質量和總質量。
@@ -87,7 +87,7 @@ def _result(model, solved, mapping, snapshot):
     # 重要邊界：這裡是後處理，不會重新求解結構，也不會自行改寫 Solver 的軸力。
     # ========================================================
     # forces 讓後面可以用 analysis member id 快速找到 Solver 算出的軸力。
-    # nodes / members 是分析模型的查找表；physical 是原始物理構件的查找表。
+    # nodes / members 是分析模型的查詢表；physical 是原始物理構件的查詢表。
     # 這裡只整理 Solver 已算好的結果，不重新計算軸力，避免不同層得到不一致的答案。
     forces={x.member_id:x.axial_force_N for x in solved.member_axial_forces}; nodes={x.id:x for x in model.nodes}; members={x.id:x for x in model.members}; physical={x['id']:x for x in snapshot['physical_members']}; results=[]; masses=[]
     for mid in sorted(members):
@@ -111,25 +111,25 @@ def _result(model, solved, mapping, snapshot):
 
 def analyze_project(*,project,actor,expected_draft_version,prediction_id=None,solver=None):
     # ========================================================
-    # 函數用途：完成一次正式 Project 分析。
+    # 函式用途：完成一次正式 Project 分析。
     #
-    # 白話理解：這就是使用者按下 Analyze 後，後端從權限檢查一路走到保存結果的總流程。
+    # 白話理解：這就是使用者按下 Analyze 後，後端從許可權檢查一路走到儲存結果的總流程。
     #
     # 主要階段：
     # 1. 確認使用者能修改並分析這個 Project。
     # 2. 確認呼叫端手上的 draft version 仍是伺服器最新版本。
     # 3. 在資料庫交易中鎖定 Project，檢查可選的 Prediction，並取得 Revision。
     # 4. 將固定的 Physical Snapshot 理想化成 Solver Model。
-    # 5. 建立 AnalysisRun，保存這次分析的輸入與 hash。
+    # 5. 建立 AnalysisRun，儲存這次分析的輸入與 hash。
     # 6. 執行模型驗證和 Solver。
-    # 7. 保存成功結果，或保存可追蹤的失敗狀態與 ValidationLog。
+    # 7. 儲存成功結果，或儲存可追蹤的失敗狀態與 ValidationLog。
     #
-    # 這個函數負責協調，不負責實作剛度矩陣或桁架求解公式。
+    # 這個函式負責協調，不負責實作剛度矩陣或桁架求解公式。
     # ========================================================
-    # 分析開始前要確認：使用者有權限，而且模型版本、分析快照與結果都屬於同一個專案。
+    # 分析開始前要確認：使用者有許可權，而且模型版本、分析快照與結果都屬於同一個專案。
 
     # ========================================================
-    # 第 1 階段：在進入資料庫交易前做快速權限與版本檢查。
+    # 第 1 階段：在進入資料庫交易前做快速許可權與版本檢查。
     # expected_draft_version 是呼叫端看到的版本；project.draft_version 是資料庫目前版本。
     # 兩者不同時，代表畫面上的模型可能已經過期，不能直接拿來分析。
     # ========================================================
@@ -140,12 +140,12 @@ def analyze_project(*,project,actor,expected_draft_version,prediction_id=None,so
         # 第 2 階段：在同一個資料庫交易中鎖定 Project。
         #
         # transaction.atomic() 讓這段資料庫操作要嘛一起成功，要嘛一起回復。
-        # select_for_update() 鎖定 Project 資料列，避免同時保存草稿的請求在這段流程中
+        # select_for_update() 鎖定 Project 資料列，避免同時儲存草稿的請求在這段流程中
         # 改變分析正在使用的版本。這是資料一致性控制，不是 Solver 的數值運算鎖。
         # ====================================================
         # Draft saves take this same lock; eligibility and snapshot must see one draft.
         project=type(project).objects.select_for_update().get(pk=project.pk)
-        # 鎖定後再次檢查權限，是因為等待鎖的期間其他資料可能已經改變；
+        # 鎖定後再次檢查許可權，是因為等待鎖的期間其他資料可能已經改變；
         # 這裡以鎖內讀到的 Project 狀態作為真正進入分析的判斷依據。
         if not can_modify_project(actor,project): raise AnalysisError('PROJECT_ANALYZE_DENIED',403)
         prediction=None
@@ -179,7 +179,7 @@ def analyze_project(*,project,actor,expected_draft_version,prediction_id=None,so
         # ====================================================
         # 第 4 階段：建立或重用 ModelRevision。
         #
-        # Draft 是使用者目前可以繼續修改的資料；Revision 是這次正式分析要固定保存的版本。
+        # Draft 是使用者目前可以繼續修改的資料；Revision 是這次正式分析要固定儲存的版本。
         # get_or_create_revision() 會建立 Physical Snapshot、產生模型 hash，
         # 並在內容相同時重用既有 Revision。
         # ====================================================
@@ -208,7 +208,7 @@ def analyze_project(*,project,actor,expected_draft_version,prediction_id=None,so
         # ====================================================
         # 第 7 階段：執行 Solver 並整理成功結果。
         # Solver 產生位移、支承反力、構件軸力和診斷資料；_result() 再補上應力和質量。
-        # SUCCESS 代表這次分析完成並有可保存的結果，不代表所有工程安全判斷都已完成。
+        # SUCCESS 代表這次分析完成並有可儲存的結果，不代表所有工程安全判斷都已完成。
         # ====================================================
         solved=(solver or Truss2DSolver()).solve(ideal.model); run.result_schema_version='truss2d-result-v1'; run.result_json=_result(ideal.model,solved,ideal.analysis_member_to_physical,revision.physical_snapshot_json); run.diagnostics_json=solved.diagnostics.__dict__; run.status=AnalysisRun.Status.SUCCESS
     except (IdealizationError,MechanicsError) as exc:
@@ -222,7 +222,7 @@ def analyze_project(*,project,actor,expected_draft_version,prediction_id=None,so
     # ========================================================
     # 第 8 階段：完成 AnalysisRun 並留下失敗紀錄。
     # finished_at 表示這次嘗試何時結束；失敗時另外建立 ValidationLog，
-    # 把 Project、Revision、AnalysisRun、階段和錯誤代碼連在一起，方便後續分析常見問題。
+    # 把 Project、Revision、AnalysisRun、階段和錯誤程式碼連在一起，方便後續分析常見問題。
     # ========================================================
     run.finished_at=timezone.now(); run.save();
     if run.status!=AnalysisRun.Status.SUCCESS: ValidationLog.objects.create(project=project,model_revision=revision,analysis_run=run,stage='ANALYSIS',code=run.failure_code,severity='ERROR',numeric_context=run.diagnostics_json)
@@ -247,13 +247,13 @@ def _check_issue_physical_object(entity_refs, snapshot, analysis_member_to_physi
 
 def check_project(*,project,actor,expected_draft_version):
     # ========================================================
-    # 函數用途：在不建立正式分析歷史的前提下，先檢查目前草稿能否進入分析。
+    # 函式用途：在不建立正式分析歷史的前提下，先檢查目前草稿能否進入分析。
     #
     # Check 會建立暫時的 Physical Snapshot，進行 Idealization、模型驗證，
-    # 若驗證通過則實際呼叫 Solver 檢查是否能得到解；但不建立 Revision 或 AnalysisRun。
+    # 若驗證透過則實際呼叫 Solver 檢查是否能得到解；但不建立 Revision 或 AnalysisRun。
     # 回傳資料給前端後，前端可以先告訴學生要修正哪些問題，再決定是否正式 Analyze。
     # ========================================================
-    # 模型檢查會走相同的轉換與求解檢查，但只回報問題，不保存正式分析紀錄。
+    # 模型檢查會走相同的轉換與求解檢查，但只回報問題，不儲存正式分析紀錄。
     with transaction.atomic():
         project = type(project).objects.select_for_update().select_related('event', 'owner_user').get(pk=project.pk)
         if not can_modify_project(actor,project): raise AnalysisError('PROJECT_CHECK_DENIED',403)
@@ -266,13 +266,13 @@ def check_project(*,project,actor,expected_draft_version):
         checked_version = project.draft_version
     mapping = {}
     try:
-        # 這裡使用目前草稿的暫時 Snapshot；因為只是檢查，不把它保存成正式版本。
+        # 這裡使用目前草稿的暫時 Snapshot；因為只是檢查，不把它儲存成正式版本。
         idealization=idealize(snapshot); model=idealization.model; mapping=idealization.analysis_member_to_physical; issues=validate_truss_model(model)
         if not issues:
-            # 驗證通過仍要試算，因為某些「沒有明顯格式問題」的模型可能仍沒有唯一解。
+            # 驗證透過仍要試算，因為某些「沒有明顯格式問題」的模型可能仍沒有唯一解。
             try: Truss2DSolver().solve(model)
             except MechanicsError as exc: issues=exc.issues
     except IdealizationError as exc: issues=[type('Issue',(),{'code':str(exc),'severity':'ERROR','entity_ids':()})()]
-    # 將內部 ValidationIssue 轉成前端可以直接顯示的資料：錯誤代碼、嚴重程度、
+    # 將內部 ValidationIssue 轉成前端可以直接顯示的資料：錯誤程式碼、嚴重程度、
     # 關聯的節點或構件，以及不暴露內部例外的中文提示。
-    return {'ok':not bool(issues),'draft_version':checked_version,'issues':[{'code':x.code,'severity':getattr(x,'severity','ERROR'),'stage':'MECHANICS','entity_refs':list(getattr(x,'entity_ids',())),'human_message':MESSAGES.get(x.code,'模型需要进一步检查。'), **({'physical_object': target} if (target := _check_issue_physical_object(tuple(getattr(x,'entity_ids',())), snapshot, mapping)) else {})} for x in issues]}
+    return {'ok':not bool(issues),'draft_version':checked_version,'issues':[{'code':x.code,'severity':getattr(x,'severity','ERROR'),'stage':'MECHANICS','entity_refs':list(getattr(x,'entity_ids',())),'human_message':MESSAGES.get(x.code,'模型需要進一步檢查。'), **({'physical_object': target} if (target := _check_issue_physical_object(tuple(getattr(x,'entity_ids',())), snapshot, mapping)) else {})} for x in issues]}

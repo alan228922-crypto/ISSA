@@ -39,7 +39,7 @@
 
 ## Stable Workspace DOM Contract
 
-All modules/tests use these hooks: `#workspace-root`, `#workspace-project-header`, `#workspace-read-only`, `#workspace-modeling-panel`, `#workspace-properties-panel`, `#workspace-canvas`, `#workspace-workflow-panel`, `#workspace-workflow-steps`, `#workspace-status-bar`, `#workspace-dynamic-input`, `#workspace-dynamic-distance`, `#workspace-dynamic-angle`, `#workspace-snap-indicator`, `#workspace-save-status`, `#workspace-save`, `#workspace-model-check`, `#workspace-results`, `#workspace-reflection`, and `#workspace-bootstrap`. Dynamic input has `data-active-field="distance|angle"`; it is hidden outside `DYNAMIC_INPUT`. SVG selectable objects have `data-client-key`, `data-object-kind`, `tabindex="0"`, `role="button"`, and an `aria-label` such as `节点 n1` or `构件 m1`; selection is not color-only.
+All modules/tests use these hooks: `#workspace-root`, `#workspace-project-header`, `#workspace-read-only`, `#workspace-modeling-panel`, `#workspace-properties-panel`, `#workspace-canvas`, `#workspace-workflow-panel`, `#workspace-workflow-steps`, `#workspace-status-bar`, `#workspace-dynamic-input`, `#workspace-dynamic-distance`, `#workspace-dynamic-angle`, `#workspace-snap-indicator`, `#workspace-save-status`, `#workspace-save`, `#workspace-model-check`, `#workspace-results`, `#workspace-reflection`, and `#workspace-bootstrap`. Dynamic input has `data-active-field="distance|angle"`; it is hidden outside `DYNAMIC_INPUT`. SVG selectable objects have `data-client-key`, `data-object-kind`, `tabindex="0"`, `role="button"`, and an `aria-label` such as `節點 n1` or `構件 m1`; selection is not color-only.
 
 ## Bootstrap and URL Contract
 
@@ -347,7 +347,7 @@ Each task uses its row's exact commands; browser node IDs run through `workspace
 
 **Consumes:** the authoritative `analysis_data` response field `result_json`, whose `truss2d-result-v1` keys are `node_displacements` (`node_id`, `ux_mm`, `uy_mm`), `support_reactions` (`node_id`, `rx_N`, `ry_N`), `member_results` (`analysis_member_id`, `physical_member_id`, `axial_force_N`, `axial_stress_MPa`, `state`, `mass_g`, `buckling`), and `total_mass_g`.
 
-**Produces:** `showEngineeringDetails(resultJson) -> void` presenting Level-3 nodal displacement, support reaction, member axial force, member stress, and total/member mass; any optional deformation view displays exactly “变形显示已放大，仅用于观察变形趋势。”.
+**Produces:** `showEngineeringDetails(resultJson) -> void` presenting Level-3 nodal displacement, support reaction, member axial force, member stress, and total/member mass; any optional deformation view displays exactly “變形顯示已放大，僅用於觀察變形趨勢。”.
 
 **Test to create:** `test_engineering_details_authoritative_values` asserts Level 3 exposes only the authoritative displacement, reaction, axial-force, stress, and mass values, and checks the exact warning if the optional deformation view is present.
 

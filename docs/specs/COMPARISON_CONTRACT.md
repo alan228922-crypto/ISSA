@@ -56,7 +56,7 @@ N_i > threshold_N        → TENSION
 N_i < -threshold_N       → COMPRESSION
 ```
 
-This is M4B’s engineering/teaching policy. It does not alter the M1 numerical residual cleanup `ZERO` rule, `abs(N) <= 1e-9 N`, and it does not change `truss2d-result-v1`; every real segment `axial_force_N` remains available to the professional layer. Student-facing wording for `ZERO_FORCE` is **“近似零力构件”**.
+This is M4B’s engineering/teaching policy. It does not alter the M1 numerical residual cleanup `ZERO` rule, `abs(N) <= 1e-9 N`, and it does not change `truss2d-result-v1`; every real segment `axial_force_N` remains available to the professional layer. Student-facing wording for `ZERO_FORCE` is **“近似零力構件”**.
 
 Compare then projects the segment classifications onto each PhysicalMember:
 
@@ -80,7 +80,7 @@ Each Prediction member judgment is compared with the projected PhysicalMember `a
 | `TENSION`, `COMPRESSION`, or `ZERO_FORCE` | same non-`MIXED` state | `MATCH` |
 | `TENSION`, `COMPRESSION`, or `ZERO_FORCE` | different non-`MIXED` state | `MISMATCH` |
 
-`UNSURE` records that the student had not determined a force state. `NOT_COMPARABLE` records that a PhysicalMember had mixed segment evidence while the Prediction schema has no `MIXED` choice. Neither is an error, a mismatch, a wrong answer, a score, a percentage, a rank, a grade, or a pass/fail outcome. For example, `UNSURE` plus actual `COMPRESSION` communicates “分析前未确定；分析结果为受压”.
+`UNSURE` records that the student had not determined a force state. `NOT_COMPARABLE` records that a PhysicalMember had mixed segment evidence while the Prediction schema has no `MIXED` choice. Neither is an error, a mismatch, a wrong answer, a score, a percentage, a rank, a grade, or a pass/fail outcome. For example, `UNSURE` plus actual `COMPRESSION` communicates “分析前未確定；分析結果為受壓”.
 
 ## Maximum-displacement comparison
 

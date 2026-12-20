@@ -35,7 +35,7 @@ def complete_payload(*, state="TENSION"):
 def owner(db):
     user = User.objects.create_user("prediction-owner")
     event = CompetitionEvent.objects.create(
-        name="赛事",
+        name="賽事",
         event_code="PR",
         competition_date=date(2026, 11, 7),
         starts_at=timezone.make_aware(datetime(2026, 11, 7)),
@@ -54,7 +54,7 @@ def project(owner):
     return Project.objects.create(
         event=EventMembership.objects.get(user=owner).event,
         owner_user=owner,
-        name="预测",
+        name="預測",
         draft_schema_version="physical-draft-v1",
     )
 
@@ -91,11 +91,11 @@ def project_with_two_members(project, owner):
     from modeling.services import save_physical_draft
 
     material = Material.objects.create(
-        owner_user=owner, name="预测竹材", E_MPa=2000, density_g_per_mm3=0.0007,
+        owner_user=owner, name="預測竹材", E_MPa=2000, density_g_per_mm3=0.0007,
         source_type="MEASURED",
     )
     section = create_section(
-        owner=owner, name="预测矩形",
+        owner=owner, name="預測矩形",
         definition={"schema_version": "section-definition-v1", "type": "rectangle", "width_mm": 1, "height_mm": 6, "density_g_per_mm3": 0.0007},
     )
     save_physical_draft(actor=owner, project=project, payload={
@@ -103,7 +103,7 @@ def project_with_two_members(project, owner):
         "nodes": [
             {"client_key": "n1", "x_mm": 0, "y_mm": 0, "label": "左"},
             {"client_key": "n2", "x_mm": 100, "y_mm": 0, "label": "中"},
-            {"client_key": "n3", "x_mm": 0, "y_mm": 0, "label": "同坐标自由端"},
+            {"client_key": "n3", "x_mm": 0, "y_mm": 0, "label": "同坐標自由端"},
         ],
         "physical_members": [
             {"client_key": "m1", "start_node_client_key": "n1", "end_node_client_key": "n2", "material_id": material.id, "section_id": section.id, "label": "主杆", "is_active": True},
@@ -423,7 +423,7 @@ def test_payload_rejects_unknown_cross_project_and_invalid_schema_references(pro
     from modeling.models import Connection
 
     foreign_project = Project.objects.create(
-        event=project_with_two_members.event, owner_user=owner, name="其他预测",
+        event=project_with_two_members.event, owner_user=owner, name="其他預測",
     )
     foreign_connection = Connection.objects.get(project=project_with_two_members, client_key="c1")
     Connection.objects.create(
@@ -456,7 +456,7 @@ def test_load_path_rejects_cross_project_connection_reference(project_with_two_m
     from modeling.models import Connection
 
     foreign_project = Project.objects.create(
-        event=project_with_two_members.event, owner_user=owner, name="路径外部项目",
+        event=project_with_two_members.event, owner_user=owner, name="路徑外部專案",
     )
     local_connection = Connection.objects.get(project=project_with_two_members, client_key="c1")
     Connection.objects.create(
@@ -522,7 +522,7 @@ def test_payload_accepts_documented_history_display_shapes(project_with_two_memb
     connection_point["member_judgments"][0]["display"] = {"member_label": "主杆"}
     connection_point["max_displacement_location"]["display"] = {
         "geometry_node_client_key": "n1",
-        "geometry_node_label": "荷载点",
+        "geometry_node_label": "荷載點",
     }
     validate_prediction_payload(project_with_two_members, connection_point)
 
@@ -534,7 +534,7 @@ def test_payload_accepts_documented_history_display_shapes(project_with_two_memb
         "display": {
             "member_label": "副杆",
             "geometry_node_client_key": "n3",
-            "geometry_node_label": "同坐标自由端",
+            "geometry_node_label": "同坐標自由端",
         },
     }
     validate_prediction_payload(project_with_two_members, endpoint_point)

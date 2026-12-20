@@ -1,11 +1,11 @@
 # API_AND_APPLICATION_FLOW.md
 
-## 0. 文件狀態
+## 0. 檔案狀態
 
-- 文件角色：Django routes、普通 forms/pages、JSON endpoints、Application Services、save/check/analyze/revision/result flow。
+- 檔案角色：Django routes、普通 forms/pages、JSON endpoints、Application Services、save/check/analyze/revision/result flow。
 - 階段：Truss-first P0。
 - P0 採 server-rendered Django + 少量 JSON，不採 SPA/API-first。
-- Source of Truth：MASTER_SPEC.md v1.3；本文件已完成 reconciliation。
+- Source of Truth：MASTER_SPEC.md v1.3；本檔案已完成 reconciliation。
 
 ---
 
@@ -35,7 +35,7 @@ Django Templates
 - 頁面 navigation、管理、簡單 CRUD 用 Django form/page。
 - 只有需要不整頁 reload 的建模/分析互動使用 JSON。
 - 不引入 DRF 作為 P0 必要依賴。
-- 用户可见 copy 默认使用简体中文（zh-CN）；validation 与 model-check 的 machine-readable code 保持英文，由 Application / Teaching Layer 提供简体中文解释。
+- 使用者可見 copy 預設使用簡體中文（zh-CN）；validation 與 model-check 的 machine-readable code 保持英文，由 Application / Teaching Layer 提供簡體中文解釋。
 
 ---
 
@@ -103,7 +103,7 @@ GET      /projects/<project_id>/sections/
 GET      /projects/<project_id>/sections/<section_id>/edit/
 ```
 
-Section Designer 若需要即時計算 property，使用 JSON preview endpoint；最終保存仍 server-side。
+Section Designer 若需要即時計算 property，使用 JSON preview endpoint；最終儲存仍 server-side。
 
 ### Learning / Report
 
@@ -252,7 +252,7 @@ The View remains thin: authenticate; scoped Project/Run lookup; apply existing `
 
 The scoped Run lookup is `run.pk + project_id` as in Result Data. A Run from another Project is indistinguishable from an absent scoped Run (`PROJECT_NOT_FOUND`, 404); an actor without Project read permission receives the existing `PROJECT_READ_DENIED`, 403. Manager and Developer follow existing read authorization but the existing reveal service records no StudentResultReveal for them. Student-owner reveal recording is idempotent by `(Project, source_draft_version)` and must commit before the response; a reveal persistence failure returns `RESULT_REVEAL_FAILED`, 500, with no derived content. A Compare/Explain reveal therefore also blocks later same-draft Prediction completion via the existing `PREDICTION_AFTER_RESULT_REVEAL` invariant.
 
-Only `AnalysisRun.status = SUCCESS` may return a normal M4B output. `VALIDATION_FAILED` and `SOLVER_FAILED` return `ANALYSIS_NOT_SUCCESS`, 422, with the zh-CN message “分析尚未成功完成，暂无可用的比较或解释结果。”, create no reveal, and do not become a diagnostic-teaching feature. Integrity failures such as an incompatible Prediction/source draft fail closed with `COMPARE_SOURCE_MISMATCH`, 409; other immutable result/provenance conflicts use the endpoint-specific English integrity code with 409. Unexpected errors use the standard safe `INTERNAL_ERROR`, 500, without traceback.
+Only `AnalysisRun.status = SUCCESS` may return a normal M4B output. `VALIDATION_FAILED` and `SOLVER_FAILED` return `ANALYSIS_NOT_SUCCESS`, 422, with the zh-CN message “分析尚未成功完成，暫無可用的比較或解釋結果。”, create no reveal, and do not become a diagnostic-teaching feature. Integrity failures such as an incompatible Prediction/source draft fail closed with `COMPARE_SOURCE_MISMATCH`, 409; other immutable result/provenance conflicts use the endpoint-specific English integrity code with 409. Unexpected errors use the standard safe `INTERNAL_ERROR`, 500, without traceback.
 
 Prediction remains a Soft Gate:
 
@@ -469,11 +469,11 @@ POST analyze(project, draft_version)
 
 ### Failure after revision freeze
 
-若 mechanics/solver 對已冻结輸入失敗：
+若 mechanics/solver 對已凍結輸入失敗：
 
 - 保留 ModelRevision。
 - AnalysisRun = `VALIDATION_FAILED` 或 `SOLVER_FAILED`。
-- 保存 stable failure code。
+- 儲存 stable failure code。
 
 這對 traceability/研究 error count 有價值。
 
@@ -499,7 +499,7 @@ P0 最簡單也可每次 Analyze 都建立 revision；但若大量重按 Analyze
 
 ## 11. Prediction Gate
 
-【Confirmed】教學循環為 Predict → Analyze。
+【Confirmed】教學迴圈為 Predict → Analyze。
 
 【Recommended】
 
@@ -560,7 +560,7 @@ P0 不做 automatic optimization。
 
 系統描述差異，不替學生決定「最佳設計」。
 
-M4C P0 若要记录下一版的修改或重新观察意图，使用绑定 AnalysisRun 的 `Reflection.next_iteration_intent`；不建立关联 before/after revision 的独立 DesignRationale aggregate。M4C endpoint 仍待后续 Gate 冻结。
+M4C P0 若要記錄下一版的修改或重新觀察意圖，使用繫結 AnalysisRun 的 `Reflection.next_iteration_intent`；不建立關聯 before/after revision 的獨立 DesignRationale aggregate。M4C endpoint 仍待後續 Gate 凍結。
 
 ---
 
@@ -592,7 +592,7 @@ M4C P0 若要记录下一版的修改或重新观察意图，使用绑定 Analys
 | domain validation blocks analyze | 422 recommended |
 | unexpected server error | 500 |
 
-P0 不必為了純粹 REST purity 增加複雜度；最重要是全平台一致。
+P0 不必為了純粹 REST purity 增加複雜度；最重要是全平臺一致。
 
 ---
 
@@ -662,7 +662,7 @@ transactional provisioning
 result page
 ```
 
-Confirm 必须在服务端重新验证 Event status：DRAFT 允许，PURGED 拒绝；ACTIVE 在 Master O-006 未关闭前 fail-closed 并返回 PROVISIONING_STATUS_POLICY_GAP。前端不得决定该政策。
+Confirm 必須在服務端重新驗證 Event status：DRAFT 允許，PURGED 拒絕；ACTIVE 在 Master O-006 未關閉前 fail-closed 並返回 PROVISIONING_STATUS_POLICY_GAP。前端不得決定該政策。
 
 不要把 plaintext password 放進 hidden HTML field 往返多次。
 
@@ -756,14 +756,14 @@ Prediction absence never blocks Analyze. A supplied Prediction must be completed
 
 ### OD-API-02 — FINISHED_GRACE User access（Master O-003）
 
-【Resolved — D-M7-003】FINISHED_GRACE = READ-ONLY HISTORY；历史 GET 可读，所有学生 authoring / Save / Check / Analyze / create 拒绝。PURGED residual operational GET 及 write 一律 fail closed。
+【Resolved — D-M7-003】FINISHED_GRACE = READ-ONLY HISTORY；歷史 GET 可讀，所有學生 authoring / Save / Check / Analyze / create 拒絕。PURGED residual operational GET 及 write 一律 fail closed。
 
 ### M7 — Student Project create-or-open
 
 `GET/POST /events/<event_id>/projects/create/` (`event_projects:create`) uses an SSR name-only form and CSRF. Only authenticated active USER with exact Event active PARTICIPANT may POST, when ACTIVE and now < purge_at. Owner is always the actor. New = TRUSS_2D / physical-draft-v2 / empty draft_version 0; no resources, Snapshot or AnalysisRun precreation; success 302 directly to Workspace.
 
-Count all Event/owner Projects: zero creates; one valid existing Project reopens unchanged; multiple legacy Projects return a safe conflict without selection, merge or overwrite. Landing presentation: zero eligible → 创建项目; one → 继续建模; multiple → retain all valid cards and safe explanation, no Create CTA. No generic provisioning or migration; O-006 unchanged.
+Count all Event/owner Projects: zero creates; one valid existing Project reopens unchanged; multiple legacy Projects return a safe conflict without selection, merge or overwrite. Landing presentation: zero eligible → 建立專案; one → 繼續建模; multiple → retain all valid cards and safe explanation, no Create CTA. No generic provisioning or migration; O-006 unchanged.
 
 ### Resolved — Roller orientation UI（Master O-002）
 
-Support JSON 使用 restrained_axis；ROLLER 只允许 X/Y，PINNED 为 null。
+Support JSON 使用 restrained_axis；ROLLER 只允許 X/Y，PINNED 為 null。

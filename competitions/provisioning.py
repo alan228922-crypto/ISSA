@@ -1,4 +1,4 @@
-"""DRAFT CSV 兼容入口；统一服务持有凭证与变更 authority。"""
+"""DRAFT CSV 相容入口；統一服務持有憑證與變更 authority。"""
 from django.views.decorators.debug import sensitive_variables
 
 from accounts.models import User

@@ -89,7 +89,7 @@ Reflection authoring asynchronous ownership remains explicitly Task 6, not claim
 ## Task 4 — member prediction evidence
 
 - RED: a selected-Run TeachingView was incorrectly shown as no Prediction, instead of the supplied MATCH state (1 failed, 3.11 s).
-- Minimal projection copies backend predicted state/status and complete segment evidence, validating consistency with the same selected package. No JS force/state/threshold/match calculation. UI uses 一致/不同, preserves UNSURE and NOT_COMPARABLE, shows all segments including a deliberately larger opposite-sign segment, and names path evidence 学生传力假设.
+- Minimal projection copies backend predicted state/status and complete segment evidence, validating consistency with the same selected package. No JS force/state/threshold/match calculation. UI uses 一致/不同, preserves UNSURE and NOT_COMPARABLE, shows all segments including a deliberately larger opposite-sign segment, and names path evidence 學生傳力假設.
 - Named browser + Explain + legacy MIXED fixture regression: **14 passed, 0 skipped, exit 0, 22.50 s**. Existing backend Comparison/Explanation: **40 passed, exit 0, 0.20 s**. Fresh non-browser: **784 passed, 22 existing concurrency skips, 343 deselected, exit 0, 138.14 s**.
 - Template and the existing focused MIXED fixture were adapted to the approved shared TeachingView renderer interface; no raw-result classification fallback retained. Conclusion adds a neutral supplied-status summary, not a score or ranking.
 

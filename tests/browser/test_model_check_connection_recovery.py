@@ -36,15 +36,15 @@ def test_public_off_member_check_has_safe_specific_recovery(context, workspace_p
     assert [issue['code'] for issue in result['issues']] == ['CONNECTION_OFF_MEMBER']
     card = page.locator('#workspace-check-issues .ux-check-issue')
     expect(card).to_have_count(1)
-    expect(card).to_contain_text('连接点偏离构件')
-    expect(card).to_contain_text('连接点不位于指定杆件上')
-    expect(card).to_contain_text('请检查连接点位置和参与杆件')
+    expect(card).to_contain_text('連線點偏離構件')
+    expect(card).to_contain_text('連線點不位於指定杆件上')
+    expect(card).to_contain_text('請檢查連線點位置和參與杆件')
     visible = card.inner_text()
     for private in ['CONNECTION_OFF_MEMBER', 'private-off-', 'm1', 'RAW_SERVER_MESSAGE',
                     'client key', 'DB ID', 'schema', 'raw payload', 'internal reference',
-                    'PRIVATE_INTERNAL_REFERENCE', '技术信息']:
+                    'PRIVATE_INTERNAL_REFERENCE', '技術資訊']:
         assert private not in visible
-    card.get_by_role('button', name='回建模检查连接', exact=True).click()
+    card.get_by_role('button', name='回建模檢查連線', exact=True).click()
     expect(page.locator('[data-workspace-tool="SELECT"]')).to_have_attribute('aria-pressed', 'true')
-    expect(page.locator('[data-check-recovery-guidance]')).to_contain_text('请检查连接点位置和参与杆件')
+    expect(page.locator('[data-check-recovery-guidance]')).to_contain_text('請檢查連線點位置和參與杆件')
     assert_navigation_only(page, project, before)

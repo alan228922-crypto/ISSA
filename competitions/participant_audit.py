@@ -1,4 +1,4 @@
-"""参赛资格业务 receipt；不是拒绝访问或原始请求的日志。"""
+"""參賽資格業務 receipt；不是拒絕訪問或原始請求的日誌。"""
 from copy import deepcopy
 import re
 

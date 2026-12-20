@@ -13,7 +13,7 @@ from tests.browser.test_cad_core_journey import member, save_reload
 from tests.browser.test_bridge_public_journey import check
 
 pytestmark = [pytest.mark.browser, pytest.mark.django_db(transaction=True)]
-COPY = '请输入完整的绝对坐标 X,Y，例如 120,350；支持负数和小数。'
+COPY = '請輸入完整的絕對座標 X,Y，例如 120,350；支援負數和小數。'
 EVIDENCE = Path('.superpowers/sdd/2026-11-07-cad-ux02-p1-copy01') / os.environ.get('COPY01_EVIDENCE_PHASE', 'observed')
 VIEWPORTS = [(1024, 768), (1280, 800), (1440, 900)]
 
@@ -71,7 +71,7 @@ def test_direct_node_invalid_copy_visible_without_scroll(public_page, width, hei
     expect(command).to_be_focused()
     expect(command).to_have_attribute('aria-invalid', 'true')
     assert feedback(page).get_attribute('id') in command.get_attribute('aria-describedby').split()
-    expect(page.locator('[data-cad-command-label]')).to_have_text('节点坐标 X,Y（mm）')
+    expect(page.locator('[data-cad-command-label]')).to_have_text('節點座標 X,Y（mm）')
     assert '@' not in command.get_attribute('placeholder') and '<' not in command.get_attribute('placeholder')
     assert state['scroll'] == before['scroll'] and state['canvas'] == before['canvas'] and state['worldTransform'] == before['worldTransform']
     assert state['reserve']['height'] == before['reserve']['height'] == 64
@@ -137,9 +137,9 @@ def test_advanced_relative_polar_copy_and_geometry_preserved(public_page,text,ex
     invalid_direct(page)
     page.keyboard.press('ControlOrMeta+A');page.keyboard.type('200,-100');page.keyboard.press('Enter')
     page.locator('[data-workspace-tool="MEMBER"]').click();move_world(page,200,-100,click=True)
-    page.get_by_text('精确绘制',exact=True).click()
+    page.get_by_text('精確繪製',exact=True).click()
     command=page.locator('[data-cad-command-input]')
-    expect(page.locator('[data-cad-command-label]')).to_have_text('坐标命令')
+    expect(page.locator('[data-cad-command-label]')).to_have_text('座標命令')
     assert '@' in command.get_attribute('placeholder') and '<' in command.get_attribute('placeholder')
     command.click();command.fill(text);command.press('Enter')
     expect(page.locator('[data-object-kind="PhysicalMember"]')).to_have_count(1)
@@ -154,14 +154,14 @@ def test_advanced_relative_polar_copy_and_geometry_preserved(public_page,text,ex
 def test_legacy_invalid_and_member_validation_keep_global_copy(public_page):
     page, _, _ = public_page
     page.locator('[data-workspace-tool="MEMBER"]').click();move_world(page,200,-100,click=True)
-    page.get_by_text('精确绘制',exact=True).click()
+    page.get_by_text('精確繪製',exact=True).click()
     command=page.locator('[data-cad-command-input]');command.fill('@abc,0');command.press('Enter')
     expect(page.locator('#workspace-error')).to_contain_text('@dx,dy')
     assert COPY not in page.locator('#workspace-error').inner_text()
     expect(feedback(page)).to_be_hidden()
     length,angle=page.locator('[data-cad-dynamic-length]'),page.locator('[data-cad-dynamic-angle]')
     length.click();length.fill('0');angle.click();angle.fill('-90');angle.press('Enter')
-    expect(page.locator('#workspace-error')).to_contain_text('长度')
+    expect(page.locator('#workspace-error')).to_contain_text('長度')
     assert count_nodes(page)==0
     length.fill('30.5');angle.press('Enter')
     expect(page.locator('[data-object-kind="PhysicalMember"]')).to_have_count(1)
@@ -178,7 +178,7 @@ def test_model_check_support_and_incomplete_errors_preserved(public_page):
     page.locator('[data-draft-object-key="member-1"]').click()
     page.locator('[data-property-end-node]').select_option('')
     save_reload(page);result=check(page);assert result['ok'] is False
-    expect(page.locator('#workspace-check-issues')).to_contain_text('终点')
+    expect(page.locator('#workspace-check-issues')).to_contain_text('終點')
     assert COPY not in page.locator('#workspace-check-issues').inner_text()
 
 

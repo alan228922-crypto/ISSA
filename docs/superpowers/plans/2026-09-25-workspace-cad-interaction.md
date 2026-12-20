@@ -256,7 +256,7 @@ def test_cad_integrated_journey(context, workspace_page):
     page.keyboard.press('Delete')
     assert page.locator('[data-object-kind="PhysicalMember"]').count() == 3
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     saved = page.evaluate("JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft")
     assert len(saved['physical_members']) == 3
@@ -266,7 +266,7 @@ def test_cad_integrated_journey(context, workspace_page):
     page.locator('[data-ux-stage-target="check"]').click()
     page.locator('#workspace-model-check').click()
     page.wait_for_function("document.querySelector('#workspace-check-issues').textContent.trim().length > 0")
-    assert '模型检查通过' in page.locator('#workspace-check-issues').inner_text()
+    assert '模型檢查透過' in page.locator('#workspace-check-issues').inner_text()
     page.locator('[data-ux-stage-target="analyze"]').click()
     page.locator('#workspace-analyze').click()
     page.wait_for_function("document.querySelector('#workspace-run-select').value !== ''")

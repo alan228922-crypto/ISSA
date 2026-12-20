@@ -1,4 +1,4 @@
-"""显示投影与旋转的边界；不计算或验证截面性质。"""
+"""顯示投影與旋轉的邊界；不計算或驗證截面性質。"""
 import json
 from pathlib import Path
 import subprocess

@@ -1,10 +1,10 @@
 # DOMAIN_MODEL.md
 
-## 0. 文件狀態
+## 0. 檔案狀態
 
-- 文件角色：核心 Entity、ownership、relationship、lifecycle、invariant 規格
+- 檔案角色：核心 Entity、ownership、relationship、lifecycle、invariant 規格
 - 階段：Truss-first P0 Domain Baseline
-- 本文件描述 domain contract，不是 Django migration。
+- 本檔案描述 domain contract，不是 Django migration。
 - Source of Truth：MASTER_SPEC.md v1.3；本 Domain Model 已完成 reconciliation。
 
 ### 狀態標記
@@ -75,7 +75,7 @@ Invariant：
 1. 密碼不可 plaintext persistence。
 2. Manager 不得建立 Developer / Manager。
 3. User 帳號代表一支參賽隊伍，而不是隊伍內每位學生的個人登入帳號。
-4. 權限判斷不可只依 role，還需要 Event relationship / Project ownership。
+4. 許可權判斷不可只依 role，還需要 Event relationship / Project ownership。
 
 ### 2.2 EventMembership
 
@@ -208,7 +208,7 @@ FRAME_2D
 - E 必須為正。
 - density 若用於 mass calculation，必須為非負且有明確值。
 - strengths 可 persistence，但 P0 不因此自動升格為 professional code check。
-- Material 修改不應改寫已存在 ModelRevision 內冻结之數值 snapshot。
+- Material 修改不應改寫已存在 ModelRevision 內凍結之數值 snapshot。
 
 ### Ownership
 
@@ -330,7 +330,7 @@ Invariant：
 
 ### Editable Draft deletion boundary (D-DRAFT-INDEPENDENCE-01)
 
-【Confirmed】Project 對草稿物件的 ownership FK 仍使用 CASCADE；草稿物件彼此的可缺省引用使用 nullable `SET_NULL`。刪除 GeometryNode 只使相關 Member 端點和 Connection 位置成為未指定；刪除 Member 只留下 Connection 中的 nullable participation slot；刪除 Connection 只使 Support / NodeLoad 作用位置未指定。Material / Section 可刪除而 Member 留存；Strip 的 Material 可未指定。這些 incomplete 狀態可保存和重綁，但不是合法 canonical Analysis Snapshot。Model Check 與 Analyze 的嚴格邊界由 ADR-34 約束。
+【Confirmed】Project 對草稿物件的 ownership FK 仍使用 CASCADE；草稿物件彼此的可預設引用使用 nullable `SET_NULL`。刪除 GeometryNode 只使相關 Member 端點和 Connection 位置成為未指定；刪除 Member 只留下 Connection 中的 nullable participation slot；刪除 Connection 只使 Support / NodeLoad 作用位置未指定。Material / Section 可刪除而 Member 留存；Strip 的 Material 可未指定。這些 incomplete 狀態可儲存和重綁，但不是合法 canonical Analysis Snapshot。Model Check 與 Analyze 的嚴格邊界由 ADR-34 約束。
 
 ---
 
@@ -384,7 +384,7 @@ P0 只需支援 Truss 所需的 joint semantics；不建立 generic connection p
 
 【Future】
 
-Frame 可能新增 rigid/pinned connection semantics，但應由 Frame idealization 擴充，不污染 P0 Truss solver。
+Frame 可能新增 rigid/pinned connection semantics，但應由 Frame idealization 擴充，不汙染 P0 Truss solver。
 
 ---
 
@@ -401,14 +401,14 @@ Fixed 為 Future Frame。
 
 【Recommended】
 
-Physical Support 應綁定可 idealize 為 analysis node 的 connection/geometry location。
+Physical Support 應繫結可 idealize 為 analysis node 的 connection/geometry location。
 
 P0 解析結果：
 
 - Pinned → restrain ux + uy
 - Roller → restrained_axis=X 限制 ux；restrained_axis=Y 限制 uy
 
-【Confirmed】P0 不支持任意角度 restraint。
+【Confirmed】P0 不支援任意角度 restraint。
 
 ---
 
@@ -523,7 +523,7 @@ ModelRevision 為 immutable analysis checkpoint。
 
 【Confirmed】
 
-Prediction 位於 Analyze 之前的 Soft Gate 教學循環，綁定 `Project + source_draft_version`，而非 Analyze 後才存在的 ModelRevision。`DRAFT → COMPLETED|INVALIDATED`；COMPLETED immutable，舊 completed draft 為 derived stale historical evidence，不是 stored status。Prediction 不被 Solver 讀取。O-M5-P01 冻结每个 `(Project, source_draft_version)` 的 P0 cardinality 为 `0..1`；实现以应用层并发保护与兼容时的持久层唯一性保证创建。历史重复行不得删除、合并、改写或被任意选择；current discovery 必须 fail closed 为 `PREDICTION_AMBIGUOUS`。
+Prediction 位於 Analyze 之前的 Soft Gate 教學迴圈，繫結 `Project + source_draft_version`，而非 Analyze 後才存在的 ModelRevision。`DRAFT → COMPLETED|INVALIDATED`；COMPLETED immutable，舊 completed draft 為 derived stale historical evidence，不是 stored status。Prediction 不被 Solver 讀取。O-M5-P01 凍結每個 `(Project, source_draft_version)` 的 P0 cardinality 為 `0..1`；實現以應用層併發保護與相容時的持久層唯一性保證建立。歷史重複行不得刪除、合併、改寫或被任意選擇；current discovery 必須 fail closed 為 `PREDICTION_AMBIGUOUS`。
 
 P0 使用一個 versioned JSON aggregate，不建立 member/displacement/path 子表：所有 PhysicalMember 的 `TENSION|COMPRESSION|ZERO_FORCE|UNSURE`、一個 restricted PhysicalPointRef、和一條代表性 Connection/PhysicalMember alternating load-path hypothesis。`ZERO_FORCE` 是學生選項，不是 analysis classification。
 
@@ -533,7 +533,7 @@ P0 使用一個 versioned JSON aggregate，不建立 member/displacement/path �
 
 【Confirmed】
 
-`StudentResultReveal(Project, source_draft_version)` 以唯一約束記錄 student owner 首次獲得 SUCCESS numerical/classified result 的時間、Run 與 actor。它不保存結果資料。它阻止同 draft 的晚完成 Prediction；Manager/Developer read 不觸發。Prediction completion 和 reveal 共享 Project-row transaction lock。
+`StudentResultReveal(Project, source_draft_version)` 以唯一約束記錄 student owner 首次獲得 SUCCESS numerical/classified result 的時間、Run 與 actor。它不儲存結果資料。它阻止同 draft 的晚完成 Prediction；Manager/Developer read 不觸發。Prediction completion 和 reveal 共享 Project-row transaction lock。
 
 ---
 
@@ -624,7 +624,7 @@ PENDING / SUCCESS / VALIDATION_FAILED / SOLVER_FAILED
 - optionally ModelRevision
 - optionally AnalysisRun
 
-Purge 前可保存 operational detail。
+Purge 前可儲存 operational detail。
 
 Purge 後 research 只保留匿名 aggregated/derived error metrics，例如：
 
@@ -670,7 +670,7 @@ There is no independent DesignRationale model, second lifecycle, comparison-set 
 
 【Confirmed】
 
-平台只輔助計算書，不替學生完成設計論證。
+平臺只輔助計算書，不替學生完成設計論證。
 
 【Recommended】
 
@@ -750,7 +750,7 @@ competition_date(YYYYMMDD) + team_no(2 digits)
 
 建立必須 transaction all-or-nothing。
 
-Audit log 不保存 plaintext password。
+Audit log 不儲存 plaintext password。
 
 ---
 
@@ -775,8 +775,8 @@ Purge domain operation處理順序概念：
 
 - 重複 purge 安全。
 - 單一 Project 以 `purge_project_operational_data(project_id, actor_id=None)` 為邊界；有受保護歷史關聯時直接 `Project.delete()` 不受支援。保留 `PROTECT`，依序刪除 Reflection、Reveal、ValidationLog、AnalysisRun、Prediction/ModelRevision、物理草稿子資料，最後 Project；User、Material、Section、SolverVersion 保留。
-- 同一交易保存 `ProjectOperationalPurgeAudit`：unique primitive project ID、primitive event ID、時間、刪除類型/數量 JSON、optional primitive actor ID；不引用被刪 Project、不保存 raw payload。重跑回傳首次 audit；失敗全部回滾。
-- Purge audit 可保留「何時、哪個 Event、刪除類型/數量」等 metadata，但不保留被刪 raw payload。
+- 同一交易儲存 `ProjectOperationalPurgeAudit`：unique primitive project ID、primitive event ID、時間、刪除型別/數量 JSON、optional primitive actor ID；不引用被刪 Project、不儲存 raw payload。重跑回傳首次 audit；失敗全部回滾。
+- Purge audit 可保留「何時、哪個 Event、刪除型別/數量」等 metadata，但不保留被刪 raw payload。
 - User account 是否一併刪除/停用可在 Authorization/Event Spec 再細化；Project raw data purge 不能受此未決項阻擋。
 
 ---
@@ -835,7 +835,7 @@ Codex 後續實作至少要有 tests 保證：
 
 ### Resolved — Roller orientation capability（Master O-002）
 
-P0 Support contract 已冻结为 ROLLER + restrained_axis X/Y。
+P0 Support contract 已凍結為 ROLLER + restrained_axis X/Y。
 
 ### OD-03 — Event purge 後 team account lifecycle
 

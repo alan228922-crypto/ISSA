@@ -1,4 +1,4 @@
-"""真实低采样放点与同一输入区域的显式鼠标编辑契约。"""
+"""真實低取樣放點與同一輸入區域的顯式滑鼠編輯契約。"""
 
 import json
 import subprocess
@@ -66,7 +66,7 @@ def evidence(page, tmp_path, name, screen, intended):
 
 @pytest.mark.parametrize('width,height', VIEWPORTS)
 def test_rapid_blank_node_sequence_preserves_exact_unique_nodes(public_page, tmp_path, width, height):
-    """捕获旧面板把快速放点吃成输入聚焦，且不能靠加 pointermove 通过。"""
+    """捕獲舊面板把快速放點吃成輸入聚焦，且不能靠加 pointermove 透過。"""
     page, _, _ = public_page
     first_eight(page, width, height)
     screen = client_point(page, *POINTS[8])
@@ -90,7 +90,7 @@ def test_rapid_blank_node_sequence_preserves_exact_unique_nodes(public_page, tmp
 @pytest.mark.parametrize('width,height', VIEWPORTS)
 @pytest.mark.parametrize('focused', ['x', 'y'])
 def test_mouse_click_on_dynamic_input_preserves_edit_intent(public_page, tmp_path, width, height, focused):
-    """点选字段实际位置编辑，不能把字段点击强制转交 Canvas。"""
+    """點選欄位實際位置編輯，不能把欄位點選強制轉交 Canvas。"""
     page, _, _ = public_page
     first_eight(page, width, height)
     x, y = page.locator('[data-cad-x]'), page.locator('[data-cad-y]')
@@ -119,7 +119,7 @@ def test_mouse_click_on_dynamic_input_preserves_edit_intent(public_page, tmp_pat
 
 @pytest.mark.parametrize('width,height', VIEWPORTS)
 def test_dynamic_input_reserves_visible_space_outside_canvas(public_page, tmp_path, width, height):
-    """保留区不占 SVG 命中位置，模式切换和输入开关不移动 Canvas。"""
+    """保留區不佔 SVG 命中位置，模式切換和輸入開關不移動 Canvas。"""
     page, _, _ = public_page
     first_eight(page, width, height)
     canvas = page.locator('#workspace-canvas')
@@ -146,7 +146,7 @@ def test_dynamic_input_reserves_visible_space_outside_canvas(public_page, tmp_pa
 
 @pytest.mark.parametrize('steps', [1, 12])
 def test_dense_nodes_and_members_keep_pointer_targets(public_page, tmp_path, steps):
-    """13 节点/23 构件公开绘图，不依赖高采样绕过遮挡。"""
+    """13 節點/23 構件公開繪圖，不依賴高取樣繞過遮擋。"""
     page, _, _ = public_page
     first_eight(page, 1280, 800)
     for index, point in enumerate(POINTS[8:], 9):
@@ -172,7 +172,7 @@ def test_dense_nodes_and_members_keep_pointer_targets(public_page, tmp_path, ste
 
 @pytest.mark.parametrize('mode', ['POLAR', 'RELATIVE'])
 def test_reserved_numeric_modes_keep_mouse_editability(public_page, tmp_path, mode):
-    """保留原有相对/极坐标输入与一次提交，不重新解析几何。"""
+    """保留原有相對/極座標輸入與一次提交，不重新解析幾何。"""
     page, _, _ = public_page
     first_eight(page, 1280, 800)
     page.locator('[data-workspace-tool="MEMBER"]').click()

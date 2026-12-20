@@ -122,8 +122,8 @@ def participant_list(request, event_id):
 
 
 ACTION_COPY = {
-    'CREATE_USER': ('新增队伍', '确认新增'), 'JOIN_EXISTING': ('加入既有账号', '确认加入'),
-    'REACTIVATE': ('恢复资格', '确认恢复'), 'DEACTIVATE': ('停用资格', '确认停用'),
+    'CREATE_USER': ('新增隊伍', '確認新增'), 'JOIN_EXISTING': ('加入既有賬號', '確認加入'),
+    'REACTIVATE': ('恢復資格', '確認恢復'), 'DEACTIVATE': ('停用資格', '確認停用'),
 }
 
 
@@ -210,7 +210,7 @@ def participant_confirm(request, event_id):
     operation = request.POST['operation']
     if operation not in ACTION_COPY:
         raise ParticipantManagementError('INVALID_PROVISIONING_ROW')
-    # 不能先用 view 生命周期拒绝：service 必须有机会清除已过期 credential。
+    # 不能先用 view 生命週期拒絕：service 必須有機會清除已過期 credential。
     result = confirm_participant_change(actor=request.user, event_id=event_id, operation=operation, preview_ref=request.POST['preview_ref'])
     request.session['participant_management_notice'] = {'event_ref': event_id, 'outcome': result['outcome']}
     return redirect('participant_list', event_id=event_id)

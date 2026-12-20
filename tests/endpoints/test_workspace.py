@@ -37,7 +37,7 @@ def test_owner_gets_bootstrap_and_manager_gets_read_only(context, client):
     assert owner_response.status_code == 200
     assert any(template.name == "projects/workspace.html" for template in owner_response.templates)
     owner_html = owner_response.content.decode()
-    assert '<a href="/events/" class="product-home">赛事与项目</a>' in owner_html
+    assert '<a href="/events/" class="product-home">賽事與專案</a>' in owner_html
     assert '<form method="post" action="/accounts/logout/"' in owner_html
     owner_bootstrap = _bootstrap(owner_response)
     assert owner_bootstrap["schema_version"] == "workspace-bootstrap-v1"
@@ -105,7 +105,7 @@ def test_owner_gets_bootstrap_and_manager_gets_read_only(context, client):
     assert owner_bootstrap["draft"]["physical_members"] == [{"client_key": "m1", "start_node_client_key": "n1", "end_node_client_key": "n2", "material_id": material.id, "section_id": section.id, "label": "杆件", "is_active": True}]
     assert owner_bootstrap["draft"]["connections"] == [{"client_key": "c1", "geometry_node_client_key": "n1", "participating_member_client_keys": ["m1"]}]
     assert owner_bootstrap["draft"]["supports"] == [{"client_key": "s1", "target_connection_client_key": "c1", "support_type": "PINNED", "restrained_axis": None}]
-    assert owner_bootstrap["draft"]["node_loads"] == [{"client_key": "l1", "target_connection_client_key": "c1", "fx_N": 0.0, "fy_N": -100.0, "label": "荷载"}]
+    assert owner_bootstrap["draft"]["node_loads"] == [{"client_key": "l1", "target_connection_client_key": "c1", "fx_N": 0.0, "fy_N": -100.0, "label": "荷載"}]
 
     manager = User.objects.create_user("workspace-manager", role=User.Role.MANAGER)
     EventMembership.objects.create(
@@ -120,7 +120,7 @@ def test_owner_gets_bootstrap_and_manager_gets_read_only(context, client):
     manager_bootstrap = _bootstrap(manager_response)
     assert manager_bootstrap["read_only"] is True
     assert manager_bootstrap["access"]["editable"] is False
-    assert manager_bootstrap["access"]["read_only_reason"] == "你正在以只读身份查看此项目。"
+    assert manager_bootstrap["access"]["read_only_reason"] == "你正在以只讀身份檢視此專案。"
 
     developer = User.objects.create_user("workspace-developer", role=User.Role.DEVELOPER)
     client.force_login(developer)

@@ -222,7 +222,7 @@ def test_intermediate_joint_keeps_saved_segments(context):
     from modeling.services import save_physical_draft
     from tests.application.test_node_joint_draft import v2_payload,v2_project
     owner,project,material,section=context;v2_project(project);payload=v2_payload(material,section)
-    payload['nodes'].append({'client_key':'mid','x_mm':400.0,'y_mm':0.0,'label':'中点'})
+    payload['nodes'].append({'client_key':'mid','x_mm':400.0,'y_mm':0.0,'label':'中點'})
     payload['member_joint_incidences']=[{'member_client_key':'m1','node_client_key':'mid'}]
     payload['supports'] += [{'client_key':s,'target_node_client_key':n,'support_type':'ROLLER','restrained_axis':'Y'} for s,n in [('s2','n2'),('sm','mid')]]
     payload['node_loads'][0].update(fx_N=100.0,fy_N=0.0)

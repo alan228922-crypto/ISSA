@@ -87,7 +87,7 @@ def test_seed_demo_creates_analyzable_project_without_learning_or_analysis_recor
     assert "Demo data ready." in output.getvalue()
     assert f"/projects/{project.id}/workspace/" in output.getvalue()
     assert "空白建模 Demo" in output.getvalue()
-    assert "手动验收" in output.getvalue()
+    assert "手動驗收" in output.getvalue()
 
 
 @pytest.mark.django_db
@@ -98,7 +98,7 @@ def test_seed_demo_is_idempotent_and_does_not_modify_unrelated_data():
 
     other = User.objects.create_user("real-student")
     other_event = CompetitionEvent.objects.create(
-        name="真实赛事",
+        name="真實賽事",
         event_code="REAL-EVENT",
         competition_date=date(2026, 11, 7),
         starts_at=timezone.make_aware(datetime(2026, 11, 7)),

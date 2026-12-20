@@ -87,15 +87,15 @@ No endpoint extension is currently needed. Owner allows projecting already-exist
 
 | Level | Student task and concrete content | Interaction |
 | --- | --- | --- |
-| 1 — Conclusion | Supplied member teaching states, supplied maximum magnitude/all candidate locations, neutral available comparison summary; no new “main member” ranking | Existing 结论 default; evidence pointers stay tied to selected Run |
-| 2 — Evidence / Explanation | PhysicalMember and complete relevant segment evidence, all maximum candidates, neutral prediction comparison, explicitly labeled student hypothesis, existing `level_2` prompts | Existing 预测对比 / 为什么 panels; labeled member/candidate groups |
-| 3 — Professional data / provenance | Existing `level_3` guidance beside actual N/mm/MPa/g values, segment sources, ux/uy, selected human-readable Run and historical context | Existing 技术数据 plus clearly labeled expandable supporting data; engineering tables not initially expanded |
+| 1 — Conclusion | Supplied member teaching states, supplied maximum magnitude/all candidate locations, neutral available comparison summary; no new “main member” ranking | Existing 結論 default; evidence pointers stay tied to selected Run |
+| 2 — Evidence / Explanation | PhysicalMember and complete relevant segment evidence, all maximum candidates, neutral prediction comparison, explicitly labeled student hypothesis, existing `level_2` prompts | Existing 預測對比 / 為什麼 panels; labeled member/candidate groups |
+| 3 — Professional data / provenance | Existing `level_3` guidance beside actual N/mm/MPa/g values, segment sources, ux/uy, selected human-readable Run and historical context | Existing 技術資料 plus clearly labeled expandable supporting data; engineering tables not initially expanded |
 
 Use supported safe templates plus structured facts. In particular, MAXIMUM_DISPLACEMENT `level_1` can embed raw candidate IDs: rebuild that sentence from the supplied magnitude and snapshot labels rather than print it or perform broad string-redaction. Do not concatenate three strings or expose JSON as “three levels”. Preserve existing safe Report rendering; no Report-export redesign.
 
 ## G. Member comparison design
 
-Present the student's predicted state, backend actual teaching state, neutral comparison status and the **complete supplied** segment set in their respective levels. MATCH -> 和预测一致; MISMATCH -> 和预测不同; UNSURE -> 预测时尚不确定; NOT_COMPARABLE -> 当前不能作单一受拉／受压对照, with the existing reason/evidence. ZERO_FORCE includes the existing approximation caveat. MIXED cannot be compressed to the largest-force segment. No comparison or path is manufactured without Prediction. Label path evidence 学生传力假设 and ask 这些结果是否支持你的判断？; never display an inferred true path.
+Present the student's predicted state, backend actual teaching state, neutral comparison status and the **complete supplied** segment set in their respective levels. MATCH -> 和預測一致; MISMATCH -> 和預測不同; UNSURE -> 預測時尚不確定; NOT_COMPARABLE -> 當前不能作單一受拉／受壓對照, with the existing reason/evidence. ZERO_FORCE includes the existing approximation caveat. MIXED cannot be compressed to the largest-force segment. No comparison or path is manufactured without Prediction. Label path evidence 學生傳力假設 and ask 這些結果是否支援你的判斷？; never display an inferred true path.
 
 ## H. Displacement comparison design
 
@@ -103,7 +103,7 @@ Compare the supplied predicted **location** against the complete server candidat
 
 ## I. Reflection handoff
 
-Add 进入反思 to the evidence/explanation context, bound to the selected presentation epoch and Run. It selects the existing Reflection panel only: no POST, create, auto-fill, save, complete or grade. No new prerequisite is added. With no existing Reflection, show the existing explicit 开始反思; student then types their own answers, may save partial DRAFT, and explicitly completes all three prompts. Readonly/completed views never expose authoring actions.
+Add 進入反思 to the evidence/explanation context, bound to the selected presentation epoch and Run. It selects the existing Reflection panel only: no POST, create, auto-fill, save, complete or grade. No new prerequisite is added. With no existing Reflection, show the existing explicit 開始反思; student then types their own answers, may save partial DRAFT, and explicitly completes all three prompts. Readonly/completed views never expose authoring actions.
 
 Keep the existing Reflection method names. Extend its selection-owned state with a Run/epoch binding and operation counter: `useReflection(id, reflection, epoch)`, `loadReflection(id)`, `saveReflection(fields)`, `completeReflection()`. Save/complete capture the binding before POST; request targets can never be retargeted by a subsequent selection. A late operation returns `null` when obsolete and never calls onChange, renders an error, or updates workflow progress for the new selection. Serialize authoring for a single binding to avoid save/complete ordering reversals. The inline Workspace callbacks must also guard the captured epoch before rendering success/errors. Switching clears unsaved local form text with a concise notice, never auto-saves or imports it into another Run; do not create a new persisted draft/history aggregate.
 
@@ -145,7 +145,7 @@ Core assertions in the arranged A/B fixture (server teaching state deliberately 
 
 ```python
 assert observed["actualState"] == "ZERO_FORCE"  # supplied backend evidence
-assert observed["label"] == "旧上弦杆 · 构件 M4"  # A snapshot, not current description
+assert observed["label"] == "舊上弦杆 · 構件 M4"  # A snapshot, not current description
 assert observed["dirtySameVersionCanLink"] is False
 assert observed["selectedAfterLateA"] == run_b.id
 ```
@@ -186,7 +186,7 @@ assert observed["selectedAfterLateA"] == run_b.id
 
 - [ ] Add parameterized `test_member_match_mismatch_wording_is_neutral` (RED-7), `test_unsure_is_legal_non_scoring_prediction` (RED-8), `test_mixed_retains_every_segment_fact` (RED-9), `test_not_comparable_has_no_binary_verdict` (RED-10), `test_student_path_is_hypothesis_not_solver_truth` (RED-14), and `test_zero_force_retains_approximation_caveat`. Assert predicted/actual labels, true segment forces/labels and non-scoring text; use a multi-segment member with a deliberately larger segment to prove it is not chosen as sole truth. No Prediction produces no path. Verify input payload unchanged.
 
-  Core assertions: `assert displayed_forces == [segment["axial_force_N"] for segment in server_segments]`; `assert "和预测不同" in mismatch_text`; `assert "学生传力假设" in path_text`; `assert "正确" not in mismatch_text and "错误" not in mismatch_text`. Never reduce the segment list to one row.
+  Core assertions: `assert displayed_forces == [segment["axial_force_N"] for segment in server_segments]`; `assert "和預測不同" in mismatch_text`; `assert "學生傳力假設" in path_text`; `assert "正確" not in mismatch_text and "錯誤" not in mismatch_text`. Never reduce the segment list to one row.
 - [ ] Run `pytest tests/browser/test_m9_member_evidence.py -q`; capture genuine incomplete state/evidence failures; keep already-neutral text checks as characterizations.
 - [ ] Extend the shared view and comparison renderer to expose all supplied segments and safe hypothesis prompts. Use backend statuses exactly; no maximum-force rule, threshold, force recovery or new enum.
 - [ ] Run `pytest tests/browser/test_m9_member_evidence.py tests/browser/test_m9_explanation.py -q` and `pytest tests/application/test_comparison.py tests/application/test_explanation.py -q`; require PASS.
@@ -204,7 +204,7 @@ assert observed["selectedAfterLateA"] == run_b.id
 
 - [ ] Add `test_displacement_comparison_uses_server_candidates_and_match` (RED-11), `test_ties_display_all_candidates_without_winner` (RED-12), `test_zero_ties_and_missing_displacement_are_distinct` (Review Focus 4), `test_displacement_prediction_has_location_not_magnitude_or_percent`, `test_invalid_candidate_provenance_is_unavailable_not_coordinate_matched`. Include v2 NODE and existing v1 provenance forms; raw displacement rows designed to tempt JS recomputation must not replace supplied candidates/maximum/match. Preserve every zero-tie candidate; absent/invalid facts never turn into 0 mm. Unresolvable identities do not print raw keys or guess nearest coordinates.
 
-  Core assertions: `assert displayed_candidate_labels == ["节点 N2", "节点 N3"]` for the arranged tied server set; `assert view["maximumMm"] == 0.0` for valid all-zero data; `assert missing_view["available"] is False`; `assert "%" not in comparison_text`. Agreement must equal the supplied boolean even when isolated raw rows would tempt a different browser-derived answer.
+  Core assertions: `assert displayed_candidate_labels == ["節點 N2", "節點 N3"]` for the arranged tied server set; `assert view["maximumMm"] == 0.0` for valid all-zero data; `assert missing_view["available"] is False`; `assert "%" not in comparison_text`. Agreement must equal the supplied boolean even when isolated raw rows would tempt a different browser-derived answer.
 - [ ] Run `pytest tests/browser/test_m9_displacement.py -q`; expect missing location comparison/candidate rendering to fail before implementation.
 - [ ] Implement candidate labels from immutable provenance and existing label authority; render predicted location, full actual set, magnitude and neutral server match outcome. No Prediction retains actual evidence and an unavailable-comparison explanation. No predicted value, vector norm, tolerance computation or arbitrary winner.
 - [ ] Run `pytest tests/browser/test_m9_displacement.py tests/browser/test_m9_member_evidence.py tests/browser/test_m9_run_context.py -q` and `pytest tests/application/test_node_joint_learning.py tests/application/test_comparison.py tests/application/test_explanation.py -q`; require PASS.

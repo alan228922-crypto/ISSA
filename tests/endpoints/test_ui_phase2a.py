@@ -1,4 +1,4 @@
-"""一般 SSR 的可访问性、真实表单和安全错误呈现边界。"""
+"""一般 SSR 的可訪問性、真實表單和安全錯誤呈現邊界。"""
 import pytest
 from django.urls import reverse
 from tests.application.test_physical_draft import context
@@ -12,7 +12,7 @@ def assert_shell(response, status=200):
     assert 'ui/product.css' in body
     assert 'name="viewport"' in body
     assert 'id="main-content"' in body
-    assert '跳至主要内容' in body
+    assert '跳至主要內容' in body
     assert '<footer' in body
     assert 'cdn.' not in body and 'fonts.googleapis' not in body
     return body

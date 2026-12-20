@@ -46,17 +46,17 @@ def test_material_invalid_post_then_valid_save(context, live_server, workspace_p
     owner, project, _, _ = context
     page = workspace_page(user=owner, project=project)
     page.goto(live_server.url + reverse('materials:material_create', kwargs={'project_id': project.pk}))
-    for name, value in [('name', '真实后端验证材料'), ('E_MPa', '0'), ('density_g_per_mm3', '.0007'), ('source_type', 'MEASURED'), ('note', '保留输入来源')]:
+    for name, value in [('name', '真實後端驗證材料'), ('E_MPa', '0'), ('density_g_per_mm3', '.0007'), ('source_type', 'MEASURED'), ('note', '保留輸入來源')]:
         page.locator(f'[name={name}]').fill(value)
     page.locator('main form').evaluate('f => f.noValidate = true')
-    page.get_by_role('button', name='保存材料').click()
+    page.get_by_role('button', name='儲存材料').click()
     expect(page.locator('[name=E_MPa]')).to_have_attribute('aria-invalid', 'true')
     assert page.locator('[name=E_MPa]').get_attribute('aria-describedby')
     assert page.get_by_role('alert').is_visible()
-    assert page.locator('[name=note]').input_value() == '保留输入来源'
+    assert page.locator('[name=note]').input_value() == '保留輸入來源'
     page.locator('[name=E_MPa]').fill('2000')
-    page.get_by_role('button', name='保存材料').click()
-    expect(page.get_by_role('cell', name='真实后端验证材料', exact=True)).to_be_visible()
+    page.get_by_role('button', name='儲存材料').click()
+    expect(page.get_by_role('cell', name='真實後端驗證材料', exact=True)).to_be_visible()
 
 
 def test_rotated_section_centroid_comes_from_actual_preview(context, live_server, workspace_page):

@@ -17,19 +17,19 @@ class MaterialForm(forms.ModelForm):
             "note",
         )
         labels = {
-            "name": "材料名称",
-            "E_MPa": "弹性模量 E（MPa）",
+            "name": "材料名稱",
+            "E_MPa": "彈性模量 E（MPa）",
             "density_g_per_mm3": "密度（g/mm³）",
-            "tensile_strength_MPa": "抗拉强度（MPa，可选）",
-            "compressive_strength_MPa": "抗压强度（MPa，可选）",
-            "source_type": "数据来源",
-            "note": "说明",
+            "tensile_strength_MPa": "抗拉強度（MPa，可選）",
+            "compressive_strength_MPa": "抗壓強度（MPa，可選）",
+            "source_type": "資料來源",
+            "note": "說明",
         }
 
 
 class RectangleSectionForm(forms.Form):
-    name = forms.CharField(label="截面名称", max_length=200)
-    width_mm = forms.DecimalField(label="宽度（mm）", min_value=0.000001)
+    name = forms.CharField(label="截面名稱", max_length=200)
+    width_mm = forms.DecimalField(label="寬度（mm）", min_value=0.000001)
     height_mm = forms.DecimalField(label="高度（mm）", min_value=0.000001)
     density_g_per_mm3 = forms.DecimalField(label="密度（g/mm³）", min_value=0)
 
@@ -44,15 +44,15 @@ class RectangleSectionForm(forms.Form):
 
 
 class CompositeSectionForm(forms.Form):
-    name = forms.CharField(label="截面名称", max_length=200)
+    name = forms.CharField(label="截面名稱", max_length=200)
 
 
 class CompositeComponentForm(forms.Form):
-    width_mm = forms.DecimalField(label="宽度（mm）", min_value=0.000001)
+    width_mm = forms.DecimalField(label="寬度（mm）", min_value=0.000001)
     height_mm = forms.DecimalField(label="高度（mm）", min_value=0.000001)
     center_x_mm = forms.DecimalField(label="中心 X（mm）")
     center_y_mm = forms.DecimalField(label="中心 Y（mm）")
-    angle_deg = forms.DecimalField(label="旋转角度（°）")
+    angle_deg = forms.DecimalField(label="旋轉角度（°）")
     density_g_per_mm3 = forms.DecimalField(label="密度（g/mm³）", min_value=0)
 
     def definition(self):

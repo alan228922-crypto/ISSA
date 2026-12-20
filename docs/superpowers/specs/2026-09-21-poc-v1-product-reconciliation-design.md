@@ -3,7 +3,7 @@
 ## Status
 
 - Design state: **FROZEN / PRODUCT OWNER APPROVED**
-- Approved approach: **学生旅程纵向修复**
+- Approved approach: **學生旅程縱向修復**
 - Starting commit: `65926249c95627696e39a26e3eda5d50bdd0bdea`
 - Working branch: `stabilize/poc-v1-product-reconciliation`
 - Product authority: `docs/specs/MASTER_SPEC.md` v1.12 and its frozen specialist specs
@@ -45,7 +45,7 @@ The repair remains a Django modular monolith with server-rendered templates, Van
 
 | ID | Area | Planned behavior | Current behavior / root cause | Chosen repair | Acceptance evidence |
 |---|---|---|---|---|---|
-| P1-01 | Identity / read-only | Project, Event, current identity, owner context, and read-only reason are understandable. | Owner is editable in runtime, but non-owner UI only says “只读查看”; a stale/wrong session is indistinguishable from an authorization bug. | Include safe identity and permission presentation in bootstrap/header, explain read-only without exposing role internals, and provide Events/logout navigation. | Owner and assigned reviewer browser scenarios assert toolbar state, identity, reason, and navigation. |
+| P1-01 | Identity / read-only | Project, Event, current identity, owner context, and read-only reason are understandable. | Owner is editable in runtime, but non-owner UI only says “只讀檢視”; a stale/wrong session is indistinguishable from an authorization bug. | Include safe identity and permission presentation in bootstrap/header, explain read-only without exposing role internals, and provide Events/logout navigation. | Owner and assigned reviewer browser scenarios assert toolbar state, identity, reason, and navigation. |
 | P1-02 | Properties | Selected Node, Member, Connection, Support, and Load are understandable and frozen editable fields are exposed. | Panel shows identity only for Node/Member/Connection; only Support type and Load force edit. | Add Node coordinate/label, Member material/section/label/active, Connection relationship summary, Support, and Load controls. Relationship retargeting remains forbidden. | Real UI edits each supported kind, saves, reloads, and verifies persistence. |
 | P1-03 | Delete | All five object kinds have safe deletion with no silent cascade. | Reducer supports dependency-aware delete, but no UI exposes it. | Add selected-object Delete with clear dependency-conflict messages; deletion marks dirty and persists only after Save. | Browser deletes unreferenced objects, observes dependency refusal, then saves/reloads. |
 | P1-04 | Workflow guidance | The five stages communicate current progress and next action. | Workflow is a static ordered list; report sits outside the learning context. | Add visible stage state and explicit actions without introducing hard gates. Keep Prediction and Reflection optional. | Browser assertions verify active/completed/optional states through the journey. |

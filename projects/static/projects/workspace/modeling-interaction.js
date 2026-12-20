@@ -11,8 +11,8 @@ import { presentWorkspaceError } from "./errors.js";
 import { candidateMembersAtNode, nodesOnMember, inspectEndpointCandidates } from "./joint-candidates.js";
 import { getSnapCandidateIndex,querySnapCandidates } from './snap-candidates.js';
 
-const TOOL_INSTRUCTIONS = Object.freeze({ SELECT: "点击结构查看或修改", NODE: "节点用于独立位置或明确连接；构件交叉不会自动连接，需要连接时在交叉处建立节点。", MEMBER: "选择起点，再选择终点", SUPPORT: "选择构件节点放置支座", LOAD: "选择构件节点施加荷载" });
-const COMPLETED = Object.freeze({ CREATE_NODE: "已放置节点", PLACE_JOINT_NODE: "已放置节点", CREATE_MEMBER: "已添加构件", CREATE_MEMBER_WITH_ENDPOINT: "已添加构件", CREATE_SUPPORT_AT_NODE: "已放置支座", CREATE_NODE_LOAD_AT_NODE: "已施加荷载" });
+const TOOL_INSTRUCTIONS = Object.freeze({ SELECT: "點選結構檢視或修改", NODE: "節點用於獨立位置或明確連線；構件交叉不會自動連線，需要連線時在交叉處建立節點。", MEMBER: "選擇起點，再選擇終點", SUPPORT: "選擇構件節點放置支座", LOAD: "選擇構件節點施加荷載" });
+const COMPLETED = Object.freeze({ CREATE_NODE: "已放置節點", PLACE_JOINT_NODE: "已放置節點", CREATE_MEMBER: "已新增構件", CREATE_MEMBER_WITH_ENDPOINT: "已新增構件", CREATE_SUPPORT_AT_NODE: "已放置支座", CREATE_NODE_LOAD_AT_NODE: "已施加荷載" });
 const OBJECT_KINDS = Object.freeze({ GeometryNode: "GEOMETRY_NODE", Connection: "CONNECTION" });
 
 function selectedTarget(event) {
@@ -51,7 +51,7 @@ function updateUi(root, tool, memberStart, contextualInstruction = null) {
     button.dataset.active = active ? "true" : "false"; button.setAttribute("aria-pressed", active ? "true" : "false");
   }
   const instruction = root.querySelector("[data-modeling-instruction]");
-  if (instruction) instruction.textContent = contextualInstruction || (memberStart ? "请选择构件的终点（节点或空白位置）。按 Esc 可取消。" : TOOL_INSTRUCTIONS[tool]);
+  if (instruction) instruction.textContent = contextualInstruction || (memberStart ? "請選擇構件的終點（節點或空白位置）。按 Esc 可取消。" : TOOL_INSTRUCTIONS[tool]);
   for (const input of root.querySelectorAll("[data-cad-distance], [data-cad-angle]")) input.disabled = !(tool === "MEMBER" && memberStart);
 }
 
@@ -61,7 +61,7 @@ const labelCache=new WeakMap();
 const drawingLabels=draft=>{if(!labelCache.has(draft))labelCache.set(draft,createStudentLabelResolver(draft));return labelCache.get(draft);};
 function cadStatus(root, cad, resolution = null) {
   const indicator = root.querySelector("#workspace-snap-indicator"); if (!indicator) return;
-  indicator.textContent = `ORTHO: ${effectiveOrtho(cad) ? "开" : "关"} · SNAP: ${cad.gridSnap ? "开" : "关"} (Grid) · 对象捕捉: ${cad.objectSnap === false ? "关" : "开"} · 网格: ${cad.gridVisible === false ? "关" : "开"} · 追踪: ${cad.tracking === false ? "关" : "开"} · 动态输入: ${cad.dynamicInput === false ? "关" : "开"} · 当前: ${resolution?.snapType || "无"}`;
+  indicator.textContent = `ORTHO: ${effectiveOrtho(cad) ? "開" : "關"} · SNAP: ${cad.gridSnap ? "開" : "關"} (Grid) · 物件捕捉: ${cad.objectSnap === false ? "關" : "開"} · 網格: ${cad.gridVisible === false ? "關" : "開"} · 追蹤: ${cad.tracking === false ? "關" : "開"} · 動態輸入: ${cad.dynamicInput === false ? "關" : "開"} · 當前: ${resolution?.snapType || "無"}`;
   indicator.dataset.snapType = resolution?.snapType || "";
 }
 
@@ -173,19 +173,19 @@ export function bindModelingInteractions({ root, svg, canvasController, showErro
       const previous = canvasController.getState();
       const edited = applyWorkspaceEditorAction(previous, action);
       if (edited.draft === previous.draft) {
-        root.querySelector("[data-modeling-instruction]").textContent = "此处节点已连接构件，无需重复放置。";
+        root.querySelector("[data-modeling-instruction]").textContent = "此處節點已連線構件，無需重複放置。";
         return true;
       }
       canvasController.replaceState(cadChanges ? { ...edited, cad: Object.freeze({ ...cadState(edited), ...cadChanges }) } : edited);
       if (COMPLETED[action.type]) lastCompletedTool = tool;
       contextualInstruction = null;
-      root.querySelector("#workspace-save-status").textContent = "未保存修改：有";
+      root.querySelector("#workspace-save-status").textContent = "未儲存修改：有";
       if (COMPLETED[action.type]) root.querySelector("[data-modeling-instruction]").textContent = COMPLETED[action.type];
       return true;
     } catch (error) {
       if (error instanceof EditorActionError) {
-        const messages = { EDITOR_UNJOINED_CROSSING_ENDPOINT:"此处是尚未连接的构件交点；请先用「节点」工具建立连接", EDITOR_EXPLICIT_NODE_REQUIRED:"此处已有节点，请通过节点捕捉明确选择节点。", NODE_NOT_ON_MEMBER: "此节点未连接构件；请先绘制构件。", MULTIPLE_JOINTS_AT_NODE: "此节点有多个旧连接，无法确定支座或荷载目标；请先整理模型。", EDITOR_NODE_MOVE_BREAKS_CONNECTION: "移动会使连接脱离构件，原节点未移动。", EDITOR_NODE_MOVE_ZERO_LENGTH: "此位置会使构件长度为零，原节点未移动。" };
-        showError({ code: error.code, message: messages[error.code] || "当前工具目标不满足建模条件。" }); return false;
+        const messages = { EDITOR_UNJOINED_CROSSING_ENDPOINT:"此處是尚未連線的構件交點；請先用「節點」工具建立連線", EDITOR_EXPLICIT_NODE_REQUIRED:"此處已有節點，請透過節點捕捉明確選擇節點。", NODE_NOT_ON_MEMBER: "此節點未連線構件；請先繪製構件。", MULTIPLE_JOINTS_AT_NODE: "此節點有多箇舊連線，無法確定支座或荷載目標；請先整理模型。", EDITOR_NODE_MOVE_BREAKS_CONNECTION: "移動會使連線脫離構件，原節點未移動。", EDITOR_NODE_MOVE_ZERO_LENGTH: "此位置會使構件長度為零，原節點未移動。" };
+        showError({ code: error.code, message: messages[error.code] || "當前工具目標不滿足建模條件。" }); return false;
       }
       throw error;
     }
@@ -199,7 +199,7 @@ export function bindModelingInteractions({ root, svg, canvasController, showErro
   };
   const memberProfile = () => {
     const materialId = Number(root.querySelector("[data-member-material]")?.value); const sectionId = Number(root.querySelector("[data-member-section]")?.value);
-    if (!Number.isInteger(materialId) || materialId <= 0 || !Number.isInteger(sectionId) || sectionId <= 0) { showError({ code: "MEMBER_PROPERTIES_REQUIRED", message: "请选择新构件使用的材料和截面。" }); return null; }
+    if (!Number.isInteger(materialId) || materialId <= 0 || !Number.isInteger(sectionId) || sectionId <= 0) { showError({ code: "MEMBER_PROPERTIES_REQUIRED", message: "請選擇新構件使用的材料和截面。" }); return null; }
     return { materialId, sectionId };
   };
   const existingEndpointAt = (draft, point) => draft.nodes.find((node) => Math.abs(node.x_mm - point.x) < 1e-9 && Math.abs(node.y_mm - point.y) < 1e-9);
@@ -225,12 +225,12 @@ export function bindModelingInteractions({ root, svg, canvasController, showErro
     if (!apply({ type: "CREATE_MEMBER_WITH_ENDPOINT", node: newNode, member: { client_key: nextKey(current.draft.physical_members, "member"), start_node_client_key: memberStart, end_node_client_key: endpoint.client_key, material_id: profile.materialId, section_id: profile.sectionId, label: "", is_active: true } }, { origin: point, preview: null, snapFeedback: null })) return false;
     updateDynamics(point); interaction.dispatch({type:'EDITOR_RESULT',ok:true},{draft:canvasController.getState().draft}); distanceInput.value = ""; angleInput.value = ""; refreshUi(); return true;
   };
-  const placementEffects = (point, confirmation = "再次确认。", resolution = null) => {
+  const placementEffects = (point, confirmation = "再次確認。", resolution = null) => {
     const draft = canvasController.getState().draft;
     if (draft.schema_version !== "physical-draft-v2") return null;
     if (tool === "NODE") {
       const members = candidateMembersAtNode(draft, { x_mm: point.x, y_mm: point.y });
-      return members.length ? `在此建立节点，将连接 ${members.length} 条构件：${members.join("、")}。${confirmation}` : null;
+      return members.length ? `在此建立節點，將連線 ${members.length} 條構件：${members.join("、")}。${confirmation}` : null;
     }
     if (tool !== "MEMBER" || !pendingStart()) return null;
     const memberStart=pendingStart().nodeClientKey;
@@ -241,9 +241,9 @@ export function bindModelingInteractions({ root, svg, canvasController, showErro
     const endpointMembers = existingEndpoint ? [] : candidateMembersAtNode(draft, { x_mm: point.x, y_mm: point.y });
     const startMembers = pendingStart().kind === 'PROVISIONAL_POINT' ? candidateMembersAtNode(draft, start) : [];
     const messages = [];
-    if (startMembers.length) messages.push(`起点将在 ${startMembers.length} 条既有构件上建立节点：${startMembers.join("、")}`);
-    if (passed.length) messages.push(`构件经过 ${passed.length} 个已有节点：${passed.join("、")}，将在这里形成连接`);
-    if (endpointMembers.length) messages.push(`终点将在 ${endpointMembers.length} 条既有构件上建立节点：${endpointMembers.join("、")}`);
+    if (startMembers.length) messages.push(`起點將在 ${startMembers.length} 條既有構件上建立節點：${startMembers.join("、")}`);
+    if (passed.length) messages.push(`構件經過 ${passed.length} 個已有節點：${passed.join("、")}，將在這裡形成連線`);
+    if (endpointMembers.length) messages.push(`終點將在 ${endpointMembers.length} 條既有構件上建立節點：${endpointMembers.join("、")}`);
     return messages.length ? `${messages.join("；")}。${confirmation}` : null;
   };
   const numericPreview = (point) => {
@@ -296,14 +296,14 @@ export function bindModelingInteractions({ root, svg, canvasController, showErro
       if (input === angleInput && !event.shiftKey) { event.preventDefault(); distanceInput.focus(); }
       return;
     }
-    if (event.key === "Enter" && safeNumericKey(event)) { event.preventDefault(); const point = dynamicPoint(); if (numericPlacement(point, () => completeMemberAt(point)) === "INVALID") showError({ code: "CAD_INPUT_MALFORMED", message: "请输入大于 0 的距离和有效角度。" }); }
+    if (event.key === "Enter" && safeNumericKey(event)) { event.preventDefault(); const point = dynamicPoint(); if (numericPlacement(point, () => completeMemberAt(point)) === "INVALID") showError({ code: "CAD_INPUT_MALFORMED", message: "請輸入大於 0 的距離和有效角度。" }); }
   });
   commandInput?.addEventListener("keydown", (event) => {
     if (event.key !== "Enter" || !safeNumericKey(event)) return; event.preventDefault();
-    if (!['NODE','MEMBER'].includes(tool)) { showError({ code: "CAD_COMMAND_CONTEXT", message: "请先选择节点或构件工具。" }); return; }
+    if (!['NODE','MEMBER'].includes(tool)) { showError({ code: "CAD_COMMAND_CONTEXT", message: "請先選擇節點或構件工具。" }); return; }
     const current = canvasController.getState(); const parsed = parseCadInput(commandInput.value, tool === "MEMBER" ? memberOrigin() : cadState(current).origin);
     if (!parsed.ok || (directEntry()==='NODE_DIRECT_XY_ENTRY' && parsed.kind!=='ABSOLUTE')) {
-      const error = { code: "CAD_INPUT_MALFORMED", message: "坐标格式无效，请输入 x,y、@dx,dy 或 长度<角度。" };
+      const error = { code: "CAD_INPUT_MALFORMED", message: "座標格式無效，請輸入 x,y、@dx,dy 或 長度<角度。" };
       if (directEntry()==='NODE_DIRECT_XY_ENTRY') showNodeInputError({ ...error, details: { input_context: directEntry() } });
       else showError(error);
       return;
@@ -336,7 +336,7 @@ export function bindModelingInteractions({ root, svg, canvasController, showErro
     if (event.key !== "Enter" || !safeNumericKey(event)) return;
     event.preventDefault();
     const parsed=parseDynamicPoint({mode:'XY',values:{x:xInput.value,y:yInput.value}});
-    if(!parsed.ok||!exactPoint(parsed.point))showError({ code: "CAD_INPUT_MALFORMED", message: "请输入有效的 X、Y 坐标。" });
+    if(!parsed.ok||!exactPoint(parsed.point))showError({ code: "CAD_INPUT_MALFORMED", message: "請輸入有效的 X、Y 座標。" });
   });
   const miniPair=mode=>({XY:['x','y'],POLAR:['length','angle'],RELATIVE:['dx','dy']}[mode]);
   for(const [field,input] of Object.entries(miniFields)){
@@ -361,7 +361,7 @@ export function bindModelingInteractions({ root, svg, canvasController, showErro
       if(event.key==='Enter'&&safeNumericKey(event)&&['length','angle','dx','dy'].includes(field)){
         event.preventDefault();const mode=miniMode();
         const parsed=parseDynamicPoint({mode,values:Object.fromEntries(miniPair(mode).map(k=>[k,miniFields[k].value])),origin:memberOrigin()});
-        if(!pendingStart()||!parsed.ok||!exactPoint(parsed.point))showError({code:'CAD_INPUT_MALFORMED',message:'请输入有效的长度/角度或 ΔX/ΔY。'});
+        if(!pendingStart()||!parsed.ok||!exactPoint(parsed.point))showError({code:'CAD_INPUT_MALFORMED',message:'請輸入有效的長度/角度或 ΔX/ΔY。'});
         else if(!pendingStart()){for(const key of ['length','angle','dx','dy'])miniFields[key].value='';dynamicOverlay.hidden=cadState(canvasController.getState()).dynamicInput===false;svg.focus();}
       }
     });
@@ -384,7 +384,7 @@ export function bindModelingInteractions({ root, svg, canvasController, showErro
     if (tool === 'NODE') {
       event.preventDefault();
       interaction.dispatch({type:'INPUT_CHANGE',input:{entry:'NODE_DIRECT_XY_ENTRY'}},{draft:canvasController.getState().draft});
-      if (commandCaption) commandCaption.textContent = '节点坐标 X,Y（mm）';
+      if (commandCaption) commandCaption.textContent = '節點座標 X,Y（mm）';
       commandInput.setAttribute('placeholder', '120,350');
       commandLabel.dataset.cadDirectCommand = '';
       dynamicOverlay.append(commandLabel);
@@ -408,7 +408,7 @@ export function bindModelingInteractions({ root, svg, canvasController, showErro
     const origin = tool === "MEMBER" ? memberOrigin() : cadState(canvasController.getState()).origin;
     const dxText = root.querySelector("[data-cad-relative-x]")?.value; const dyText = root.querySelector("[data-cad-relative-y]")?.value;
     const dx = Number(dxText); const dy = Number(dyText);
-    if (!origin || dxText === "" || dyText === "" || !Number.isFinite(dx) || !Number.isFinite(dy) || !exactPoint({ x: origin.x + dx, y: origin.y + dy })) showError({ code: "CAD_INPUT_MALFORMED", message: "请先确定基准点，并输入有效的 ΔX、ΔY。" });
+    if (!origin || dxText === "" || dyText === "" || !Number.isFinite(dx) || !Number.isFinite(dy) || !exactPoint({ x: origin.x + dx, y: origin.y + dy })) showError({ code: "CAD_INPUT_MALFORMED", message: "請先確定基準點，並輸入有效的 ΔX、ΔY。" });
   });
   const handleCanvasClick = (event, pointerSelection, precisePoint = null) => {
     if (root.dataset.uxStage !== "build") return;
@@ -437,7 +437,7 @@ export function bindModelingInteractions({ root, svg, canvasController, showErro
     }
     const node = nodeTarget(current.draft, target);
     if (!node) {
-      contextualInstruction = "请点击构件节点放置支座或荷载；若尚无构件，请先绘制构件。";
+      contextualInstruction = "請點選構件節點放置支座或荷載；若尚無構件，請先繪製構件。";
       refreshUi();
       return;
     }
@@ -478,7 +478,7 @@ export function bindModelingInteractions({ root, svg, canvasController, showErro
       const { point, original, draft } = moved;
       if (Math.abs(point.x - original.x_mm) < 1e-9 && Math.abs(point.y - original.y_mm) < 1e-9) return;
       const conflict = draft.nodes.some((node) => node.client_key !== clientKey && Math.abs(node.x_mm - point.x) < 1e-9 && Math.abs(node.y_mm - point.y) < 1e-9);
-      if (conflict) { showError({ code: "NODE_MOVE_CONFLICT", message: "目标位置已有节点，请换一个位置；原节点未移动。" }); return; }
+      if (conflict) { showError({ code: "NODE_MOVE_CONFLICT", message: "目標位置已有節點，請換一個位置；原節點未移動。" }); return; }
       apply({ type: "UPDATE_OBJECT", target: { kind: "GEOMETRY_NODE", clientKey }, changes: { x_mm: point.x, y_mm: point.y } });
     },
     onCancel: clearGrip,
@@ -522,9 +522,9 @@ export function bindModelingInteractions({ root, svg, canvasController, showErro
     cadStatus(root, cadState(canvasController.getState()), resolution);
     refreshUi();
     if (state.draft.schema_version === "physical-draft-v2" && active && !contextualInstruction) {
-      const previewInstruction = placementEffects(resolution.point, "点击确认。",resolution);
+      const previewInstruction = placementEffects(resolution.point, "點選確認。",resolution);
       if (previewInstruction) root.querySelector("[data-modeling-instruction]").textContent = previewInstruction;
-    } else if (unconnectedIntersection && active && !contextualInstruction) root.querySelector("[data-modeling-instruction]").textContent = "这里有构件交叉，但尚未建立连接。";
+    } else if (unconnectedIntersection && active && !contextualInstruction) root.querySelector("[data-modeling-instruction]").textContent = "這裡有構件交叉，但尚未建立連線。";
     if (pendingStart()) updateDynamics(resolution.point);
   };
   canvasController.setPointerMoveHandler((...args)=>{try{handlePointerMove(...args);}catch(error){transientCad({preview:null,snapFeedback:null,trackingGuide:null});showError({code:error.code||'CAD_INTERACTION_ERROR',message:error.message});}});
@@ -551,7 +551,7 @@ export function bindModelingInteractions({ root, svg, canvasController, showErro
     if (next === current) return;
     acquiredSnap = null;
     canvasController.replaceState({ ...next, cad: Object.freeze({ ...cadState(next), origin: null, preview: null, gripPreview: null, snapFeedback: null, trackingGuide: null }) });
-    root.querySelector("#workspace-save-status").textContent = next.dirty ? "未保存修改：有" : "未保存修改：无";
+    root.querySelector("#workspace-save-status").textContent = next.dirty ? "未儲存修改：有" : "未儲存修改：無";
   };
   undoButton?.addEventListener("click", () => travelHistory("UNDO"));
   redoButton?.addEventListener("click", () => travelHistory("REDO"));

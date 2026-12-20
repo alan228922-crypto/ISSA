@@ -66,7 +66,7 @@ Fresh read-only reviewer: gpt-6-astra; reviewed `8dc11a1..5bded68`. No Critical 
 
 Deferred Minor 1: strict create-field validation currently checks POST text but not uploaded `request.FILES`; an unsupported multipart attachment is ignored rather than rejected. Forged fields are not assigned and files are not persisted by this endpoint. The normal form has no upload field.
 
-Deferred Minor 2: a sole BLOCKED v1 Project still receives the landing “继续建模” wording; Workspace remains read-only/export-capable, create-or-open rejects reuse, and no new Create CTA is offered. Unavailable-editing wording remains a follow-up.
+Deferred Minor 2: a sole BLOCKED v1 Project still receives the landing “繼續建模” wording; Workspace remains read-only/export-capable, create-or-open rejects reuse, and no new Create CTA is offered. Unavailable-editing wording remains a follow-up.
 
 The reviewer did not independently rerun supplied tests or claim full browser/manual acceptance; it did not promise PostgreSQL/raw-ORM uniqueness, reopen superseded O-003 decisions, or treat pure internal derivation functions as new public access boundaries. The executor retains those scope limits.
 

@@ -24,7 +24,7 @@ class Migration(migrations.Migration):
                 ('starts_at', models.DateTimeField()),
                 ('ends_at', models.DateTimeField()),
                 ('purge_at', models.DateTimeField(editable=False)),
-                ('status', models.CharField(choices=[('DRAFT', '草稿'), ('ACTIVE', '进行中'), ('FINISHED_GRACE', '赛后宽限期'), ('PURGED', '已清理')], default='DRAFT', max_length=20)),
+                ('status', models.CharField(choices=[('DRAFT', '草稿'), ('ACTIVE', '進行中'), ('FINISHED_GRACE', '賽後寬限期'), ('PURGED', '已清理')], default='DRAFT', max_length=20)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
                 ('updated_at', models.DateTimeField(auto_now=True)),
             ],
@@ -33,7 +33,7 @@ class Migration(migrations.Migration):
             name='EventMembership',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('membership_type', models.CharField(choices=[('PARTICIPANT', '参赛队伍'), ('MANAGER', '赛事管理员')], max_length=16)),
+                ('membership_type', models.CharField(choices=[('PARTICIPANT', '參賽隊伍'), ('MANAGER', '賽事管理員')], max_length=16)),
                 ('is_active', models.BooleanField(default=True)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
                 ('event', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='competitions.competitionevent')),

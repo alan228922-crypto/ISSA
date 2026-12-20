@@ -30,11 +30,11 @@ def test_active_participant_creates_empty_v2_project(creation_context):
     owner, event, _, _ = creation_context
     models = (User, EventMembership, Material, Section)
     before = [model.objects.count() for model in models]
-    result = create_or_open_project(actor=owner, event_id=event.pk, name=' 我的结构方案 ')
+    result = create_or_open_project(actor=owner, event_id=event.pk, name=' 我的結構方案 ')
     assert result.created is True
     assert (result.project.owner_user_id, result.project.event_id) == (owner.pk, event.pk)
     assert (result.project.analysis_type, result.project.draft_schema_version, result.project.draft_version) == ('TRUSS_2D', 'physical-draft-v2', 0)
-    assert result.project.name == '我的结构方案'
+    assert result.project.name == '我的結構方案'
     assert [model.objects.count() for model in models] == before
     for model in (GeometryNode, PhysicalMember, Connection, MemberJointIncidence, Support, NodeLoad, AnalysisRun, ModelRevision, Prediction):
         assert model.objects.count() == 0
@@ -68,7 +68,7 @@ def test_create_policy_matrix(creation_context, condition):
             other = CompetitionEvent.objects.create(name='other', event_code='OTHER', competition_date=event.competition_date, starts_at=event.starts_at, ends_at=event.ends_at)
             EventMembership.objects.create(user=owner, event=other, membership_type='PARTICIPANT')
     with pytest.raises(ProjectCreationError) as exc:
-        create_or_open_project(actor=owner, event_id=event.pk, name='不应建立')
+        create_or_open_project(actor=owner, event_id=event.pk, name='不應建立')
     assert exc.value.status_code == 403
     assert Project.objects.count() == 0
 
@@ -80,7 +80,7 @@ def test_non_active_event_denies_create(creation_context, status):
     event.status = status
     event.save()
     with pytest.raises(ProjectCreationError) as exc:
-        create_or_open_project(actor=owner, event_id=event.pk, name='项目')
+        create_or_open_project(actor=owner, event_id=event.pk, name='專案')
     assert exc.value.status_code == 403
 
 
@@ -97,10 +97,10 @@ def test_duplicate_returns_same_project_without_mutation(creation_context, schem
     from projects.creation import create_or_open_project
     from projects.models import Project
     owner, event, _, _ = creation_context
-    existing = Project.objects.create(owner_user=owner, event=event, name='原名称', draft_schema_version=schema, draft_version=7)
+    existing = Project.objects.create(owner_user=owner, event=event, name='原名稱', draft_schema_version=schema, draft_version=7)
     GeometryNode.objects.create(project=existing, client_key='node-4', x_mm=12.4, y_mm=7.6)
     before = list(Project.objects.values())
-    result = create_or_open_project(actor=owner, event_id=event.pk, name='新名称')
+    result = create_or_open_project(actor=owner, event_id=event.pk, name='新名稱')
     assert result.created is False
     assert result.project.pk == existing.pk
     assert list(Project.objects.values()) == before
@@ -155,5 +155,5 @@ def test_create_failure_rolls_back_saved_row(creation_context, monkeypatch):
 
     monkeypatch.setattr(Project.objects, 'create', failing_create)
     with pytest.raises(RuntimeError):
-        create_or_open_project(actor=owner, event_id=event.pk, name='项目')
+        create_or_open_project(actor=owner, event_id=event.pk, name='專案')
     assert Project.objects.count() == 0

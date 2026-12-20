@@ -166,13 +166,13 @@ export function bindCanvasInteractions(svg, initialState, render) {
     const labels = createStudentLabelResolver(state.draft);
     const panel = document.createElement("div");
     panel.dataset.cadOverlapChooser = "true";
-    panel.setAttribute("role", "group"); panel.setAttribute("aria-label", "选择重叠对象");
+    panel.setAttribute("role", "group"); panel.setAttribute("aria-label", "選擇重疊物件");
     panel.style.left = `${Math.max(0, Math.min(bounds.width - 150, point.x - bounds.left + 12))}px`;
     panel.style.top = `${Math.max(0, Math.min(bounds.height - 130, point.y - bounds.top + 12))}px`;
     const v2 = state.draft.schema_version === "physical-draft-v2";
     const nodeChoices = candidates.filter((item) => item.kind === "GEOMETRY_NODE");
     if (v2 && nodeChoices.length > 1) {
-      const warning = document.createElement("p"); warning.textContent = "这里有多个位置相同但彼此不连接的旧模型节点。请选择具体节点。"; panel.append(warning);
+      const warning = document.createElement("p"); warning.textContent = "這裡有多個位置相同但彼此不連線的舊模型節點。請選擇具體節點。"; panel.append(warning);
     }
     for (const candidate of candidates) {
       const button = document.createElement("button"); button.type = "button";
@@ -188,7 +188,7 @@ export function bindCanvasInteractions(svg, initialState, render) {
         const unjoined = passing.filter((memberKey) => !joined.includes(memberKey));
         const supportCount = state.draft.supports.filter((row) => row.target_node_client_key === candidate.clientKey).length;
         const loadCount = state.draft.node_loads.filter((row) => row.target_node_client_key === candidate.clientKey).length;
-        button.textContent += ` · 连接构件 ${joined.join("、") || "无"} · 未连接 ${unjoined.join("、") || "无"} · 支座 ${supportCount} · 荷载 ${loadCount}`;
+        button.textContent += ` · 連線構件 ${joined.join("、") || "無"} · 未連線 ${unjoined.join("、") || "無"} · 支座 ${supportCount} · 荷載 ${loadCount}`;
       }
       button.addEventListener("click", () => { closeChooser(); select(candidate, true, additive); });
       panel.append(button);

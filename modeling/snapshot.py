@@ -1,4 +1,4 @@
-"""从 mutable ORM draft 生成纯 physical-snapshot-v1。"""
+"""從 mutable ORM draft 生成純 physical-snapshot-v1。"""
 
 from .completeness import draft_completeness_issues
 
@@ -6,18 +6,18 @@ from .completeness import draft_completeness_issues
 # 檔案閱讀指南
 #
 # 這個檔案把資料庫中的 mutable draft 讀出來，整理成單純的 Python 字典。
-# 這份字典包含節點、物理構件、連接點、支承、荷載、材料和截面數值。
+# 這份字典包含節點、物理構件、連線點、支承、荷載、材料和截面數值。
 # 它是 Revision 和 Solver 之間的資料邊界：之後材料或截面被修改，舊 Snapshot 仍不變。
 # ============================================================
 
 # 閱讀提示：snapshot 是目前草稿的固定副本，後續分析會使用這份副本。
 def build_physical_snapshot(project):
-    """冻结数值，避免之后 Material/Section 的修改改变旧 Revision。"""
+    """凍結數值，避免之後 Material/Section 的修改改變舊 Revision。"""
     if project.draft_schema_version == "physical-draft-v2":
         return _build_physical_snapshot_v2(project)
     if draft_completeness_issues(project):
         raise ValueError("INCOMPLETE_DRAFT")
-    # 函數輸入是 ORM Project；輸出是 physical-snapshot-v1 字典，不會建立 Solver 物件。
+    # 函式輸入是 ORM Project；輸出是 physical-snapshot-v1 字典，不會建立 Solver 物件。
     # 讀取關聯資料時固定排序，讓相同的設計每次都能產生相同內容，方便產生穩定 hash。
     # 先固定資料順序，確保同一個模型每次產生的 snapshot 都相同。
     nodes=sorted(project.geometry_nodes.all(),key=lambda x:x.client_key)

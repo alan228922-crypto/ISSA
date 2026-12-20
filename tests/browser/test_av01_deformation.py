@@ -33,7 +33,7 @@ def test_deformation_uses_saved_segment_endpoints(av01_page,ux,uy,x,y):
 
 def test_intermediate_joint_remains_piecewise_straight(av01_page):
     p=projection_fixture();p['nodes'].insert(1,{'analysis_node_id':'node:mid','x_mm':400,'y_mm':0,'displacement':{'ux_mm':.2,'uy_mm':-.2},'support_ids':[],'load_ids':[]})
-    p['label_source']['nodes'].append({'id':'mid','label':'中间节点','x_mm':400,'y_mm':0})
+    p['label_source']['nodes'].append({'id':'mid','label':'中間節點','x_mm':400,'y_mm':0})
     p['segments']=[dict(p['segments'][0],end_analysis_node_id='node:mid'),dict(p['segments'][0],analysis_segment_id='m1:2',start_analysis_node_id='node:mid')]
     p['label_source']['analysis_member_mapping']['m1']=['m1:1','m1:2']
     direct_render(av01_page,p,alpha=2,transform={'scale':.5,'originX':0,'originY':20,'panX':50,'panY':80})
@@ -82,20 +82,20 @@ def test_ghost_and_scale_notice_are_always_present_when_on(av01_page,alpha):
     text=notice.text_content()
     if alpha==1:assert '倍率 ×1' in text
     else:
-        assert '已放大' in text and '实际分析位移' in text
+        assert '已放大' in text and '實際分析位移' in text
         if alpha<1.0001:assert '1.0000000000000002' in text
 
 
 def test_tiny_nonzero_deformation_is_not_called_zero(av01_page):
     p=projection_fixture();p['nodes'][1]['displacement']['ux_mm']=1e-12;direct_render(av01_page,p,maximum=1e-12)
     text=av01_page.locator('[data-av01-scale]').text_content()
-    assert '显示放大上限' in text and '均为 0' not in text
+    assert '顯示放大上限' in text and '均為 0' not in text
     assert float(av01_page.locator('[data-av01-scale]').get_attribute('data-alpha'))==10000
 
 
 def test_zero_displacement_is_explicit_and_keeps_ghost(av01_page):
     p=projection_fixture();p['nodes'][1]['displacement']['ux_mm']=0;direct_render(av01_page,p,maximum=0)
-    assert '本次节点位移均为 0 mm' in av01_page.locator('[data-av01-scale]').text_content()
+    assert '本次節點位移均為 0 mm' in av01_page.locator('[data-av01-scale]').text_content()
     assert av01_page.locator('[data-av01-ghost]').count()==1
 
 
@@ -113,7 +113,7 @@ def test_huge_display_arithmetic_cannot_emit_invalid_svg(av01_page):
     direct_render(av01_page,p,maximum=1e308,alpha=10000)
     assert not av01_page.locator('[data-av01-deformed-segment]').count()
     text=av01_page.locator('[data-av01-canvas]').inner_html();assert 'Infinity' not in text and 'NaN' not in text
-    assert '暂不可用' in av01_page.locator('[data-av01-scale]').text_content()
+    assert '暫不可用' in av01_page.locator('[data-av01-scale]').text_content()
 
 
 def test_pan_zoom_display_does_not_change_amplification_or_saved_values(av01_page):

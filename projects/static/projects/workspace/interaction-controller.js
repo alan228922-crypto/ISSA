@@ -20,7 +20,7 @@ export function createInteractionController({resolvePointer,inspectEndpoint}) {
         const endpoint=resolution.kind==='NODE'?{kind:'EXISTING_NODE',nodeClientKey:resolution.nodeClientKey,worldPoint:{...resolution.worldPoint}}:{kind:'PROVISIONAL_POINT',worldPoint:{...resolution.worldPoint}};
         const inspected=inspectEndpoint(context.draft,endpoint);
         const error=endpoint.kind==='PROVISIONAL_POINT'&&context.draft.schema_version==='physical-draft-v2'?(inspected.collocatedNodeClientKeys.length?'EDITOR_EXPLICIT_NODE_REQUIRED':inspected.passingMemberClientKeys.length>=2?'EDITOR_UNJOINED_CROSSING_ENDPOINT':null):null;
-        if(error)effects.push({type:'ERROR',code:error,message:error==='EDITOR_UNJOINED_CROSSING_ENDPOINT'?'此处是尚未连接的构件交点；请先用「节点」工具建立连接':'此处已有节点，请通过节点捕捉明确选择节点。'});
+        if(error)effects.push({type:'ERROR',code:error,message:error==='EDITOR_UNJOINED_CROSSING_ENDPOINT'?'此處是尚未連線的構件交點；請先用「節點」工具建立連線':'此處已有節點，請透過節點捕捉明確選擇節點。'});
         else if(!state.pendingMemberStart)state={...state,pendingMemberStart:endpoint,basisDraft:context.draft,phase:'WAITING_FOR_END',dynamicInput:{mode:'POLAR',values:{length:'',angle:''}}};
         else effects.push({type:'REQUEST_MEMBER_COMMIT',start:state.pendingMemberStart,end:endpoint});
       }

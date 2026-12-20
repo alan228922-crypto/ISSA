@@ -9,8 +9,8 @@ from competitions.models import CompetitionEvent
 
 class Project(models.Model):
     class AnalysisType(models.TextChoices):
-        TRUSS_2D = "TRUSS_2D", "二维桁架"
-        FRAME_2D = "FRAME_2D", "二维刚架"
+        TRUSS_2D = "TRUSS_2D", "二維桁架"
+        FRAME_2D = "FRAME_2D", "二維剛架"
 
     event = models.ForeignKey(CompetitionEvent, on_delete=models.CASCADE, related_name="projects")
     owner_user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="projects")

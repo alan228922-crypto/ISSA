@@ -26,7 +26,7 @@ def test_create_post_redirects_directly_to_workspace(creation_context, client):
     from projects.models import Project
     owner, event, _, _ = creation_context
     client.force_login(owner)
-    response = client.post(create_url(event), {'name': '新项目'})
+    response = client.post(create_url(event), {'name': '新專案'})
     assert response.status_code == 302
     project = Project.objects.get()
     assert response.url == reverse('projects:workspace', args=[project.pk])
@@ -34,9 +34,9 @@ def test_create_post_redirects_directly_to_workspace(creation_context, client):
     assert workspace.status_code == 200
     assert workspace.context['bootstrap']['draft']['schema_version'] == 'physical-draft-v2'
     assert project.draft_version == 0
-    assert client.post(create_url(event), {'name': '不同名称'}).url == response.url
+    assert client.post(create_url(event), {'name': '不同名稱'}).url == response.url
     project.refresh_from_db()
-    assert project.name == '新项目'
+    assert project.name == '新專案'
     assert Project.objects.count() == 1
 
 
@@ -55,7 +55,7 @@ def test_post_revalidates_after_form_open(creation_context, client, change):
     else:
         owner.is_active = False
         owner.save()
-    response = client.post(create_url(event), {'name': '不应建立'})
+    response = client.post(create_url(event), {'name': '不應建立'})
     assert response.status_code in {302, 403}
     assert Project.objects.count() == 0
 
@@ -76,7 +76,7 @@ def test_tampered_fields_cannot_change_authority(creation_context, client, field
     from projects.models import Project
     owner, event, _, _ = creation_context
     client.force_login(owner)
-    response = client.post(create_url(event), {'name': '项目', field: 'attack'})
+    response = client.post(create_url(event), {'name': '專案', field: 'attack'})
     assert response.status_code == 400
     assert Project.objects.count() == 0
     assert 'attack' not in response.content.decode()
@@ -87,12 +87,12 @@ def test_create_csrf_methods_and_password_gate(creation_context, client):
     owner, event, _, _ = creation_context
     csrf_client = Client(enforce_csrf_checks=True)
     csrf_client.force_login(owner)
-    assert csrf_client.post(create_url(event), {'name': '项目'}).status_code == 403
+    assert csrf_client.post(create_url(event), {'name': '專案'}).status_code == 403
     client.force_login(owner)
     assert client.put(create_url(event)).status_code == 405
     owner.must_change_password = True
     owner.save()
-    assert '/accounts/password-change/' in client.post(create_url(event), {'name': '项目'}).url
+    assert '/accounts/password-change/' in client.post(create_url(event), {'name': '專案'}).url
     assert Project.objects.count() == 0
 
 
@@ -110,9 +110,9 @@ def test_event_landing_presentation_uses_cardinality(creation_context, client, c
     assert (create_url(event) in body) is (count == 0)
     assert len(entry['projects']) == count
     if count == 1:
-        assert '继续建模' in body
+        assert '繼續建模' in body
     if count > 1:
-        assert '多个' in body and '请选择' in body
+        assert '多個' in body and '請選擇' in body
 
 
 def test_unknown_error_and_html_name_are_safe(creation_context, client, monkeypatch):
@@ -126,7 +126,7 @@ def test_unknown_error_and_html_name_are_safe(creation_context, client, monkeypa
         raise RuntimeError('SECRET_PAYLOAD schema internal-id')
 
     monkeypatch.setattr(creation_views, 'create_or_open_project', unavailable)
-    response = client.post(create_url(event), {'name': '项目'})
+    response = client.post(create_url(event), {'name': '專案'})
     assert response.status_code == 500
     assert 'SECRET_PAYLOAD' not in response.content.decode()
 
@@ -141,6 +141,6 @@ def test_ineligible_actor_has_no_create_cta_and_cannot_post(creation_context, cl
     event.save()
     client.force_login(owner)
     assert create_url(event) not in client.get('/events/').content.decode()
-    response = client.post(create_url(event), {'name': '不应建立'})
+    response = client.post(create_url(event), {'name': '不應建立'})
     assert response.status_code == 403
     assert Project.objects.count() == 0

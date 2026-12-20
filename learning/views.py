@@ -22,37 +22,37 @@ from .services import (
 
 
 MESSAGES = {
-    "MALFORMED_JSON": "请求内容不是有效的 JSON。",
-    "INVALID_REQUEST": "请求字段不完整或格式不正确。",
-    "PROJECT_NOT_FOUND": "未找到指定的项目。",
-    "PROJECT_READ_DENIED": "您没有查看该项目的权限。",
-    "PROJECT_WRITE_DENIED": "您没有修改该项目预测的权限。",
-    "PREDICTION_NOT_FOUND": "未找到指定的预测记录。",
-    "PREDICTION_INVALID_SCHEMA": "预测内容格式不正确。",
-    "PREDICTION_INCOMPLETE": "请完成所有预测内容后再提交。",
-    "INVALID_PHYSICAL_POINT_REF": "预测位置不属于当前模型。",
-    "INVALID_LOAD_PATH": "代表性传力路径与当前模型不一致。",
-    "PREDICTION_STALE_DRAFT": "预测对应的模型版本已过期，请重新创建预测。",
-    "PREDICTION_ALREADY_COMPLETED": "该预测已经完成，不能再次修改。",
-    "PREDICTION_INVALIDATED": "该预测已经失效，不能再次修改。",
-    "PREDICTION_AFTER_RESULT_REVEAL": "该模型版本的分析结果已查看，不能再完成预测。",
-    "PREDICTION_AMBIGUOUS": "当前预测记录存在数据歧义，暂时无法继续使用预测。请联系管理员处理。",
-    "INTERNAL_ERROR": "服务器暂时无法处理请求，请稍后重试。",
-    "REFLECTION_NOT_FOUND": "未找到该分析记录的反思。",
-    "REFLECTION_WRITE_DENIED": "您没有填写该反思的权限。",
-    "REFLECTION_READ_DENIED": "您没有查看该反思的权限。",
-    "REFLECTION_ALREADY_EXISTS": "该分析记录已有反思。",
-    "REFLECTION_ALREADY_COMPLETED": "该反思已经完成，不能再修改。",
-    "REFLECTION_NOT_DRAFT": "该反思不处于可编辑草稿状态。",
-    "REFLECTION_NOT_ELIGIBLE": "尚未满足填写反思的结果查看条件。",
-    "REFLECTION_RUN_NOT_SUCCESS": "分析尚未成功完成，暂不能填写反思。",
-    "REFLECTION_INCOMPLETE": "请完成三项反思内容后再提交。",
-    "REFLECTION_INVALID_FIELDS": "反思字段不正确或超出长度限制。",
-    "REFLECTION_EVENT_NOT_ACTIVE": "当前赛事状态不允许填写反思。",
-    "REASONING_READ_DENIED": "您没有查看该设计说明的权限。",
-    "REASONING_WRITE_DENIED": "您没有填写该设计说明的权限。",
-    "REASONING_RUN_NOT_SUCCESS": "分析尚未成功完成，暂不能填写设计说明。",
-    "REASONING_INVALID_FIELDS": "设计说明字段不正确或超出长度限制。",
+    "MALFORMED_JSON": "請求內容不是有效的 JSON。",
+    "INVALID_REQUEST": "請求欄位不完整或格式不正確。",
+    "PROJECT_NOT_FOUND": "未找到指定的專案。",
+    "PROJECT_READ_DENIED": "您沒有檢視該專案的許可權。",
+    "PROJECT_WRITE_DENIED": "您沒有修改該專案預測的許可權。",
+    "PREDICTION_NOT_FOUND": "未找到指定的預測記錄。",
+    "PREDICTION_INVALID_SCHEMA": "預測內容格式不正確。",
+    "PREDICTION_INCOMPLETE": "請完成所有預測內容後再提交。",
+    "INVALID_PHYSICAL_POINT_REF": "預測位置不屬於當前模型。",
+    "INVALID_LOAD_PATH": "代表性傳力路徑與當前模型不一致。",
+    "PREDICTION_STALE_DRAFT": "預測對應的模型版本已過期，請重新建立預測。",
+    "PREDICTION_ALREADY_COMPLETED": "該預測已經完成，不能再次修改。",
+    "PREDICTION_INVALIDATED": "該預測已經失效，不能再次修改。",
+    "PREDICTION_AFTER_RESULT_REVEAL": "該模型版本的分析結果已檢視，不能再完成預測。",
+    "PREDICTION_AMBIGUOUS": "當前預測記錄存在資料歧義，暫時無法繼續使用預測。請聯絡管理員處理。",
+    "INTERNAL_ERROR": "伺服器暫時無法處理請求，請稍後重試。",
+    "REFLECTION_NOT_FOUND": "未找到該分析記錄的反思。",
+    "REFLECTION_WRITE_DENIED": "您沒有填寫該反思的許可權。",
+    "REFLECTION_READ_DENIED": "您沒有檢視該反思的許可權。",
+    "REFLECTION_ALREADY_EXISTS": "該分析記錄已有反思。",
+    "REFLECTION_ALREADY_COMPLETED": "該反思已經完成，不能再修改。",
+    "REFLECTION_NOT_DRAFT": "該反思不處於可編輯草稿狀態。",
+    "REFLECTION_NOT_ELIGIBLE": "尚未滿足填寫反思的結果檢視條件。",
+    "REFLECTION_RUN_NOT_SUCCESS": "分析尚未成功完成，暫不能填寫反思。",
+    "REFLECTION_INCOMPLETE": "請完成三項反思內容後再提交。",
+    "REFLECTION_INVALID_FIELDS": "反思欄位不正確或超出長度限制。",
+    "REFLECTION_EVENT_NOT_ACTIVE": "當前賽事狀態不允許填寫反思。",
+    "REASONING_READ_DENIED": "您沒有檢視該設計說明的許可權。",
+    "REASONING_WRITE_DENIED": "您沒有填寫該設計說明的許可權。",
+    "REASONING_RUN_NOT_SUCCESS": "分析尚未成功完成，暫不能填寫設計說明。",
+    "REASONING_INVALID_FIELDS": "設計說明欄位不正確或超出長度限制。",
 }
 
 _VALIDATION_CODES = {
@@ -69,7 +69,7 @@ def _error(code, status):
             "ok": False,
             "error": {
                 "code": code,
-                "message": MESSAGES.get(code, "请求无法处理，请检查输入。"),
+                "message": MESSAGES.get(code, "請求無法處理，請檢查輸入。"),
                 "details": {},
             },
         },
@@ -171,7 +171,7 @@ def reasoning_detail(request, project_id, run_id):
 @login_required
 @require_POST
 def prediction_create(request, project_id):
-    # 先建立一份綁定目前模型版本的空白預測，內容由後續步驟提交。
+    # 先建立一份繫結目前模型版本的空白預測，內容由後續步驟提交。
     try:
         project = _project(project_id)
         if project is None:
@@ -224,7 +224,7 @@ def prediction_current(request, project_id):
 @login_required
 @require_POST
 def prediction_complete(request, project_id, prediction_id):
-    # 提交預測前會再檢查模型版本、構件連接和結果揭示狀態，確保流程順序正確。
+    # 提交預測前會再檢查模型版本、構件連線和結果揭示狀態，確保流程順序正確。
     try:
         project = _project(project_id)
         if project is None:

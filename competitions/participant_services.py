@@ -1,4 +1,4 @@
-"""参赛资格唯一变更边界：重新授权、Event 串行化、原子 receipt/preview。"""
+"""參賽資格唯一變更邊界：重新授權、Event 序列化、原子 receipt/preview。"""
 import hashlib
 import time
 
@@ -64,8 +64,8 @@ def _safe_target(user, event):
 
 def _target_facts(user, event):
     membership = EventMembership.objects.filter(user=user, event=event, membership_type='PARTICIPANT').first()
-    # 单笔资格变更的 SUCCESS receipt 是现有的单调 marker；NOOP 不改变状态。
-    # CREATE/CSV 不会修改已存在的 Membership，故不参与此 marker。
+    # 單筆資格變更的 SUCCESS receipt 是現有的單調 marker；NOOP 不改變狀態。
+    # CREATE/CSV 不會修改已存在的 Membership，故不參與此 marker。
     last_change = BulkImportBatch.objects.filter(
         event=event, success=True,
         operation_details_json__schema_version='participant-operation-audit-v1',

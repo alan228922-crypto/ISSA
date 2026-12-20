@@ -102,12 +102,12 @@ def delete_nodes(page, keys=('a',)):
 
 
 def dialog(page):
-    result=page.get_by_role('dialog',name='删除会影响其他物件')
+    result=page.get_by_role('dialog',name='刪除會影響其他物件')
     expect(result).to_be_visible(timeout=1500)
     return result
 
 
-@pytest.mark.parametrize('action',['保留并重新指定','一起删除相关物件','取消','Escape'])
+@pytest.mark.parametrize('action',['保留並重新指定','一起刪除相關物件','取消','Escape'])
 def test_three_actions_preserve_keep_cancel_and_one_history(context,workspace_page,action):
     page,project,original=open_model(context,workspace_page)
     delete_nodes(page)
@@ -119,14 +119,14 @@ def test_three_actions_preserve_keep_cancel_and_one_history(context,workspace_pa
     else:modal.get_by_role('button',name=action,exact=True).click()
     expect(modal).not_to_be_visible()
     if action in ['取消','Escape']:
-        expect(page.locator('#workspace-save-status')).to_contain_text('无')
+        expect(page.locator('#workspace-save-status')).to_contain_text('無')
         assert not page.locator('[data-cad-undo]').is_enabled()
         assert page.locator('[data-object-kind="GeometryNode"][data-client-key="a"][data-selected="true"]').count()==1
         assert read_draft(project)==original
         return
     expect(page.locator('#workspace-save-status')).to_contain_text('有')
     assert page.locator('[data-cad-undo]').is_enabled()
-    if action=='保留并重新指定':
+    if action=='保留並重新指定':
         assert page.locator('[data-draft-object-key="base"]').count()==1
         assert page.locator('[data-draft-object-key="support-1"]').count()==1
     else:
@@ -134,12 +134,12 @@ def test_three_actions_preserve_keep_cancel_and_one_history(context,workspace_pa
         for key in ['b','c','right','support-2','load-1']:assert page.locator(f'[data-draft-object-key="{key}"]').count()==1
     page.locator('[data-cad-undo]').click()
     assert not page.locator('[data-cad-undo]').is_enabled()  # exactly one history entry
-    expect(page.locator('#workspace-save-status')).to_contain_text('无')
+    expect(page.locator('#workspace-save-status')).to_contain_text('無')
     assert page.locator('[data-object-kind="PhysicalMember"]').count()==3
     assert page.locator('[data-object-kind="Support"]').count()==2
     page.locator('[data-cad-redo]').click()
     saved=save_reload(page)
-    if action=='保留并重新指定':
+    if action=='保留並重新指定':
         assert next(m for m in saved['physical_members'] if m['client_key']=='base')['start_node_client_key'] is None
         assert next(s for s in saved['supports'] if s['client_key']=='support-1')['target_node_client_key'] is None
         assert any(i['code']=='MISSING_SUPPORT_NODE' for i in check(page)['issues'])
@@ -155,10 +155,10 @@ def test_second_level_summary_keyboard_responsive_and_undo(context,workspace_pag
     page.locator('[data-cad-fit]').click()
     delete_nodes(page)
     modal=dialog(page)
-    expect(modal.locator('[data-delete-impact-related-summary]')).to_have_text('1 个构件 · 2 个支座 · 1 个荷载')
+    expect(modal.locator('[data-delete-impact-related-summary]')).to_have_text('1 個構件 · 2 個支座 · 1 個荷載')
     modal.locator('summary').click()
-    expect(modal).to_contain_text('一起删除相关构件后额外受影响')
-    expect(modal.locator('[data-delete-impact-total-summary]')).to_contain_text('1 个节点 · 1 个构件 · 2 个支座 · 1 个荷载')
+    expect(modal).to_contain_text('一起刪除相關構件後額外受影響')
+    expect(modal.locator('[data-delete-impact-total-summary]')).to_contain_text('1 個節點 · 1 個構件 · 2 個支座 · 1 個荷載')
     page.keyboard.press('Delete');page.keyboard.press('Backspace');page.keyboard.press('Shift')
     assert page.locator('[data-object-kind="GeometryNode"]').count()==3
     assert not page.locator('[data-cad-undo]').is_enabled()
@@ -166,7 +166,7 @@ def test_second_level_summary_keyboard_responsive_and_undo(context,workspace_pag
     for _ in range(8):
         reached.add(page.evaluate('document.activeElement.textContent'))
         page.keyboard.press('Tab')
-    assert {'保留并重新指定','一起删除相关物件','取消'} <= reached
+    assert {'保留並重新指定','一起刪除相關物件','取消'} <= reached
     box=modal.bounding_box()
     assert 0<=box['x'] and box['x']+box['width']<=width
     assert 0<=box['y'] and box['y']+box['height']<=900
@@ -176,7 +176,7 @@ def test_second_level_summary_keyboard_responsive_and_undo(context,workspace_pag
         bounds=button.bounding_box(); assert bounds['y']+bounds['height']<=900
     EVIDENCE.mkdir(parents=True,exist_ok=True)
     page.screenshot(path=str(EVIDENCE/f'delete-impact-{width}.png'),full_page=True)
-    modal.get_by_role('button',name='一起删除相关物件',exact=True).click()
+    modal.get_by_role('button',name='一起刪除相關物件',exact=True).click()
     for kind in ['PhysicalMember','Support','NodeLoad']:assert page.locator(f'[data-object-kind="{kind}"]').count()==0
     page.locator('[data-cad-undo]').click()
     assert not page.locator('[data-cad-undo]').is_enabled()
@@ -224,15 +224,15 @@ def test_second_build_public_journey_removes_old_draft_and_restores_once(context
     assert page.locator('[data-object-kind][data-selected="true"]').count()==3
     page.locator('#workspace-canvas').focus();page.keyboard.press('Delete')
     modal=dialog(page)
-    expect(modal.locator('[data-delete-impact-related-summary]')).to_have_text('3 个构件 · 2 个支座 · 1 个荷载')
+    expect(modal.locator('[data-delete-impact-related-summary]')).to_have_text('3 個構件 · 2 個支座 · 1 個荷載')
     modal.locator('summary').click()
-    expect(modal).to_contain_text('构件 M1')
-    modal.get_by_role('button',name='一起删除相关物件',exact=True).click()
+    expect(modal).to_contain_text('構件 M1')
+    modal.get_by_role('button',name='一起刪除相關物件',exact=True).click()
     assert page.locator('[data-draft-object-key]').count()==0
     page.locator('[data-cad-undo]').click()
     assert page.locator('[data-draft-object-key]').count()==9
     assert not page.locator('[data-cad-undo]').is_enabled()
-    expect(page.locator('#workspace-save-status')).to_contain_text('无')
+    expect(page.locator('#workspace-save-status')).to_contain_text('無')
     assert read_draft(project)==first
     page.locator('[data-cad-redo]').click()
     assert page.locator('[data-draft-object-key]').count()==0
@@ -249,7 +249,7 @@ def test_second_build_public_journey_removes_old_draft_and_restores_once(context
 def test_keep_partial_redesign_recovery_to_valid_model(context,workspace_page):
     page,project,_=open_model(context,workspace_page)
     delete_nodes(page)
-    dialog(page).get_by_role('button',name='保留并重新指定',exact=True).click()
+    dialog(page).get_by_role('button',name='保留並重新指定',exact=True).click()
     incomplete=save_reload(page)
     assert len(incomplete['physical_members'])==3 and len(incomplete['supports'])==2
     result=check(page)
@@ -295,8 +295,8 @@ def test_unrelated_null_and_unattached_survive_ui_delete(context,workspace_page)
     save_reload(page)
     delete_nodes(page)
     modal=dialog(page)
-    expect(modal.locator('[data-delete-impact-related-summary]')).to_have_text('1 个构件 · 2 个支座 · 1 个荷载')
-    modal.get_by_role('button',name='一起删除相关物件',exact=True).click()
+    expect(modal.locator('[data-delete-impact-related-summary]')).to_have_text('1 個構件 · 2 個支座 · 1 個荷載')
+    modal.get_by_role('button',name='一起刪除相關物件',exact=True).click()
     saved=save_reload(page)
     assert [(s['client_key'],s['target_node_client_key']) for s in saved['supports']]==[('support-3',None)]
     assert [(s['client_key'],s['target_node_client_key']) for s in saved['node_loads']]==[('load-2','c')]
@@ -314,10 +314,10 @@ def test_delayed_save_invalidates_preview_without_private_state_changes(context,
     modal=dialog(page)
     with page.expect_response('**/model/save/') as response:pending[0].continue_()
     assert response.value.ok
-    expect(page.locator('#workspace-save-status')).to_contain_text('无')
-    modal.get_by_role('button',name='一起删除相关物件',exact=True).click()
+    expect(page.locator('#workspace-save-status')).to_contain_text('無')
+    modal.get_by_role('button',name='一起刪除相關物件',exact=True).click()
     expect(modal).not_to_be_visible()
-    expect(page.locator('#workspace-error')).to_contain_text('模型已发生变化，请重新执行删除。')
+    expect(page.locator('#workspace-error')).to_contain_text('模型已發生變化，請重新執行刪除。')
     assert page.locator('[data-draft-object-key]').count()==9
     saved=read_draft(project)
     assert len(saved['nodes'])==3 and len(saved['physical_members'])==3
@@ -329,9 +329,9 @@ def test_member_only_keep_reports_preserved_unattached_objects(context,workspace
     page.locator('[data-draft-object-key="base"]').click()
     page.locator('[data-property-delete]').click()
     modal=dialog(page)
-    expect(modal.locator('[data-delete-impact-related-summary]')).to_have_text('2 个支座 · 1 个荷载')
-    modal.get_by_role('button',name='保留并重新指定',exact=True).click()
-    expect(page.locator('[data-delete-feedback]')).to_contain_text('相关物件已保留')
+    expect(modal.locator('[data-delete-impact-related-summary]')).to_have_text('2 個支座 · 1 個荷載')
+    modal.get_by_role('button',name='保留並重新指定',exact=True).click()
+    expect(page.locator('[data-delete-feedback]')).to_contain_text('相關物件已保留')
     saved=save_reload(page)
     assert saved['physical_members']==[]
     assert len(saved['supports'])==2 and len(saved['node_loads'])==1
@@ -354,7 +354,7 @@ def test_held_key_release_inside_dialog_cleans_up_without_workspace_command(cont
     page.keyboard.up(held)
     modal.get_by_role('button',name='取消',exact=True).click()
     if held=='Shift':
-        expect(page.locator('#workspace-snap-indicator')).to_contain_text('ORTHO: 关')
+        expect(page.locator('#workspace-snap-indicator')).to_contain_text('ORTHO: 關')
         expect(page.locator('[data-workspace-tool="MEMBER"]')).to_have_attribute('aria-pressed','true')
         page.locator('[data-workspace-tool="SELECT"]').click()
     else:expect(page.locator('[data-workspace-tool="SELECT"]')).to_have_attribute('aria-pressed','true')

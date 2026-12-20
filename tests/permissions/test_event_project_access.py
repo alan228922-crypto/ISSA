@@ -6,7 +6,7 @@ from django.utils import timezone
 @pytest.fixture
 def event(db):
     from competitions.models import CompetitionEvent
-    return CompetitionEvent.objects.create(name='赛事 A',event_code='A',competition_date=date(2026,11,7),starts_at=timezone.make_aware(datetime(2026,11,7)),ends_at=timezone.make_aware(datetime(2026,11,8)))
+    return CompetitionEvent.objects.create(name='賽事 A',event_code='A',competition_date=date(2026,11,7),starts_at=timezone.make_aware(datetime(2026,11,7)),ends_at=timezone.make_aware(datetime(2026,11,8)))
 
 
 @pytest.mark.django_db
@@ -23,7 +23,7 @@ def test_manager_is_limited_to_assigned_event_and_read_only_student_context(even
     from accounts.models import User
     from competitions.models import CompetitionEvent,EventMembership
     from competitions.authorization import can_manage_event,can_view_project,can_modify_project,can_analyze_project
-    other=CompetitionEvent.objects.create(name='赛事 B',event_code='B',competition_date=date(2026,12,7),starts_at=timezone.make_aware(datetime(2026,12,7)),ends_at=timezone.make_aware(datetime(2026,12,8)))
+    other=CompetitionEvent.objects.create(name='賽事 B',event_code='B',competition_date=date(2026,12,7),starts_at=timezone.make_aware(datetime(2026,12,7)),ends_at=timezone.make_aware(datetime(2026,12,8)))
     manager=User.objects.create_user('manager',role=User.Role.MANAGER)
     EventMembership.objects.create(user=manager,event=event,membership_type=EventMembership.Type.MANAGER)
     assert can_manage_event(manager,event) is True

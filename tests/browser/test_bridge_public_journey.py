@@ -31,7 +31,7 @@ def test_bridge_new_project_drawing_recovery_to_all_result_tabs(context, workspa
     saved = save_reload(page)
     assert len(saved['nodes']) == 2 and len(saved['physical_members']) == 1
     assert 'NO_SUPPORT' in {i['code'] for i in check(page)['issues']}
-    page.get_by_role('button', name='回建模添加支座', exact=True).click()
+    page.get_by_role('button', name='回建模新增支座', exact=True).click()
     expect(page.locator('[data-workspace-tool="SUPPORT"]')).to_have_attribute('aria-pressed', 'true')
     move_world(page, 200, -100, click=True)
     page.locator('[data-support-choice="ROLLER_Y"]').click()
@@ -62,11 +62,11 @@ def test_bridge_new_project_drawing_recovery_to_all_result_tabs(context, workspa
     assert blocked.value.json()['error']['code'] == 'INCOMPLETE_DRAFT'
     assert check(page)['ok'] is False
     expect(page.locator('[data-incomplete-check-card]')).to_have_count(2)
-    page.locator('[data-incomplete-check-card]').filter(has_text='缺少：终点').get_by_role('button', name='重新指定').click()
+    page.locator('[data-incomplete-check-card]').filter(has_text='缺少：終點').get_by_role('button', name='重新指定').click()
     expect(page.locator('[data-property-end-node]')).to_be_focused()
     page.locator('[data-property-end-node]').select_option(first['end_node_client_key'])
     page.locator('[data-ux-stage-target="check"]').click()
-    page.locator('[data-incomplete-check-card]').filter(has_text='荷载尚未指定作用节点').get_by_role('button', name='重新指定').click()
+    page.locator('[data-incomplete-check-card]').filter(has_text='荷載尚未指定作用節點').get_by_role('button', name='重新指定').click()
     expect(page.locator('[data-property-load-target]')).to_be_focused()
     page.locator('[data-property-load-target]').select_option(complete['node_loads'][0]['target_node_client_key'])
     save_reload(page)
@@ -75,24 +75,24 @@ def test_bridge_new_project_drawing_recovery_to_all_result_tabs(context, workspa
     with page.expect_response('**/analyze/') as analyzed:
         page.locator('#workspace-analyze').click()
     assert analyzed.value.json()['ok'] is True
-    expect(page.locator('[data-ux-current-stage]')).to_have_text('当前：理解')
-    expect(page.get_by_role('tab', name='结论', exact=True)).to_have_attribute('aria-selected', 'true')
-    for name in ('预测对比', '为什么', '技术数据', '结论'):
+    expect(page.locator('[data-ux-current-stage]')).to_have_text('當前：理解')
+    expect(page.get_by_role('tab', name='結論', exact=True)).to_have_attribute('aria-selected', 'true')
+    for name in ('預測對比', '為什麼', '技術資料', '結論'):
         page.get_by_role('tab', name=name, exact=True).click()
         assert_result_tabs_visible(page)
     page.locator('[data-ux-stage-target="build"]').click()
     page.locator('[data-ux-stage-target="understanding"]').click()
-    expect(page.get_by_role('tab', name='结论', exact=True)).to_have_attribute('aria-selected', 'true')
+    expect(page.get_by_role('tab', name='結論', exact=True)).to_have_attribute('aria-selected', 'true')
     assert_result_tabs_visible(page)
     assert not errors, errors
     output = Path(os.environ.get('BRIDGE_SCREENSHOTS', str(Path('/private/tmp') / 'bridge-result-evidence')))
     output.mkdir(parents=True, exist_ok=True)
     for width in (1024, 1280, 1440):
         page.set_viewport_size({'width': width, 'height': 900})
-        for name in ('预测对比', '为什么', '技术数据', '结论'):
+        for name in ('預測對比', '為什麼', '技術資料', '結論'):
             page.get_by_role('tab', name=name, exact=True).click()
             assert_result_tabs_visible(page)
-        for name in ('结论', '预测对比', '为什么', '技术数据'):
+        for name in ('結論', '預測對比', '為什麼', '技術資料'):
             expect(page.get_by_role('tab', name=name, exact=True)).to_be_in_viewport()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.screenshot(path=str(output / f'bridge-{width}-results.png'))
@@ -105,7 +105,7 @@ def test_bridge_responsive_visible_controls_and_recovery(context, workspace_page
     output = Path(os.environ.get('BRIDGE_SCREENSHOTS', str(tmp_path)))
     output.mkdir(parents=True, exist_ok=True)
     expect(page.locator('[data-ux-start-modeling]')).to_be_in_viewport()
-    assert '构件' in page.locator('[data-ux-next-task]').inner_text()
+    assert '構件' in page.locator('[data-ux-next-task]').inner_text()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path=str(output / f'bridge-{width}-build.png'))
     page.locator('[data-ux-start-modeling]').click()
@@ -113,7 +113,7 @@ def test_bridge_responsive_visible_controls_and_recovery(context, workspace_page
     move_world(page, 400, -100, click=True)
     save_reload(page)
     check(page)
-    recovery = page.get_by_role('button', name='回建模添加支座', exact=True)
+    recovery = page.get_by_role('button', name='回建模新增支座', exact=True)
     expect(recovery).to_be_in_viewport()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path=str(output / f'bridge-{width}-check.png'))

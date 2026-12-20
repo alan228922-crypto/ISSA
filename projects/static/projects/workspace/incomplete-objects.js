@@ -1,19 +1,19 @@
 import { createStudentLabelResolver } from './labels.js';
 
 const KINDS = Object.freeze({
-  PHYSICAL_MEMBER: { collection: "physical_members", name: "构件" },
-  CONNECTION: { collection: "connections", name: "连接" },
+  PHYSICAL_MEMBER: { collection: "physical_members", name: "構件" },
+  CONNECTION: { collection: "connections", name: "連線" },
   SUPPORT: { collection: "supports", name: "支座" },
-  NODE_LOAD: { collection: "node_loads", name: "荷载" },
+  NODE_LOAD: { collection: "node_loads", name: "荷載" },
 });
 
 export const MISSING_FIELD_NAMES = Object.freeze({
-  MISSING_MEMBER_START_NODE: "起点",
-  MISSING_MEMBER_END_NODE: "终点",
+  MISSING_MEMBER_START_NODE: "起點",
+  MISSING_MEMBER_END_NODE: "終點",
   MISSING_MEMBER_MATERIAL: "材料",
   MISSING_MEMBER_SECTION: "截面",
-  MISSING_CONNECTION_NODE: "位置节点",
-  MISSING_CONNECTION_PARTICIPANT: "参与构件",
+  MISSING_CONNECTION_NODE: "位置節點",
+  MISSING_CONNECTION_PARTICIPANT: "參與構件",
   MISSING_SUPPORT_NODE: "作用位置",
   MISSING_LOAD_NODE: "作用位置",
 });

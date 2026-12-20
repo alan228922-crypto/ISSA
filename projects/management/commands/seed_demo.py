@@ -12,7 +12,7 @@ from django.utils import timezone
 DEMO_USERNAME = "demo_student"
 DEMO_PASSWORD = "demo-only-password"
 DEMO_EVENT_CODE = "DEMO-TRUSS-2026"
-DEMO_EVENT_NAME = "结构设计竞赛 Demo"
+DEMO_EVENT_NAME = "結構設計競賽 Demo"
 DEMO_PROJECT_NAME = "B/T01 桁架 Demo"
 DEMO_BLANK_PROJECT_NAME = "空白建模 Demo"
 DEMO_MATERIAL_NAME = "Demo B/T01 竹材"
@@ -48,7 +48,7 @@ def _bt01_payload(material, section, version, schema_version="physical-draft-v2"
             {"client_key": "s2", "target_connection_client_key": "c2", "support_type": "ROLLER", "restrained_axis": "Y"},
         ],
         "node_loads": [
-            {"client_key": "l1", "target_connection_client_key": "c2", "fx_N": 100.0, "fy_N": 0.0, "label": "100 N 水平荷载"},
+            {"client_key": "l1", "target_connection_client_key": "c2", "fx_N": 100.0, "fy_N": 0.0, "label": "100 N 水平荷載"},
         ],
     }
     if schema_version == "physical-draft-v2":
@@ -145,7 +145,7 @@ class Command(BaseCommand):
                     E_MPa=Decimal("2000"),
                     density_g_per_mm3=Decimal("0.0007"),
                     source_type="MEASURED",
-                    note="仅用于本机 B/T01 demo。",
+                    note="僅用於本機 B/T01 demo。",
                 )
 
             section = Section.objects.filter(owner_user=account, name=DEMO_SECTION_NAME).order_by("id").first()
@@ -183,8 +183,8 @@ class Command(BaseCommand):
                     f"Workspace: {workspace_url}",
                     f"Blank project: {blank_project.name} — {blank_workspace_url}",
                     "Entry: runserver → login → open /events/ → choose a project.",
-                    "手动验收（预置模型）：Model Check → Prediction（可跳过）→ Analyze → Compare / Explain → Report → Reasoning → Reflection。",
-                    "手动验收（空白项目）：创建材料与矩形截面 → 建立第一根构件 → 保存并重新载入。",
+                    "手動驗收（預置模型）：Model Check → Prediction（可跳過）→ Analyze → Compare / Explain → Report → Reasoning → Reflection。",
+                    "手動驗收（空白專案）：建立材料與矩形截面 → 建立第一根構件 → 儲存並重新載入。",
                 ]
             )
         )

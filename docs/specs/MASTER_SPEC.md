@@ -1,32 +1,32 @@
 # MASTER_SPEC.md
 
-## 0. 文件資訊
+## 0. 檔案資訊
 
-- 專案名稱：校內結構設計競賽互動式分析與學習平台
-- 文件角色：專案最高層級總規格（Current Source of Truth）
+- 專案名稱：校內結構設計競賽互動式分析與學習平臺
+- 檔案角色：專案最高層級總規格（Current Source of Truth）
 - 版本：v1.12
 - 狀態：**CURRENT / APPROVED BASELINE — 專案最高層級 Source of Truth**
 - 核准日期：2026-09-10
 - 目前產品路線：**Truss-first Progressive Structural Learning Platform**
-- P0 核心分析類型：`TRUSS_2D`
-- 当前里程碑：**M8 CLOSED — STABLE ON MAIN**；M7 / M8 已完成。
-- 稳定实现基线：`main@96c335dc1c1d742d4143817c02a51a0fc3961892`；后续 docs-only commit 不代表实现基线变化。
-- First POC V1 历史检查点：**POC V1 FRONTEND CONTRACT COMPLETE — MANUAL PRODUCT ACCEPTANCE PENDING**（2026-09-23）
-- UX V2 历史检查点：**UX V2 IMPLEMENTED — MANUAL PRODUCT ACCEPTANCE PENDING**（2026-09-24）
+- P0 核心分析型別：`TRUSS_2D`
+- 當前里程碑：**M8 CLOSED — STABLE ON MAIN**；M7 / M8 已完成。
+- 穩定實現基線：`main@96c335dc1c1d742d4143817c02a51a0fc3961892`；後續 docs-only commit 不代表實現基線變化。
+- First POC V1 歷史檢查點：**POC V1 FRONTEND CONTRACT COMPLETE — MANUAL PRODUCT ACCEPTANCE PENDING**（2026-09-23）
+- UX V2 歷史檢查點：**UX V2 IMPLEMENTED — MANUAL PRODUCT ACCEPTANCE PENDING**（2026-09-24）
 
-> 本文件已由 Product Owner 指示執行升格，作為目前專案唯一最高層級 Source of Truth。
+> 本檔案已由 Product Owner 指示執行升格，作為目前專案唯一最高層級 Source of Truth。
 >
-> 本文件管理產品方向、力學邊界、資料治理、角色權限、研究需求與架構原則；不取代各專項規格的細節。所有專項 CURRENT Specs、Implementation Plan 與後續程式碼不得與本文件衝突。
+> 本檔案管理產品方向、力學邊界、資料治理、角色許可權、研究需求與架構原則；不取代各專項規格的細節。所有專項 CURRENT Specs、Implementation Plan 與後續程式碼不得與本檔案衝突。
 >
-> `Open Decision` / `MECHANICS REVIEW REQUIRED` 仍保持未決狀態。正式 MASTER_SPEC 的存在不代表這些項目已被默認核准。
+> `Open Decision` / `MECHANICS REVIEW REQUIRED` 仍保持未決狀態。正式 MASTER_SPEC 的存在不代表這些專案已被預設核准。
 
 ### Post-M8 decision-status synchronization — 2026-10-21
 
-本次仅同步既有已批准决策，不改变 M7 / M8 产品语义：D-M7-001/002/003、D-M8-001/002/003/004 均为 **RESOLVED**。O-003 **RESOLVED**（§22.4 READ-ONLY HISTORY）；O-006 **RESOLVED — APPROVED SCOPE ONLY**（§41 的 DRAFT CSV / 四种 DRAFT/ACTIVE 单笔操作）；O-004 **OPEN**；O-001 **OPEN — MECHANICS REVIEW REQUIRED**。未批准管理能力继续 fail closed / out of scope，不表示所有 Event administration 完成。
+本次僅同步既有已批准決策，不改變 M7 / M8 產品語義：D-M7-001/002/003、D-M8-001/002/003/004 均為 **RESOLVED**。O-003 **RESOLVED**（§22.4 READ-ONLY HISTORY）；O-006 **RESOLVED — APPROVED SCOPE ONLY**（§41 的 DRAFT CSV / 四種 DRAFT/ACTIVE 單筆操作）；O-004 **OPEN**；O-001 **OPEN — MECHANICS REVIEW REQUIRED**。未批准管理能力繼續 fail closed / out of scope，不表示所有 Event administration 完成。
 
-这些当前状态取代本规格集中所有较早的 O-003/O-006 未决状态说明（包括 M0–M7 review/conflict-check/freeze/test/implementation-plan 状态表、旧 milestone evidence、POC known-issues、Prediction/Report/Reflection/API 文档）；仅这些状态说明视为 superseded historical decision state，其余契约不因此改变。历史记录的“当时尚未关闭”不再是当前政策，也不得抹去历史验收归属。
+這些當前狀態取代本規格集中所有較早的 O-003/O-006 未決狀態說明（包括 M0–M7 review/conflict-check/freeze/test/implementation-plan 狀態表、舊 milestone evidence、POC known-issues、Prediction/Report/Reflection/API 檔案）；僅這些狀態說明視為 superseded historical decision state，其餘契約不因此改變。歷史記錄的“當時尚未關閉”不再是當前政策，也不得抹去歷史驗收歸屬。
 
-当前为 **CONTROLLED TEACHING / PILOT**，不是 unattended production deployment。[M9 scope](../superpowers/specs/2026-10-21-m9-results-teaching-loop-decisions.md) 与 [TDD implementation plan](../superpowers/plans/2026-10-21-m9-results-teaching-loop.md) 已按批准方式完成 Tasks 1–8 技术门槛，状态 **M9/CAD INTEGRATED — FRESH QA VERIFIED — OWNER ACCEPTANCE PENDING**；已于 2026-11-10 受控 fast-forward 至 main `b5873ecc80996dc0561bba313f7053bf65ad023d`，551 Browser / 816 non-browser +22 skipped /131 Mechanics（子集）。Teacher Formal Review 延后至功能及美化完成后，非 PASS；M9/CAD 完整 Owner Acceptance 与 OA-16 仍 PENDING。P1-001 待正式 Owner 结案；P2-001 明确接受为 UI POLISH follow-up。AV-01 仅文件纳管/状态同步及 Task 1–2 本轮获准，后续 Tasks 未授权。见 [evidence](../development/M9_IMPLEMENTATION_EVIDENCE.md)。不改变 O-001 / O-004 或现有 Source of Truth 层级。
+當前為 **CONTROLLED TEACHING / PILOT**，不是 unattended production deployment。[M9 scope](../superpowers/specs/2026-10-21-m9-results-teaching-loop-decisions.md) 與 [TDD implementation plan](../superpowers/plans/2026-10-21-m9-results-teaching-loop.md) 已按批准方式完成 Tasks 1–8 技術門檻，狀態 **M9/CAD INTEGRATED — FRESH QA VERIFIED — OWNER ACCEPTANCE PENDING**；已於 2026-11-10 受控 fast-forward 至 main `b5873ecc80996dc0561bba313f7053bf65ad023d`，551 Browser / 816 non-browser +22 skipped /131 Mechanics（子集）。Teacher Formal Review 延後至功能及美化完成後，非 PASS；M9/CAD 完整 Owner Acceptance 與 OA-16 仍 PENDING。P1-001 待正式 Owner 結案；P2-001 明確接受為 UI POLISH follow-up。AV-01 僅檔案納管/狀態同步及 Task 1–2 本輪獲準，後續 Tasks 未授權。見 [evidence](../development/M9_IMPLEMENTATION_EVIDENCE.md)。不改變 O-001 / O-004 或現有 Source of Truth 層級。
 
 ---
 
@@ -34,18 +34,18 @@
 
 【Confirmed】
 
-本平台面向用户的默认语言为**简体中文（zh-CN）**。所有用户可见文字原则上使用简体中文，包括：
+本平臺面向使用者的預設語言為**簡體中文（zh-CN）**。所有使用者可見文字原則上使用簡體中文，包括：
 
-- 页面标题、导航、按钮和表单
-- Validation message、Model Check message、Teaching Insight、Concept Card 和结果说明
-- Prediction、Compare、Reflection 与 Calculation Report
-- 登录／账号、Event 管理、管理端页面和用户帮助文字
+- 頁面標題、導航、按鈕和表單
+- Validation message、Model Check message、Teaching Insight、Concept Card 和結果說明
+- Prediction、Compare、Reflection 與 Calculation Report
+- 登入／賬號、Event 管理、管理端頁面和使用者幫助文字
 
-P0 不要求多语言切换系统。除非未来明确确认 i18n，不建立 gettext、语言选择器、翻译数据结构或第三方翻译平台。
+P0 不要求多語言切換系統。除非未來明確確認 i18n，不建立 gettext、語言選擇器、翻譯資料結構或第三方翻譯平臺。
 
-代码中的 class、function、method、variable、field、API key 和 schema key 等 identifier 保持英文。中文 docstring、comments 和 developer explanation 统一使用简体中文；注释应解释力学含义、公式、单位、符号约定、DOF mapping、架构边界或非显而易见行为，不添加逐行翻译式低信息注释。
+程式碼中的 class、function、method、variable、field、API key 和 schema key 等 identifier 保持英文。中文 docstring、comments 和 developer explanation 統一使用簡體中文；註釋應解釋力學含義、公式、單位、符號約定、DOF mapping、架構邊界或非顯而易見行為，不新增逐行翻譯式低資訊註釋。
 
-Mechanics 的 machine-readable code 保持英文稳定 identifier，例如 `ZERO_LENGTH_MEMBER`、`INVALID_AREA` 与 `SINGULAR_GLOBAL_STIFFNESS`。Application / Teaching 层负责向学生提供简体中文解释。
+Mechanics 的 machine-readable code 保持英文穩定 identifier，例如 `ZERO_LENGTH_MEMBER`、`INVALID_AREA` 與 `SINGULAR_GLOBAL_STIFFNESS`。Application / Teaching 層負責向學生提供簡體中文解釋。
 
 **Version record — v1.1 change summary**
 
@@ -149,11 +149,11 @@ System Architect / Product / Mechanics / Research 等角色提出之建議。
 
 ---
 
-## 1.2 文件權威層級
+## 1.2 檔案權威層級
 
 【Confirmed】
 
-正式 `MASTER_SPEC.md` 建立後，文件權威順序應為：
+正式 `MASTER_SPEC.md` 建立後，檔案權威順序應為：
 
 ```text
 MASTER_SPEC.md
@@ -178,7 +178,7 @@ Code / Tests / Migration
 - `TEST_ARCHITECTURE.md`
 - `FRAME_EXTENSION_STRATEGY.md`
 
-若專項文件與 `MASTER_SPEC.md` 衝突：
+若專項檔案與 `MASTER_SPEC.md` 衝突：
 
 > 不得自行融合，必須標記 `SPEC CONFLICT`。
 
@@ -206,19 +206,19 @@ Code / Tests / Migration
 
 【Confirmed】
 
-本平台是：
+本平臺是：
 
-> **面向結構設計競賽初學者的互動式結構力學學習平台。**
+> **面向結構設計競賽初學者的互動式結構力學學習平臺。**
 
-平台不是以「提供最多分析功能」為目標，而是透過可靠的結構分析後台，引導學生建立結構力學理解。
+平臺不是以「提供最多分析功能」為目標，而是透過可靠的結構分析後臺，引導學生建立結構力學理解。
 
 ---
 
-## 2.2 平台不是什麼
+## 2.2 平臺不是什麼
 
 【Confirmed】
 
-本平台不是：
+本平臺不是：
 
 - 縮小版 MIDAS
 - 縮小版 SAP2000
@@ -234,7 +234,7 @@ Code / Tests / Migration
 
 【Confirmed】
 
-平台應協助學生：
+平臺應協助學生：
 
 - 建得對
 - 看得懂
@@ -253,13 +253,13 @@ Code / Tests / Migration
 
 ---
 
-# 3. 教學循環
+# 3. 教學迴圈
 
 ## 3.1 固定教學流程
 
 【Confirmed】
 
-核心學習循環為：
+核心學習迴圈為：
 
 ```text
 Predict
@@ -275,9 +275,9 @@ Predict
 
 【Confirmed】
 
-平台不替學生決定「最佳設計」。
+平臺不替學生決定「最佳設計」。
 
-平台的分析結果應作為：
+平臺的分析結果應作為：
 
 - 理解工具
 - 比較工具
@@ -287,7 +287,7 @@ Predict
 而不是：
 
 - 自動設計
-- 自動最優化
+- 自動最最佳化
 - 自動替學生完成設計論證
 
 ---
@@ -308,7 +308,7 @@ Predict
 - 靜力平衡
 - 支座反力
 - 荷載傳遞
-- 拉杆 / 壓杆
+- 拉桿 / 壓杆
 - 節點位移
 - 軸向應力
 - Euler 屈曲篩查
@@ -463,7 +463,7 @@ P0 不實作 rotational restraint。
 
 【Confirmed】
 
-P0 Roller 只支持 restrained global X 或 restrained global Y。不得实现任意角度 restraint。
+P0 Roller 只支援 restrained global X 或 restrained global Y。不得實現任意角度 restraint。
 
 ---
 
@@ -534,9 +534,9 @@ Material 由使用者自行設定。
 
 【Confirmed】
 
-材料參數不由平台假裝提供絕對真實值。
+材料引數不由平臺假裝提供絕對真實值。
 
-常見竹材可作為使用情境參考，但使用者仍需負責輸入適合其模型/試驗的參數。
+常見竹材可作為使用情境參考，但使用者仍需負責輸入適合其模型/試驗的引數。
 
 ---
 
@@ -632,7 +632,7 @@ Frame：
 - 面積 / 慣性矩如何處理
 - 是否視為建模錯誤
 
-在正式決策前，不得默認實作 overlap union/subtraction mechanics。
+在正式決策前，不得預設實作 overlap union/subtraction mechanics。
 
 ---
 
@@ -698,10 +698,10 @@ GeometryNode 表示 Physical Layer 的幾何位置。
 Idealization Layer 負責：
 
 - 讀取 Physical Model snapshot
-- 將 Connection 映射為 analysis topology
+- 將 Connection 對映為 analysis topology
 - 將 PhysicalMember 依需求拆分
 - resolve Material / Section numerical properties
-- 將 Support / Load 映射到 analysis model
+- 將 Support / Load 對映到 analysis model
 - 產生 TrussModel
 - 保留 physical ↔ analysis mapping
 
@@ -715,7 +715,7 @@ Idealization Layer 不負責：
 
 - stiffness solve
 - 教學說明
-- 權限判斷
+- 許可權判斷
 - UI drawing
 - report writing
 
@@ -929,7 +929,7 @@ SINGULAR_GLOBAL_STIFFNESS
 
 可呈現為：
 
-> 模型目前無法得到唯一位移解，可能存在剛體移動或機構。請檢查支座與杆件連接。
+> 模型目前無法得到唯一位移解，可能存在剛體移動或機構。請檢查支座與杆件連線。
 
 Mechanics Core 不直接承擔 UX 文案。
 
@@ -1019,7 +1019,7 @@ User
 
 - 建立所有角色帳號
 - 建立 / 管理 Competition Event
-- 查看所有 Project
+- 檢視所有 Project
 - 系統維護
 
 ---
@@ -1031,9 +1031,9 @@ User
 可以：
 
 - 建立 User
-- 批量建立 User
+- 批次建立 User
 - 建立 / 管理被授權 Event
-- 查看該 Event 所有隊伍 Project
+- 檢視該 Event 所有隊伍 Project
 
 預設：
 
@@ -1051,9 +1051,9 @@ User
 
 User：
 
-- 只能查看自己的 Project
+- 只能檢視自己的 Project
 - 只能修改自己的 Project
-- 不能查看其他隊伍 Project
+- 不能檢視其他隊伍 Project
 
 ---
 
@@ -1061,7 +1061,7 @@ User：
 
 【Confirmed】
 
-所有權限必須 server-side 驗證。
+所有許可權必須 server-side 驗證。
 
 不能只依賴：
 
@@ -1107,9 +1107,9 @@ Team 01
 
 【Confirmed】
 
-- 只保存 password hash
-- 不保存 plaintext
-- 管理員不能查看現有密碼
+- 只儲存 password hash
+- 不儲存 plaintext
+- 管理員不能檢視現有密碼
 - 首次登入後必須強制修改密碼
 
 ---
@@ -1135,7 +1135,7 @@ Team 01
 
 【Confirmed】
 
-Audit log 不得保存 plaintext initial password。
+Audit log 不得儲存 plaintext initial password。
 
 ---
 
@@ -1186,15 +1186,15 @@ DRAFT
 
 【Confirmed — D-M7-003, 2026-10-17】READ-ONLY HISTORY。
 
-允许依既有角色权限查看 Event、Project、历史 Analysis / Results / Report；禁止创建 Project、Save Draft、Model Check、Analyze、Prediction / Reflection / Reasoning authoring 及其他学生写入。PURGED 即使残留 operational rows 也必须拒绝所有 operational GET / write。
+允許依既有角色許可權檢視 Event、Project、歷史 Analysis / Results / Report；禁止建立 Project、Save Draft、Model Check、Analyze、Prediction / Reflection / Reasoning authoring 及其他學生寫入。PURGED 即使殘留 operational rows 也必須拒絕所有 operational GET / write。
 
 ### M7 Project creation decisions
 
-【Confirmed / RESOLVED — D-M7-001/002, 2026-10-17】ACTIVE Event 中既有 authenticated、active USER，且具有该 Event 的 active PARTICIPANT Membership，可以自行建立本人的 Project；必须 `now < purge_at`。不允许 Manager / Developer 代建。历史 M7 范围未开放 ACTIVE User / Membership provisioning，当时 O-006 保持 OPEN / FAIL CLOSED；其后仅 M8 批准范围由 §41 O-006 的 scoped resolution 取代，不改变 M7 self-create。
+【Confirmed / RESOLVED — D-M7-001/002, 2026-10-17】ACTIVE Event 中既有 authenticated、active USER，且具有該 Event 的 active PARTICIPANT Membership，可以自行建立本人的 Project；必須 `now < purge_at`。不允許 Manager / Developer 代建。歷史 M7 範圍未開放 ACTIVE User / Membership provisioning，當時 O-006 保持 OPEN / FAIL CLOSED；其後僅 M8 批准範圍由 §41 O-006 的 scoped resolution 取代，不改變 M7 self-create。
 
-正常流程每个 `(Event, owner User)` 最多一个 Project。已有一个合法 Project 则原样返回，不覆盖名称或 Draft；legacy 多 Project 全部保留，不合并、不删除、不选 latest，不再建立新 Project。
+正常流程每個 `(Event, owner User)` 最多一個 Project。已有一個合法 Project 則原樣返回，不覆蓋名稱或 Draft；legacy 多 Project 全部保留，不合並、不刪除、不選 latest，不再建立新 Project。
 
-创建表单仅项目名称；成功直接 Workspace。固定 TRUSS_2D、physical-draft-v2、empty Draft version 0，不预建 AnalysisRun / Snapshot，不 seed Material / Section。资源沿用 owner library；共享资源写入不能间接修改 FINISHED_GRACE / PURGED Project。不新增 Team / Project status / archive / hard delete / schema / migration。
+建立表單僅專案名稱；成功直接 Workspace。固定 TRUSS_2D、physical-draft-v2、empty Draft version 0，不預建 AnalysisRun / Snapshot，不 seed Material / Section。資源沿用 owner library；共享資源寫入不能間接修改 FINISHED_GRACE / PURGED Project。不新增 Team / Project status / archive / hard delete / schema / migration。
 
 ---
 
@@ -1233,7 +1233,7 @@ PoC 不需要 Celery。
 
 【Confirmed — M4A Project boundary】
 
-`purge_project_operational_data(project_id, actor_id=None)` 是單一 Project 的原子、依賴排序、可重跑且可稽核刪除邊界；保留既有 `PROTECT`，有歷史保護關聯時不支援直接 `Project.delete()`。Project 最後刪除，同一交易保存不含 raw payload 的最小 audit。Event 排程／資格／狀態編排仍由後續 Purge workflow 負責。
+`purge_project_operational_data(project_id, actor_id=None)` 是單一 Project 的原子、依賴排序、可重跑且可稽核刪除邊界；保留既有 `PROTECT`，有歷史保護關聯時不支援直接 `Project.delete()`。Project 最後刪除，同一交易儲存不含 raw payload 的最小 audit。Event 排程／資格／狀態編排仍由後續 Purge workflow 負責。
 
 ## 23.3 Account Lifecycle After Purge
 
@@ -1341,7 +1341,7 @@ Immutable ModelRevision
 
 【Confirmed】編輯層寬鬆，分析層嚴格；Draft Validity ≠ Analysis Validity。學生可單獨刪除 Node、Member、Connection、Support、Load、Material、Section，不能以依賴關係阻止，也不能連帶刪除其他草稿物件。存活物件的失效引用以 nullable relation / `SET_NULL` 表示；Connection 參與構件由可為空的 explicit participation slot 保留「待重新指定」意圖，不以消失的 M2M row 冒充原本無參與者。
 
-`physical-draft-v1` 可保存、重載、撤銷及重新指定缺少端點、作用位置、材料、截面或參與構件的草稿。Model Check 以簡體中文指出具體缺項；Analyze 與 canonical `physical-snapshot-v1` 在建立 ModelRevision、AnalysisRun 或呼叫 Solver 前拒絕不完整草稿。共享 Material / Section 刪除只更新當前 editable Draft，在同一交易內清空引用、讓每個受影響 Project 的 `draft_version` 增加一次並記錄影響；既有 ModelRevision、歷史分析與 Report 不變。
+`physical-draft-v1` 可儲存、過載、撤銷及重新指定缺少端點、作用位置、材料、截面或參與構件的草稿。Model Check 以簡體中文指出具體缺項；Analyze 與 canonical `physical-snapshot-v1` 在建立 ModelRevision、AnalysisRun 或呼叫 Solver 前拒絕不完整草稿。共享 Material / Section 刪除只更新當前 editable Draft，在同一交易內清空引用、讓每個受影響 Project 的 `draft_version` 增加一次並記錄影響；既有 ModelRevision、歷史分析與 Report 不變。
 
 ---
 
@@ -1361,7 +1361,7 @@ ModelRevision 必須凍結當時計算所需的數值資訊。
 - A
 - relevant section properties
 
-不能只保存 foreign key 而讓後續 Material/Section 修改改變舊分析語意。
+不能只儲存 foreign key 而讓後續 Material/Section 修改改變舊分析語意。
 
 ---
 
@@ -1481,7 +1481,7 @@ The earlier standalone DesignRationale record is **SUPERSEDED for M4C P0**. P0 D
 
 【Confirmed】
 
-Reflect 是核心教學循環的一部分，也是 Soft Gate。M4C `reflection-v1` is bound to one SUCCESS AnalysisRun after same-source-draft student result reveal, and its three structured inputs are original reasoning, unexpected results, and `next_iteration_intent` (P0 Design Rationale). It is not an Analyze prerequisite, does not require Compare/Explain to have been opened, and never becomes evaluation or mechanics authority. Lifecycle, authorization, purge, and non-AI boundaries are frozen in `REFLECTION_AND_RATIONALE_ARCHITECTURE.md`.
+Reflect 是核心教學迴圈的一部分，也是 Soft Gate。M4C `reflection-v1` is bound to one SUCCESS AnalysisRun after same-source-draft student result reveal, and its three structured inputs are original reasoning, unexpected results, and `next_iteration_intent` (P0 Design Rationale). It is not an Analyze prerequisite, does not require Compare/Explain to have been opened, and never becomes evaluation or mechanics authority. Lifecycle, authorization, purge, and non-AI boundaries are frozen in `REFLECTION_AND_RATIONALE_ARCHITECTURE.md`.
 
 ---
 
@@ -1491,7 +1491,7 @@ Reflect 是核心教學循環的一部分，也是 Soft Gate。M4C `reflection-v
 
 【Confirmed】
 
-平台提供：
+平臺提供：
 
 > 計算書輔助 / 基礎資料包
 
@@ -1532,15 +1532,15 @@ Reflect 是核心教學循環的一部分，也是 Soft Gate。M4C `reflection-v
 
 【Confirmed — M6 COMPLETE; Gates 0–5 accepted in automated closure】
 
-M6 的目標是將一次成功 `AnalysisRun` 產生的 authoritative engineering facts 整理成可追溯、可複核、可用於計算書編制的線上基礎資料包。Report 必須綁定明確的 `AnalysisRun`，不可自動選擇 latest、覆蓋歷史結果或依目前 Draft 重算舊結果。
+M6 的目標是將一次成功 `AnalysisRun` 產生的 authoritative engineering facts 整理成可追溯、可複核、可用於計算書編制的線上基礎資料包。Report 必須繫結明確的 `AnalysisRun`，不可自動選擇 latest、覆蓋歷史結果或依目前 Draft 重算舊結果。
 
 學生後續修改 Draft 時，舊 Report 保留為歷史資料並標記 `STALE`；`STALE` 不表示結果錯誤，也不觸發自動刪除、重算或替換。
 
-M6 P0 只提供線上 Report / Calculation Report Data Package。PDF、DOCX、Excel export 延後處理。Reflection 繼續是 Soft Gate，不得成為查看或產生基礎 Report 的必要條件。
+M6 P0 只提供線上 Report / Calculation Report Data Package。PDF、DOCX、Excel export 延後處理。Reflection 繼續是 Soft Gate，不得成為檢視或產生基礎 Report 的必要條件。
 
 M6 P0 不包含 Euler / Stability automatic report block；O-001 仍保持 Open。Report layer 只消費既有 `TRUSS_2D` Solver 與 authoritative postprocess data，不重新組剛度矩陣、不重新求位移、反力、軸力或應力，也不允許 AI 生成設計論證。
 
-詳細的 Report Data Contract、Completeness 狀態、學生與平台責任邊界及 M6 Gates 見 `CALCULATION_REPORT_ASSISTANCE_SPEC.md`。
+詳細的 Report Data Contract、Completeness 狀態、學生與平臺責任邊界及 M6 Gates 見 `CALCULATION_REPORT_ASSISTANCE_SPEC.md`。
 
 First POC V1 automated closure verified M5 COMPLETE and M6 Gates 1–5 COMPLETE on merged `main`. Product Owner manual browser acceptance remains pending; this is not a claim of full user acceptance. Deferred verification and scope exclusions are recorded in `POC_V1_KNOWN_ISSUES.md`.
 
@@ -1978,7 +1978,7 @@ FrameModel
 
 # 41. Decision Status — Open and Resolved
 
-以下保留未决事项与已解决事项的正式状态；已 RESOLVED 的 O-003 / O-006 不再是 Open Decision。历史问题保留其明确的 superseded 标记。
+以下保留未決事項與已解決事項的正式狀態；已 RESOLVED 的 O-003 / O-006 不再是 Open Decision。歷史問題保留其明確的 superseded 標記。
 
 ## O-001 — Euler Effective Length / Buckling-axis Policy
 
@@ -1996,7 +1996,7 @@ Status：
 
 **Status：RESOLVED / Confirmed**
 
-P0 Roller 仅支持被约束的全局 X 或全局 Y 平移轴。PINNED 固定 ux/uy；ROLLER + restrained_axis=X 固定 ux；ROLLER + restrained_axis=Y 固定 uy。P0 不支持任意角度 Roller、normal vector、local support coordinate system 或 constraint transformation。
+P0 Roller 僅支援被約束的全域性 X 或全域性 Y 平移軸。PINNED 固定 ux/uy；ROLLER + restrained_axis=X 固定 ux；ROLLER + restrained_axis=Y 固定 uy。P0 不支援任意角度 Roller、normal vector、local support coordinate system 或 constraint transformation。
 
 ---
 
@@ -2004,7 +2004,7 @@ P0 Roller 仅支持被约束的全局 X 或全局 Y 平移轴。PINNED 固定 ux
 
 **Owner：Product Owner**
 
-【RESOLVED — D-M7-003, 2026-10-17】READ-ONLY HISTORY，详见 22.4；O-004 仍 OPEN，O-006 已由 M8 解决限定范围，见下文。
+【RESOLVED — D-M7-003, 2026-10-17】READ-ONLY HISTORY，詳見 22.4；O-004 仍 OPEN，O-006 已由 M8 解決限定範圍，見下文。
 
 ---
 
@@ -2036,17 +2036,17 @@ P0 Roller 仅支持被约束的全局 X 或全局 Y 平移轴。PINNED 固定 ux
 
 【RESOLVED — APPROVED SCOPE ONLY】
 
-【RESOLVED — APPROVED SCOPE ONLY; Owner acceptance PASS, 2026-10-20 Asia/Shanghai】D-M8-001..004 已完成实施并获 Owner 正式验收：DRAFT CSV，以及 DRAFT/ACTIVE 的 CREATE_USER、JOIN_EXISTING、REACTIVATE、DEACTIVATE 单笔资格操作，沿用 active Developer / exact assigned active global Manager authority。ACTIVE CSV、public signup、join code、Manager assignment/revoke/promotion、admin password reset、global User recovery、Event transition UI/scheduler、automatic Project provisioning 均不属于 resolution scope，继续 fail closed / out of scope。O-004 仍 OPEN。下方原始未决选项仅保留为历史决策背景，不得推翻此后续 scoped resolution；这不代表所有 Event administration 已完成。
+【RESOLVED — APPROVED SCOPE ONLY; Owner acceptance PASS, 2026-10-20 Asia/Shanghai】D-M8-001..004 已完成實施並獲 Owner 正式驗收：DRAFT CSV，以及 DRAFT/ACTIVE 的 CREATE_USER、JOIN_EXISTING、REACTIVATE、DEACTIVATE 單筆資格操作，沿用 active Developer / exact assigned active global Manager authority。ACTIVE CSV、public signup、join code、Manager assignment/revoke/promotion、admin password reset、global User recovery、Event transition UI/scheduler、automatic Project provisioning 均不屬於 resolution scope，繼續 fail closed / out of scope。O-004 仍 OPEN。下方原始未決選項僅保留為歷史決策背景，不得推翻此後續 scoped resolution；這不代表所有 Event administration 已完成。
 
-**Historical / SUPERSEDED — 以下保留 M8 前的未决问题与 fallback，不是当前政策。** 当时 CompetitionEvent.status == ACTIVE 是否允许新增参赛队伍账号尚未确认，原候选为：
+**Historical / SUPERSEDED — 以下保留 M8 前的未決問題與 fallback，不是當前政策。** 當時 CompetitionEvent.status == ACTIVE 是否允許新增參賽隊伍賬號尚未確認，原候選為：
 
-- ACTIVE 后完全禁止 provisioning。
-- ACTIVE 后仅 Developer 可 provisioning。
-- ACTIVE 后 Developer 与 assigned Manager 均可 provisioning。
+- ACTIVE 後完全禁止 provisioning。
+- ACTIVE 後僅 Developer 可 provisioning。
+- ACTIVE 後 Developer 與 assigned Manager 均可 provisioning。
 
-当时服务端采用 temporary fail-closed behavior：拒绝 provisioning 并返回稳定 machine-readable code PROVISIONING_STATUS_POLICY_GAP。此历史 blanket fallback 已被上方 M8 approved scope 取代；ACTIVE CSV 及未批准能力仍不开放。
+當時服務端採用 temporary fail-closed behavior：拒絕 provisioning 並返回穩定 machine-readable code PROVISIONING_STATUS_POLICY_GAP。此歷史 blanket fallback 已被上方 M8 approved scope 取代；ACTIVE CSV 及未批准能力仍不開放。
 
-此历史安全 fallback **不是最终产品政策**。原要求先更新 MASTER_SPEC、ADR 与 tests 再实施；M8 已完成该决策、实施与 Owner 验收，不再是当前未决执行点。
+此歷史安全 fallback **不是最終產品政策**。原要求先更新 MASTER_SPEC、ADR 與 tests 再實施；M8 已完成該決策、實施與 Owner 驗收，不再是當前未決執行點。
 
 ---
 
@@ -2083,7 +2083,7 @@ Prediction may record student choice `ZERO_FORCE`. M1 mechanics `ZERO` remains n
 
 【Confirmed】
 
-本文件已升格為：
+本檔案已升格為：
 
 > `MASTER_SPEC.md v1.0`
 
@@ -2104,7 +2104,7 @@ Prediction may record student choice `ZERO_FORCE`. M1 mechanics `ZERO` remains n
 - Operational / Research purge 邊界一致。
 - Physical / Idealization / Analysis 分層一致。
 - Truss kernel / postprocess / Teaching Layer authority 已釐清。
-- 尚未確認的產品/力學項目仍保留為 Open Decision，不視為 conflict。
+- 尚未確認的產品/力學專案仍保留為 Open Decision，不視為 conflict。
 
 ---
 
@@ -2122,11 +2122,11 @@ Architecture 狀態：
 
 ## 43.4 Scoped Implementation Gates
 
-以下項目只阻擋其直接相關功能，不阻擋其他 P0 模組：
+以下專案只阻擋其直接相關功能，不阻擋其他 P0 模組：
 
 - Euler automatic risk behavior → 等待 `O-001 / MRR-001`
-- Roller UI / Support JSON final shape → 已由 O-002 冻结为 restrained_axis X/Y
-- FINISHED_GRACE final UX permission → `O-003` 已由 D-M7-003 确认 READ-ONLY HISTORY
+- Roller UI / Support JSON final shape → 已由 O-002 凍結為 restrained_axis X/Y
+- FINISHED_GRACE final UX permission → `O-003` 已由 D-M7-003 確認 READ-ONLY HISTORY
 - post-purge User lifecycle → 等待 `O-004`
 - overlap-capable free composite geometry → 等待 `O-005`
 
@@ -2144,7 +2144,7 @@ Codex 不得自行關閉上述 gates。
 4. 不可把 Recommended 當 Confirmed。
 5. 遇到 Spec Conflict 必須停止該部分並回報。
 6. Mechanics 修改必須先有 failing test / benchmark。
-7. 不得為讓測試通過而任意放寬 benchmark tolerance。
+7. 不得為讓測試透過而任意放寬 benchmark tolerance。
 8. 不得把 Teaching behavior 寫入 Solver。
 9. 不得把 Django ORM 寫進 Mechanics Core。
 10. 不得提前實作 Frame mechanics。
@@ -2161,25 +2161,25 @@ P0 至少應做到：
 2. Model Check 能發現主要建模問題。
 3. Solver 能可靠輸出 displacement / reaction / axial force。
 4. 學生能辨識 tension / compression。
-5. 平台能顯示最大位移。
-6. 平台能計算 axial stress。
-7. 平台能計算 theoretical mass。
-8. 平台能進行 Euler buckling screening（待 K policy 完整化）。
+5. 平臺能顯示最大位移。
+6. 平臺能計算 axial stress。
+7. 平臺能計算 theoretical mass。
+8. 平臺能進行 Euler buckling screening（待 K policy 完整化）。
 9. 學生能比較至少兩個設計 revision。
-10. 平台能支援 Predict → Analyze → Explain → Compare → Reflect。
-11. 平台能輸出 calculation report 基礎資料。
+10. 平臺能支援 Predict → Analyze → Explain → Compare → Reflect。
+11. 平臺能輸出 calculation report 基礎資料。
 12. 所有核心 mechanics 有 benchmark gate。
 13. 所有分析可追溯到 ModelRevision + SolverVersion + InputHash。
-14. 權限不可由前端繞過。
+14. 許可權不可由前端繞過。
 15. Event purge 能被驗證且不依賴人工記得。
 16. Purge 後 Research Data 不可還原原始學生 Project。
 17. P0 不被 Future Frame 拖入過度設計。
 
 ---
 
-# 46. 正式文件關係
+# 46. 正式檔案關係
 
-本文件升格後，應成為：
+本檔案升格後，應成為：
 
 ```text
 MASTER_SPEC.md
@@ -2241,13 +2241,13 @@ CODEX_IMPLEMENTATION_PLAN.md
 
 目前專案最高層級方向可總結為：
 
-> **以 Truss-first 的教學路線建立一個面向結構設計競賽初學者的互動式結構力學平台。P0 使用可靠且可獨立 Benchmark 的 2D Linear Elastic Truss Mechanics Core，透過 Physical Model → Idealization → Analysis 分層，配合 Section Designer、模型檢查、Predict/Analyze/Explain/Compare/Reflect、計算書輔助與可追溯研究資料，在不擴張成通用 FEM 軟體的前提下，建立可於 Stage 2 延伸至 Frame 的穩定基礎。**
+> **以 Truss-first 的教學路線建立一個面向結構設計競賽初學者的互動式結構力學平臺。P0 使用可靠且可獨立 Benchmark 的 2D Linear Elastic Truss Mechanics Core，透過 Physical Model → Idealization → Analysis 分層，配合 Section Designer、模型檢查、Predict/Analyze/Explain/Compare/Reflect、計算書輔助與可追溯研究資料，在不擴張成通用 FEM 軟體的前提下，建立可於 Stage 2 延伸至 Frame 的穩定基礎。**
 
-本文件目前為：
+本檔案目前為：
 
 > **`MASTER_SPEC.md v1.12` — CURRENT / APPROVED BASELINE**
 
-後續 Architecture Specs、Implementation Plan、Codex implementation 與測試均必須以本文件為最高層級依據。若需求或 mechanics assumptions 需要改變，應先更新 MASTER_SPEC / Decision Register，再修改 implementation。
+後續 Architecture Specs、Implementation Plan、Codex implementation 與測試均必須以本檔案為最高層級依據。若需求或 mechanics assumptions 需要改變，應先更新 MASTER_SPEC / Decision Register，再修改 implementation。
 
 ---
 
@@ -2255,18 +2255,18 @@ CODEX_IMPLEMENTATION_PLAN.md
 
 【Verified Implementation Record — does not change mechanics policy】
 
-POC V1 已以真实浏览器公开控件完成纵向验收：Login → Events → 空白 Project → Material / Rectangle Section → 精确节点与第一根构件 → Connection / Support / Load → Save / Reload → Model Check → Prediction → Analyze → Result → Compare → Explain → explicit AnalysisRun Report → student Reasoning → Reflection → 第二次 Run → 历史 Run 切换。
+POC V1 已以真實瀏覽器公開控制元件完成縱向驗收：Login → Events → 空白 Project → Material / Rectangle Section → 精確節點與第一根構件 → Connection / Support / Load → Save / Reload → Model Check → Prediction → Analyze → Result → Compare → Explain → explicit AnalysisRun Report → student Reasoning → Reflection → 第二次 Run → 歷史 Run 切換。
 
-实现与验证确认：
+實現與驗證確認：
 
-- Workspace 明示当前账号、赛事、项目所有者与可编辑/只读原因；
-- 空白项目不再依赖已有构件复制 Material / Section；
-- CAD 可见控件覆盖 SNAP、ORTHO、Fit 与绝对/相对/极坐标输入；
-- Result / Compare / Explain / Report / Reasoning / Reflection 全部绑定明确 `analysis_run_id`，不使用隐式 latest；
-- 历史 Run 保持不可变，当前草稿变化只产生 stale 呈现；
-- 1024×900 桌面布局、初学者错误层级与报告表格溢出均有浏览器回归。
+- Workspace 明示當前賬號、賽事、專案所有者與可編輯/只讀原因；
+- 空白專案不再依賴已有構件複製 Material / Section；
+- CAD 可見控制元件覆蓋 SNAP、ORTHO、Fit 與絕對/相對/極座標輸入；
+- Result / Compare / Explain / Report / Reasoning / Reflection 全部繫結明確 `analysis_run_id`，不使用隱式 latest；
+- 歷史 Run 保持不可變，當前草稿變化只產生 stale 呈現；
+- 1024×900 桌面佈局、初學者錯誤層級與報告表格溢位均有瀏覽器迴歸。
 
-【历史记录 — 2026-09-21】本次 reconciliation 当时不关闭 O-001、O-003、O-004、O-005、O-006 或 T-M6-001/002/003；O-003 / O-006 后续状态以上方 post-M8 同步与 §41 为准。本记录不增加 Euler 自动判断、复合截面重叠编辑、任意角 Roller、导出或 AI 力学权威。
+【歷史記錄 — 2026-09-21】本次 reconciliation 當時不關閉 O-001、O-003、O-004、O-005、O-006 或 T-M6-001/002/003；O-003 / O-006 後續狀態以上方 post-M8 同步與 §41 為準。本記錄不增加 Euler 自動判斷、複合截面重疊編輯、任意角 Roller、匯出或 AI 力學權威。
 
 ---
 
@@ -2274,20 +2274,20 @@ POC V1 已以真实浏览器公开控件完成纵向验收：Login → Events �
 
 【Verified Frontend Reconciliation Record — does not change mechanics policy】
 
-状态：**POC V1 FRONTEND CONTRACT COMPLETE — MANUAL PRODUCT ACCEPTANCE PENDING**。
+狀態：**POC V1 FRONTEND CONTRACT COMPLETE — MANUAL PRODUCT ACCEPTANCE PENDING**。
 
-本次闭合补齐 transient 构件预览与 SNAP 标记、未连接交叉警告、统一 Esc 取消、稳定学生标签、MIXED 分段证据、Canvas 到既有 Result / Compare / Explain 项目的焦点联动、由持久化事实投影的学习流程，以及键盘平移、缩放、Fit 与状态语义。公开控件学生旅程与 1024×768、1280×800、1440×900 视窗均完成自动化或人工视觉核验。
+本次閉合補齊 transient 構件預覽與 SNAP 標記、未連線交叉警告、統一 Esc 取消、穩定學生標籤、MIXED 分段證據、Canvas 到既有 Result / Compare / Explain 專案的焦點聯動、由持久化事實投影的學習流程，以及鍵盤平移、縮放、Fit 與狀態語義。公開控制元件學生旅程與 1024×768、1280×800、1440×900 視窗均完成自動化或人工視覺核驗。
 
 # 51. UX V2 Student-first Interface Implementation Record（2026-09-24）
 
-状态：**UX V2 IMPLEMENTED — MANUAL PRODUCT ACCEPTANCE PENDING**。基于已实现 Material/Section/Section Designer 的 `a81fd85`，将学生入口与工作区整理为「建模 → 检查 → 预测（可选）→ 分析 → 理解 → 总结」六阶段；优先显示 Canvas、当前任务、学生结论与下一步，专业数值与 provenance 逐级展开。总结中的计算依据、学生自主设计说明与可选反思绑定显式 AnalysisRun；切换历史分析时同步隔离。
+狀態：**UX V2 IMPLEMENTED — MANUAL PRODUCT ACCEPTANCE PENDING**。基於已實現 Material/Section/Section Designer 的 `a81fd85`，將學生入口與工作區整理為「建模 → 檢查 → 預測（可選）→ 分析 → 理解 → 總結」六階段；優先顯示 Canvas、當前任務、學生結論與下一步，專業數值與 provenance 逐級展開。總結中的計算依據、學生自主設計說明與可選反思繫結顯式 AnalysisRun；切換歷史分析時同步隔離。
 
-此记录是 presentation、interaction、information architecture 与 workflow projection 的实现状态，不变更 Truss mechanics、Solver、理想化、postprocess、授权、purge、报告数据契约或任何 Open Decision。自动化浏览器验收不能替代 Product Owner 的真实设备产品验收。
+此記錄是 presentation、interaction、information architecture 與 workflow projection 的實現狀態，不變更 Truss mechanics、Solver、理想化、postprocess、授權、purge、報告資料契約或任何 Open Decision。自動化瀏覽器驗收不能替代 Product Owner 的真實裝置產品驗收。
 
 - P1 remaining：**0**
 - P2 remaining：**0**
 - Critical / Important automated findings：**0 / 0**
-- Mechanics formulas、solver、idealization、postprocess 与 result schema：**unchanged**
-- Euler automatic product success criterion：`SPEC_CONFLICT`，受 O-001 阻塞；O-001 保持 open，未推断 K、未选择控制轴、未增加风险等级或相关教学结论。
+- Mechanics formulas、solver、idealization、postprocess 與 result schema：**unchanged**
+- Euler automatic product success criterion：`SPEC_CONFLICT`，受 O-001 阻塞；O-001 保持 open，未推斷 K、未選擇控制軸、未增加風險等級或相關教學結論。
 
-此记录只表示前端产品契约与自动化验收闭合；真实设备上的 Product Owner 人工验收仍待完成。
+此記錄只表示前端產品契約與自動化驗收閉合；真實裝置上的 Product Owner 人工驗收仍待完成。

@@ -53,7 +53,7 @@ def supplied_case(case):
     elif case=='E':p['nodes'][1]['displacement']={'ux_mm':1e-12,'uy_mm':0};p['reactions'][0]['rx_N']=1.42109e-14
     elif case=='F':p['nodes'][1]['displacement']={'ux_mm':5000,'uy_mm':0}
     elif case=='G':
-        p['nodes'].insert(1,{'analysis_node_id':'node:mid','source_ref':{'kind':'NODE','identity':'mid','endpoint':None},'x_mm':400,'y_mm':0,'displacement':{'ux_mm':.2,'uy_mm':-.3},'support_ids':[],'load_ids':[]});p['label_source']['nodes'].append({'id':'mid','label':'中间节点'})
+        p['nodes'].insert(1,{'analysis_node_id':'node:mid','source_ref':{'kind':'NODE','identity':'mid','endpoint':None},'x_mm':400,'y_mm':0,'displacement':{'ux_mm':.2,'uy_mm':-.3},'support_ids':[],'load_ids':[]});p['label_source']['nodes'].append({'id':'mid','label':'中間節點'})
         p['segments']=[dict(p['segments'][0],end_analysis_node_id='node:mid'),dict(p['segments'][0],analysis_segment_id='m1:2',start_analysis_node_id='node:mid',axial_force_N=-50)];p['label_source']['analysis_member_mapping']['m1']=['m1:1','m1:2']
     t=teaching_fixture(p,maximum=1e-12 if case=='E' else 5000 if case=='F' else 1)
     if case=='G':t['members'][0]['actualState']='MIXED';t['members'][0]['segments'][1]['teaching_state']='COMPRESSION'
@@ -95,8 +95,8 @@ def inspect(page):
 @pytest.mark.parametrize('case',list('BCDEFG'))
 def test_supplied_fact_visual_matrix(av01_page,case,width,height):
     page=av01_page;page.set_viewport_size({'width':width,'height':height});p,t=supplied_case(case);mount(page,p,t)
-    page.locator('[data-case-origin]').evaluate('(el,text)=>el.textContent=text',f'案例 {case} · 受控保存事实，非自然 Solver 输出')
-    page.locator('[data-av01-layer=deformation]').check();page.get_by_role('button',name='适合视窗',exact=True).click()
+    page.locator('[data-case-origin]').evaluate('(el,text)=>el.textContent=text',f'案例 {case} · 受控儲存事實，非自然 Solver 輸出')
+    page.locator('[data-av01-layer=deformation]').check();page.get_by_role('button',name='適合視窗',exact=True).click()
     choose_evidence(page,'ANALYSIS_SEGMENT',p['segments'][0]['analysis_segment_id'])
     capture(page,case,'controlled saved-fact component; not public Solver result',nodes=len(p['nodes']),segments=len(p['segments']))
     inspect(page)
@@ -108,11 +108,11 @@ def test_supplied_fact_visual_matrix(av01_page,case,width,height):
     if case=='F':assert page.locator('[data-av01-scale]').get_attribute('data-alpha')=='1'
     if case=='G':assert page.locator('[data-av01-sibling]').count()==2
     before=page.locator('[data-av01-original-segment]').first.get_attribute('x1');started=time.perf_counter()
-    page.get_by_role('button',name='放大',exact=True).click();page.get_by_role('button',name='缩小',exact=True).click()
+    page.get_by_role('button',name='放大',exact=True).click();page.get_by_role('button',name='縮小',exact=True).click()
     box=page.locator('[data-av01-canvas]').bounding_box();x=box['x']+box['width']*.4;y=box['y']+box['height']*.4
     page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+25,y+15);page.mouse.up()
     assert page.locator('[data-av01-original-segment]').first.get_attribute('x1')!=before
-    page.get_by_role('button',name='适合视窗',exact=True).click();inspect(page)
+    page.get_by_role('button',name='適合視窗',exact=True).click();inspect(page)
     capture(page,case,'controlled saved-fact component; not public Solver result',nodes=len(p['nodes']),segments=len(p['segments']),zoom_pan_fit_seconds=round(time.perf_counter()-started,3))
 
 
@@ -120,7 +120,7 @@ def test_supplied_fact_visual_matrix(av01_page,case,width,height):
 @pytest.mark.parametrize('width,height',SIZES)
 def test_genuine_public_triangle_visual_matrix(public_page,width,height):
     page,_,_=public_page;page.set_viewport_size({'width':width,'height':height});draw_triangle(page);run=analyze(page);ready_plot(page)
-    page.locator('[data-av01-layer=deformation]').check();page.get_by_role('button',name='适合视窗',exact=True).click()
+    page.locator('[data-av01-layer=deformation]').check();page.get_by_role('button',name='適合視窗',exact=True).click()
     choose_evidence(page,'ANALYSIS_SEGMENT','member-1:1');capture(page,'A','genuine public UI Save/Reload/Check/Analyze',run=run);inspect(page)
     from analysis.models import AnalysisRun
     saved=db_read(lambda:AnalysisRun.objects.get(pk=run));before=db_read(lambda:frozen_artifacts(saved))
@@ -137,10 +137,10 @@ def test_genuine_public_triangle_visual_matrix(public_page,width,height):
 @pytest.mark.parametrize('width,height',SIZES)
 def test_historical_visual_matrix(active_m9_run,workspace_page,width,height):
     owner,project,run=active_m9_run;before=frozen_artifacts(run);page=workspace_page(user=owner,project=project);page.set_viewport_size({'width':width,'height':height})
-    page.locator('[data-draft-object-kind="PHYSICAL_MEMBER"]').first.click();page.locator('[data-property-label]').fill('仅当前草稿，不能进入历史结果');page.locator('[data-property-label]').press('Tab')
-    select_public(page,run.pk);ready_plot(page);page.locator('[data-av01-layer=deformation]').check();page.get_by_role('button',name='适合视窗',exact=True).click()
+    page.locator('[data-draft-object-kind="PHYSICAL_MEMBER"]').first.click();page.locator('[data-property-label]').fill('僅當前草稿，不能進入歷史結果');page.locator('[data-property-label]').press('Tab')
+    select_public(page,run.pk);ready_plot(page);page.locator('[data-av01-layer=deformation]').check();page.get_by_role('button',name='適合視窗',exact=True).click()
     choose_evidence(page,'ANALYSIS_SEGMENT',run.solver_input_json['members'][0]['id']);capture(page,'H','genuine saved Run with changed unsaved current Draft',run=run.pk);inspect(page)
-    assert '仅当前草稿' not in page.locator('[data-av01-root]').inner_text();assert db_read(lambda:frozen_artifacts(run))==before
+    assert '僅當前草稿' not in page.locator('[data-av01-root]').inner_text();assert db_read(lambda:frozen_artifacts(run))==before
 
 
 @pytest.mark.django_db(transaction=True)
@@ -155,7 +155,7 @@ def test_visualization_keyboard_and_role_matrix(active_m9_run,workspace_page,wid
         viewer=User.objects.create_user('matrix-'+role.lower(),role=role)
         if role=='MANAGER':EventMembership.objects.create(user=viewer,event=project.event,membership_type=EventMembership.Type.MANAGER)
     page=workspace_page(user=viewer,project=project);page.set_viewport_size({'width':width,'height':height});select_public(page,run.pk);ready_plot(page)
-    page.locator('[data-av01-layer=deformation]').check();page.get_by_role('button',name='适合视窗',exact=True).click()
+    page.locator('[data-av01-layer=deformation]').check();page.get_by_role('button',name='適合視窗',exact=True).click()
     details=page.locator('[data-av01-object-list]');details.locator('summary').click() if not details.get_attribute('open') else None
     button=details.locator('button').first;button.focus();page.keyboard.press('Enter');expect(button).to_be_focused();expect(button).to_have_attribute('aria-pressed','true')
     capture(page,'J' if role=='GRACE' else 'I-'+role,'genuine saved Run; readonly role',role=role,run=run.pk);inspect(page)
@@ -175,8 +175,8 @@ def test_purged_visual_matrix(active_m9_run,workspace_page,width,height):
 @pytest.mark.parametrize('width,height',SIZES)
 def test_hidden_then_visible_canvas_refits_without_fact_change(active_m9_run,workspace_page,width,height):
     owner,project,run=active_m9_run;before=frozen_artifacts(run);page=workspace_page(user=owner,project=project);page.set_viewport_size({'width':width,'height':height});select_public(page,run.pk);ready_plot(page)
-    page.get_by_role('tab',name='技术数据',exact=True).click();page.set_viewport_size({'width':width-80,'height':height-40});page.get_by_role('tab',name='结论',exact=True).click();ready_plot(page)
-    page.set_viewport_size({'width':width,'height':height});page.get_by_role('button',name='适合视窗',exact=True).click()
+    page.get_by_role('tab',name='技術資料',exact=True).click();page.set_viewport_size({'width':width-80,'height':height-40});page.get_by_role('tab',name='結論',exact=True).click();ready_plot(page)
+    page.set_viewport_size({'width':width,'height':height});page.get_by_role('button',name='適合視窗',exact=True).click()
     assert db_read(lambda:frozen_artifacts(run))==before
 
 
@@ -208,7 +208,7 @@ def test_display_guidance_is_progressively_disclosed_without_losing_facts(av01_p
     assert page.locator('[data-av01-values]').get_attribute('open') is None
     expect(page.locator('[data-av01-display-summary]')).to_contain_text('力 N')
     details.locator('summary').click();expect(page.locator('[data-av01-legend]')).to_be_visible()
-    choose_evidence(page,'SUPPORT','s1');expect(page.locator('[data-av01-evidence]')).to_contain_text('极小非零值')
+    choose_evidence(page,'SUPPORT','s1');expect(page.locator('[data-av01-evidence]')).to_contain_text('極小非零值')
     page.locator('[data-av01-evidence] [data-av01-exact] summary').click()
     exact=page.locator('[data-av01-evidence] [data-av01-exact] [data-av01-field=Rx] [data-av01-value]').inner_text()
     assert float(exact.split()[0])==p['reactions'][0]['rx_N']

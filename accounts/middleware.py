@@ -2,7 +2,7 @@ from django.shortcuts import redirect
 
 
 class ForcedPasswordChangeMiddleware:
-    """服务端限制强制改密用户，避免直接输入业务 URL 绕过安全状态。"""
+    """服務端限制強制改密使用者，避免直接輸入業務 URL 繞過安全狀態。"""
     allowed_prefixes=('/accounts/password-change/','/accounts/logout/','/accounts/login/','/static/')
 
     def __init__(self,get_response):

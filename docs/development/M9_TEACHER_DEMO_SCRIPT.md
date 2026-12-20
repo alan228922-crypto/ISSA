@@ -1,78 +1,78 @@
-# M9 教师评审示范稿（约 8–12 分钟）
+# M9 教師評審示範稿（約 8–12 分鐘）
 
-## 使用方式与材料边界
+## 使用方式與材料邊界
 
-目标不是功能展示。请老师判断：大一至大二初学者能否从结果找到依据，自己解释，再提出下一次观察。
+目標不是功能展示。請老師判斷：大一至大二初學者能否從結果找到依據，自己解釋，再提出下一次觀察。
 
-本次准备的是**既有证据包**，没有启动现场平台，也没有执行本轮现场演示。A 用真实公开分析画面；B、E 用既有真实公开操作记录讲解；C、D 用受控教学画面。需要真实点击才能判断时，记录 UNCERTAIN，不能宣称已现场验证。
+本次準備的是**既有證據包**，沒有啟動現場平臺，也沒有執行本輪現場演示。A 用真實公開分析畫面；B、E 用既有真實公開操作記錄講解；C、D 用受控教學畫面。需要真實點選才能判斷時，記錄 UNCERTAIN，不能宣稱已現場驗證。
 
-讲者打开[教师简报](M9_TEACHER_REVIEW_BRIEF.md)与[空白评审表](M9_TEACHER_REVIEW_FORM.md)。截图只保存在本地 ignored evidence；移动资料包时须连同截图目录复制，不能只发 Markdown 后假定图片仍可打开。
+講者開啟[教師簡報](M9_TEACHER_REVIEW_BRIEF.md)與[空白評審表](M9_TEACHER_REVIEW_FORM.md)。截圖只儲存在本地 ignored evidence；行動資料包時須連同截圖目錄複製，不能只發 Markdown 後假定圖片仍可開啟。
 
-## 10–12 分钟讲解顺序
+## 10–12 分鐘講解順序
 
-| 时间 | 讲者操作／讲法 | 请老师观察 |
+| 時間 | 講者操作／講法 | 請老師觀察 |
 | --- | --- | --- |
-| 0:00–1:00 | “不是教学生马上选最佳设计，而是让他知道自己在依据什么解释。”说明对象尚未学完力学。 | 五个核心问题是否适合作为最低活动。 |
-| 1:00–3:00 | A：讲解学生先预测受拉／受压、最大位移位置与自己的传力假设。打开[预测对比](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/m9-1280-预测对比.png)。此图是分析后的对照，不冒充预测输入画面。顺带说明 B：可以不预测。 | “一致／不同”会不会像对错判分？[不确定示例](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/focused-unsure.png)是否合理？ |
-| 3:00–5:00 | A：打开[结论](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/m9-1280-结论.png)。请老师指出一根受拉构件、一根受压构件及最大位移位置。说明这是已通过正常分析的记录，不在此重跑分析。 | 是否能先看懂发生了什么，而不先读大量数值。 |
-| 5:00–7:00 | 打开[为什么](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/m9-1280-为什么.png)、[证据](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/m9-1280-evidence.png)、[展开的专业数据](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/m9-1280-level3.png)。用 E 解释“回看旧分析不能跟着新模型改变”。 | 能否指出构件、节点、分析段、数值？三层顺序及信息量如何？ |
-| 7:00–8:00 | C、D：明确说“以下是受控教学案例，不是刚才三角形自然算出的结果”。展示[不同分析段](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/focused-mixed-all-segments.png)和[位移并列](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/focused-tied-candidates.png)。 | 不强迫单一受力状态，不强迫唯一最大位置。 |
-| 8:00–10:00 | 打开[反思](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/m9-1280-reflection.png)。说明文字是模拟操作者主动输入，不是平台生成。让老师判断三问能否让学生自己解释及提出下一次观察。 | 不代答、不评分、不告诉学生怎么改。 |
-| 10:00–12:00 | 只问文末三个问题，记录原话及表单选择。若时间只有 8 分钟，缩短讲解，不删去证据来源说明；详细意见会后填写。 | 不把看完演示当作通过。 |
+| 0:00–1:00 | “不是教學生馬上選最佳設計，而是讓他知道自己在依據什麼解釋。”說明物件尚未學完力學。 | 五個核心問題是否適合作為最低活動。 |
+| 1:00–3:00 | A：講解學生先預測受拉／受壓、最大位移位置與自己的傳力假設。開啟[預測對比](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/m9-1280-預測對比.png)。此圖是分析後的對照，不冒充預測輸入畫面。順帶說明 B：可以不預測。 | “一致／不同”會不會像對錯判分？[不確定示例](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/focused-unsure.png)是否合理？ |
+| 3:00–5:00 | A：開啟[結論](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/m9-1280-結論.png)。請老師指出一根受拉構件、一根受壓構件及最大位移位置。說明這是已透過正常分析的記錄，不在此重跑分析。 | 是否能先看懂發生了什麼，而不先讀大量數值。 |
+| 5:00–7:00 | 開啟[為什麼](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/m9-1280-為什麼.png)、[證據](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/m9-1280-evidence.png)、[展開的專業資料](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/m9-1280-level3.png)。用 E 解釋“回看舊分析不能跟著新模型改變”。 | 能否指出構件、節點、分析段、數值？三層順序及資訊量如何？ |
+| 7:00–8:00 | C、D：明確說“以下是受控教學案例，不是剛才三角形自然算出的結果”。展示[不同分析段](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/focused-mixed-all-segments.png)和[位移並列](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/focused-tied-candidates.png)。 | 不強迫單一受力狀態，不強迫唯一最大位置。 |
+| 8:00–10:00 | 開啟[反思](../../.superpowers/sdd/2026-10-21-m9-results-teaching-loop/screenshots/m9-1280-reflection.png)。說明文字是模擬操作者主動輸入，不是平臺生成。讓老師判斷三問能否讓學生自己解釋及提出下一次觀察。 | 不代答、不評分、不告訴學生怎麼改。 |
+| 10:00–12:00 | 只問文末三個問題，記錄原話及表單選擇。若時間只有 8 分鐘，縮短講解，不刪去證據來源說明；詳細意見會後填寫。 | 不把看完演示當作透過。 |
 
-## 五个最小案例卡
+## 五個最小案例卡
 
 ### CASE A — Normal Prediction
 
-**来源：PUBLIC REAL ANALYZE。** 同一真实公开操作流程：填写预测 → 正常分析 → 结论 → MATCH／MISMATCH → 三层说明 → 主动填写、保存并完成反思。均为 synthetic 数据，不是真实学生学习成效证明。
+**來源：PUBLIC REAL ANALYZE。** 同一真實公開操作流程：填寫預測 → 正常分析 → 結論 → MATCH／MISMATCH → 三層說明 → 主動填寫、儲存並完成反思。均為 synthetic 資料，不是真實學生學習成效證明。
 
-材料：上表六张 `m9-1280-*` 图。底杆为受拉、斜杆为受压；原预测选受拉，因此有一致与不同。请老师找依据，不问学生“答对几题”。截图是已有记录，本轮没有再次执行 Analyze。
+材料：上表六張 `m9-1280-*` 圖。底杆為受拉、斜杆為受壓；原預測選受拉，因此有一致與不同。請老師找依據，不問學生“答對幾題”。截圖是已有記錄，本輪沒有再次執行 Analyze。
 
 ### CASE B — No Prediction
 
-**来源：既有 PUBLIC REAL ANALYZE 操作记录；无独立截图。** 实际已执行过：同样正常建模、保存、检查；跳过预测后分析，查看实际结果与说明，再主动填写并完成反思。对比面板说明没有预测，不产生虚构对照。
+**來源：既有 PUBLIC REAL ANALYZE 操作記錄；無獨立截圖。** 實際已執行過：同樣正常建模、儲存、檢查；跳過預測後分析，檢視實際結果與說明，再主動填寫並完成反思。對比面板說明沒有預測，不產生虛構對照。
 
-讲解句：“没有先猜，也能从实际结果开始学习；只是不能回头把结果当成自己的预测。”不拿 A 的有预测对照图假装 B。若老师需亲眼看无预测界面，记为待补展示，不勾选现场已操作。
+講解句：“沒有先猜，也能從實際結果開始學習；只是不能回頭把結果當成自己的預測。”不拿 A 的有預測對照圖假裝 B。若老師需親眼看無預測介面，記為待補展示，不勾選現場已操作。
 
 ### CASE C — MIXED member
 
-**来源：CONTROLLED SUPPLIED-FACT CASE。** 使用 `focused-mixed-all-segments.png`。同一实际构件包含两个分析段：一个为受拉、轴力 12.5 N；另一个为受压、轴力 −400.25 N。
+**來源：CONTROLLED SUPPLIED-FACT CASE。** 使用 `focused-mixed-all-segments.png`。同一實際構件包含兩個分析段：一個為受拉、軸力 12.5 N；另一個為受壓、軸力 −400.25 N。
 
-讲解句：“不能因为第二段数值绝对值较大，就说整根构件只有受压一种状态。”这是人为准备的已给定事实，用于检查教学表达，不是 A 三角形的真实求解结果；不新增安全或强度判断。
+講解句：“不能因為第二段數值絕對值較大，就說整根構件只有受壓一種狀態。”這是人為準備的已給定事實，用於檢查教學表達，不是 A 三角形的真實求解結果；不新增安全或強度判斷。
 
 ### CASE D — displacement ties
 
-**来源：CONTROLLED SUPPLIED-FACT CASE。** 使用 `focused-tied-candidates.png`。给定最大位移为 0.5 mm，节点 N2、N3 都在候选集合中；两者同样合法，不指定第一名。
+**來源：CONTROLLED SUPPLIED-FACT CASE。** 使用 `focused-tied-candidates.png`。給定最大位移為 0.5 mm，節點 N2、N3 都在候選集合中；兩者同樣合法，不指定第一名。
 
-另有现存受控验证记录：最大值为 0 mm 时仍保留全部合法并列候选；缺漏数据则显示不可用，而不是补成 0。本包没有独立的 0 mm 图，**不能把 0.5 mm 图改称零值画面**。请老师判断零值并列是否需要另补教学说明或画面。
+另有現存受控驗證記錄：最大值為 0 mm 時仍保留全部合法並列候選；缺漏資料則顯示不可用，而不是補成 0。本包沒有獨立的 0 mm 圖，**不能把 0.5 mm 圖改稱零值畫面**。請老師判斷零值並列是否需要另補教學說明或畫面。
 
 ### CASE E — Historical Run
 
-**来源：既有真实公开操作记录；无独立 A／B 对照截图。** 分析 A 后保存其反思；修改当前构件描述、荷载、材料，产生分析 B 及不同反思；再回看 A。A 的构件名称、数值、预测、反思仍属于 A，不使用 B 的新描述或数值。
+**來源：既有真實公開操作記錄；無獨立 A／B 對照截圖。** 分析 A 後儲存其反思；修改當前構件描述、荷載、材料，產生分析 B 及不同反思；再回看 A。A 的構件名稱、數值、預測、反思仍屬於 A，不使用 B 的新描述或數值。
 
-讲解句：“旧分析像当时的实验记录。修改今天的模型，不应改写昨天的记录。”不向教师讲软件架构。A 的普通截图不是这次历史切换的截图，不混用两次记录。需要直观看到 A／B 切换时，记录待补展示。
+講解句：“舊分析像當時的實驗記錄。修改今天的模型，不應改寫昨天的記錄。”不向教師講軟體架構。A 的普通截圖不是這次歷史切換的截圖，不混用兩次記錄。需要直觀看到 A／B 切換時，記錄待補展示。
 
-## 最后只问这三个问题
+## 最後只問這三個問題
 
-A. 这样的顺序对刚学力学的学生是否容易理解？
+A. 這樣的順序對剛學力學的學生是否容易理解？
 
-B. 哪一层信息太多或太少？
+B. 哪一層資訊太多或太少？
 
-C. 有没有任何一句话在力学上可能误导学生？
+C. 有沒有任何一句話在力學上可能誤導學生？
 
-记录教师原话。涉及安全、屈曲、最佳设计、真实唯一传力路径、分类规则等新增力学判断，标记 **MECHANICS DECISION REQUIRED**，不现场修改。
+記錄教師原話。涉及安全、屈曲、最佳設計、真實唯一傳力路徑、分類規則等新增力學判斷，標記 **MECHANICS DECISION REQUIRED**，不現場修改。
 
-## 讲者内部核对（无需向老师讲解）
+## 講者內部核對（無需向老師講解）
 
-实现来源固定为 `feat/results-teaching-loop-m9@3eeb50efcabf6ff8385313275f6562e005f59da2`。本轮只准备文档；不创建 runtime、DB、账号、假分析记录或新增截图。
+實現來源固定為 `feat/results-teaching-loop-m9@3eeb50efcabf6ff8385313275f6562e005f59da2`。本輪只准備檔案；不建立 runtime、DB、賬號、假分析記錄或新增截圖。
 
-现有证据定位：
+現有證據定位：
 
-- A、B：`tests/browser/test_m9_public_teaching_loop.py` 中正常预测与无预测两个真实公开旅程。
+- A、B：`tests/browser/test_m9_public_teaching_loop.py` 中正常預測與無預測兩個真實公開旅程。
 - C：`test_mixed_retains_every_segment_fact`；D：`test_ties_display_all_candidates_without_winner`、`test_zero_ties_and_missing_displacement_are_distinct`。
 - E：`test_historical_run_a_survives_b_and_changed_draft`。
-- 既有结果：见 [M9 实作证据](M9_IMPLEMENTATION_EVIDENCE.md)，本轮不重跑测试、不将旧结果称为新执行结果。
+- 既有結果：見 [M9 實作證據](M9_IMPLEMENTATION_EVIDENCE.md)，本輪不重跑測試、不將舊結果稱為新執行結果。
 
-内部须保留的限制：R3 为反思已提交保存、切换分析时提示语过于肯定的 minor，不是跨分析写入缺陷；既有动态输入框可能遮挡画布点击，不属于 M9；曾出现 Analyze HTTP 500，**ROOT CAUSE NOT PROVEN**，后续完整回归通过，但不得称 fixed。
+內部須保留的限制：R3 為反思已提交儲存、切換分析時提示語過於肯定的 minor，不是跨分析寫入缺陷；既有動態輸入框可能遮擋畫布點選，不屬於 M9；曾出現 Analyze HTTP 500，**ROOT CAUSE NOT PROVEN**，後續完整迴歸透過，但不得稱 fixed。
 
-如改为真正现场操作，须使用本轮允许的全新独立临时 DB、唯一 `.localhost` 主机名及正常 cookie 设置，不能使用旧 DB；不修改代码、测试或 migration。没有真实运行，就不填写 URL／PID／账号或 smoke PASS。此脚本的准备不等于教师评审已完成。
+如改為真正現場操作，須使用本輪允許的全新獨立臨時 DB、唯一 `.localhost` 主機名及正常 cookie 設定，不能使用舊 DB；不修改程式碼、測試或 migration。沒有真實執行，就不填寫 URL／PID／賬號或 smoke PASS。此指令碼的準備不等於教師評審已完成。

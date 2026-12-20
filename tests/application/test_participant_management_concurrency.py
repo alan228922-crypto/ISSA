@@ -19,7 +19,7 @@ def concurrent_context():
     if connection.vendor != 'sqlite' or 'mode=memory' in str(connection.settings_dict['NAME']) or str(connection.settings_dict['NAME']) == ':memory:':
         pytest.skip('dedicated file-SQLite run required')
     now = timezone.now()
-    event = CompetitionEvent.objects.create(name='并发', event_code='CONCURRENT', competition_date=now.date(),
+    event = CompetitionEvent.objects.create(name='併發', event_code='CONCURRENT', competition_date=now.date(),
                                             starts_at=now, ends_at=now + timedelta(days=1), status='ACTIVE')
     manager = User.objects.create_user('manager', role='MANAGER')
     EventMembership.objects.create(user=manager, event=event, membership_type='MANAGER')
@@ -205,7 +205,7 @@ def test_lost_success_response_retries_same_receipt(concurrent_context):
                                                  fields={'username': target.username, 'same_team_verified': True})
     def submit():
         return service.confirm_participant_change(actor=manager, event_id=event.pk, operation='JOIN_EXISTING', preview_ref=preview['preview_ref'])
-    original = submit()  # 提交已完成，模拟响应丢失后再次请求。
+    original = submit()  # 提交已完成，模擬響應丟失後再次請求。
     assert submit() == original and BulkImportBatch.objects.count() == 1
 
 

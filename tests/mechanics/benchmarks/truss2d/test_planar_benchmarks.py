@@ -1,4 +1,4 @@
-"""B/T02、B/T03 与 B/T04：节点平衡、伸长相容和解析闭式参考。"""
+"""B/T02、B/T03 與 B/T04：節點平衡、伸長相容和解析閉式參考。"""
 from dataclasses import replace
 from math import sqrt
 import pytest
@@ -67,7 +67,7 @@ def indeterminate_three_bar():
 
 
 def test_indeterminate_three_bar_analytical_reference():
-    """B/T04：由对称性、相容条件和杆件刚度推导的三杆超静定桁架。"""
+    """B/T04：由對稱性、相容條件和杆件剛度推導的三杆超靜定桁架。"""
     from mechanics.truss2d.solver import Truss2DSolver
     load_N=10_000.0
     h_mm=1_000.0

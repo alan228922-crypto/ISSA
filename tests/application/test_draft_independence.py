@@ -63,7 +63,7 @@ def test_material_and_section_delete_preserve_member_and_strip(context):
     from modeling.services import save_physical_draft
 
     owner, project, material, section = context
-    strip = Strip.objects.create(owner_user=owner, material=material, name="竹条", width_mm=1, thickness_mm=2)
+    strip = Strip.objects.create(owner_user=owner, material=material, name="竹條", width_mm=1, thickness_mm=2)
     save_physical_draft(actor=owner, project=project, payload=valid_payload(material, section))
     material.delete()
     section.delete()
@@ -189,13 +189,13 @@ def test_shared_material_delete_updates_each_affected_project_once_and_audits(co
     from projects.models import Project
 
     owner, project, material, section = context
-    second = Project.objects.create(event=project.event, owner_user=owner, name="第二项目", draft_schema_version="physical-draft-v1")
+    second = Project.objects.create(event=project.event, owner_user=owner, name="第二專案", draft_schema_version="physical-draft-v1")
     for current in (project, second):
         payload = valid_payload(material, section)
         if current == project:
             payload["physical_members"].append({**payload["physical_members"][0], "client_key": "m2"})
         save_physical_draft(actor=owner, project=current, payload=payload)
-    strip = Strip.objects.create(owner_user=owner, material=material, name="条材", width_mm=1, thickness_mm=2)
+    strip = Strip.objects.create(owner_user=owner, material=material, name="條材", width_mm=1, thickness_mm=2)
     receipt = delete_resource(actor=owner, resource=material)
 
     assert not Material.objects.filter(pk=material.pk).exists()

@@ -5,14 +5,14 @@ from math import hypot, isfinite
 from idealization.truss2d import IdealizationError, idealize
 
 
-# 閱讀提示：這個檔案把學生的預測和已保存的分析結果放在一起比較，不修改原始結果。
+# 閱讀提示：這個檔案把學生的預測和已儲存的分析結果放在一起比較，不修改原始結果。
 
 # ============================================================
 # 這裡的資料流程是：Prediction payload + 成功的 AnalysisRun
 # → 檢查兩者是否屬於同一個 Project 和模型版本
 # → 把分析構件軸力回映到 PhysicalMember
 # → 產生受拉／受壓、最大位移和傳力路徑的比較資料。
-# 比較結果是暫時整理出的教學資料，不會改寫原本保存的 Solver result。
+# 比較結果是暫時整理出的教學資料，不會改寫原本儲存的 Solver result。
 # ============================================================
 
 

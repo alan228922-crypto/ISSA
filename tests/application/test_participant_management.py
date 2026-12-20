@@ -13,7 +13,7 @@ from tests.application.test_physical_draft import context as physical_context
 @pytest.fixture
 def management_context(db):
     now = timezone.now()
-    event = CompetitionEvent.objects.create(name='进行中', event_code='SINGLE', competition_date=now.date(),
+    event = CompetitionEvent.objects.create(name='進行中', event_code='SINGLE', competition_date=now.date(),
                                             starts_at=now, ends_at=now + timedelta(days=1), status='ACTIVE')
     actor = User.objects.create_user('manager', role='MANAGER')
     EventMembership.objects.create(user=actor, event=event, membership_type='MANAGER')

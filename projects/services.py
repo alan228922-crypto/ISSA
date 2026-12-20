@@ -7,12 +7,12 @@ from materials.services import SectionServiceError
 
 
 def can_view_project(actor, project):
-    """复用赛事与项目归属权限策略，不创建第二套权限系统。"""
+    """複用賽事與專案歸屬許可權策略，不建立第二套許可權系統。"""
     return _can_view_project(actor, event_id=project.event_id, owner_user_id=project.owner_user_id)
 
 
 def can_modify_project(actor, project):
-    """复用既有项目写入策略；经理只能查看学生项目。"""
+    """複用既有專案寫入策略；經理只能檢視學生專案。"""
     if project.event.status == CompetitionEvent.Status.PURGED:
         return False
     if project.draft_schema_version == "physical-draft-v1" and project.draft_migration_audits.filter(status="BLOCKED").exists():
@@ -70,7 +70,7 @@ def purge_project_operational_data(*, project_id, actor_id=None):
 
 
 def preview_section(*, actor, project, definition):
-    """以既有纯截面引擎预览属性，不持久化任何项目或截面数据。"""
+    """以既有純截面引擎預覽屬性，不持久化任何專案或截面資料。"""
     # 預覽只做截面計算，不會把尚未確認的截面資料寫入專案。
     if not can_modify_project(actor, project):
         raise SectionServiceError('PROJECT_WRITE_DENIED')

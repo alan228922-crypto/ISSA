@@ -77,7 +77,7 @@ def test_legacy_nonparticipating_pass_is_audited_not_connected(context):
     save_bt01_draft(owner, project, material, section)
     project.refresh_from_db()
     payload = {**_draft(project), "expected_draft_version": 1}
-    payload["nodes"].append({"client_key": "legacy-visual", "x_mm": 500.0, "y_mm": 0.0, "label": "未连接"})
+    payload["nodes"].append({"client_key": "legacy-visual", "x_mm": 500.0, "y_mm": 0.0, "label": "未連線"})
     save_physical_draft(actor=owner, project=project, payload=payload)
     project.refresh_from_db()
     proposal = build_migration_proposal(project)

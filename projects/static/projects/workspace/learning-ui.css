@@ -1,4 +1,4 @@
-/* 学习呈现扩展；共用正式tokens/controls/icons，数据与状态仍由原Workspace提供。 */
+/* 學習呈現擴充套件；共用正式tokens/controls/icons，資料與狀態仍由原Workspace提供。 */
 #workspace-root .learning-kicker{font:600 10px/1.5 var(--mono);letter-spacing:1px;color:var(--muted);margin:0 0 8px}
 #workspace-root:is([data-ux-stage="summary"]) {max-width:1440px;margin:auto;padding:8px 20px 32px;overflow:visible;--ux-ink:var(--text);--ux-muted:var(--muted);--ux-line:var(--border);--ux-blue:var(--brand);--ux-bg:var(--bg)}
 #workspace-root[data-ux-stage="summary"] #workspace-project-header{padding:0 0 8px;min-height:48px;gap:12px}
@@ -55,7 +55,7 @@
 #workspace-root .learning-history-list button>strong{font-size:14px;font-weight:650}
 #workspace-root .learning-history-list button>:is(span:not(.learning-badge),time){grid-column:1/-1;font:12px/1.6 var(--mono);color:var(--muted)}
 #workspace-root .learning-history-list button[aria-pressed=true]{border-color:var(--accent);background:var(--selected)}
-#workspace-root .learning-history-list button[aria-pressed=true]::after{content:"当前选取";font-size:11px;color:var(--accent)}
+#workspace-root .learning-history-list button[aria-pressed=true]::after{content:"當前選取";font-size:11px;color:var(--accent)}
 #workspace-root .learning-badge{border:1px solid var(--border);border-radius:3px;padding:2px 7px;font-size:11px;font-weight:550;color:var(--success);background:var(--success-bg)}
 #workspace-root [data-run-status]:not([data-run-status=SUCCESS]) .learning-badge{color:var(--warning);background:var(--warning-bg)}
 #workspace-root #workspace-report:not([data-ux-summary-view=history]) #workspace-history{display:none}

@@ -25,7 +25,7 @@ def test_reaction_components_match_saved_sign_and_value(av01_page,rx,ry):
         assert f'{component} = {value:+d} N' in av01_page.locator('[data-mount]').inner_text()
 
 
-@pytest.mark.parametrize('value,expected',[(0,'0'),(-0.0,'0'),(1e-12,'1e-12'),(-1e-12,'-1e-12'),(1e9,'1e+9'),(None,'暂不可用'),(float('nan'),'暂不可用'),(float('inf'),'暂不可用')])
+@pytest.mark.parametrize('value,expected',[(0,'0'),(-0.0,'0'),(1e-12,'1e-12'),(-1e-12,'-1e-12'),(1e9,'1e+9'),(None,'暫不可用'),(float('nan'),'暫不可用'),(float('inf'),'暫不可用')])
 def test_zero_tiny_and_numeric_formatting(av01_page,value,expected):
     load_modules(av01_page)
     actual=av01_page.evaluate('(v)=>av01.formatVisualizationNumber(v)',value)
@@ -69,21 +69,21 @@ def test_same_node_supports_share_one_reaction_display(av01_page):
 def test_missing_or_invalid_reaction_is_not_a_zero(av01_page,value):
     p=projection_fixture();p['reactions'][0]['rx_N']=value;mount(av01_page,p)
     assert av01_page.locator('[data-av01-reaction]').count()==0
-    assert '暂不可用' in av01_page.locator('[data-mount]').inner_text()
+    assert '暫不可用' in av01_page.locator('[data-mount]').inner_text()
 
 
 @pytest.mark.parametrize('field',['runId','revisionId','modelHash','inputHash'])
 def test_wrong_snapshot_context_cannot_render(av01_page,field):
     p=projection_fixture();context=expected_context(p);context[field]='wrong';mount(av01_page,p,context=context)
     assert av01_page.locator('[data-av01-original-segment]').count()==0
-    assert '暂不可用' in av01_page.locator('[data-mount]').inner_text()
+    assert '暫不可用' in av01_page.locator('[data-mount]').inner_text()
 
 
 def test_internal_ids_never_become_visible_labels(av01_page):
     p=mount(av01_page);text=av01_page.locator('[data-mount]').inner_text()
     for raw in ['node:n1','m1:1',p['provenance']['model_hash'],p['provenance']['input_hash']]:assert raw not in text
     assert not av01_page.locator('[data-mount] input[type=text],[data-cad-node-grip],[contenteditable]').count()
-    assert '箭头长度经过显示缩放' in text
+    assert '箭頭長度經過顯示縮放' in text
     screenshot(av01_page,'task3-reactions-1280')
 
 
@@ -111,7 +111,7 @@ def test_support_direct_load_uses_saved_reaction(saved_context,client,av01_page)
     with ThreadPoolExecutor(max_workers=1) as executor:
         projection,run_id,before,schema=executor.submit(prepare).result()
     mount(av01_page,projection)
-    av01_page.locator('[data-case-origin]').evaluate("el=>el.textContent='真实保存 Run · 独立 Renderer（授权 API，非正式 Results 挂载）'")
+    av01_page.locator('[data-case-origin]').evaluate("el=>el.textContent='真實儲存 Run · 獨立 Renderer（授權 API，非正式 Results 掛載）'")
     assert abs(projection['reactions'][0]['rx_N'])==pytest.approx(130)
     arrow=av01_page.locator('[data-av01-reaction][data-component=Rx]');assert arrow.count()==1
     assert float(arrow.get_attribute('data-value'))==projection['reactions'][0]['rx_N']
@@ -127,11 +127,11 @@ def test_exact_zero_reactions_are_explicit_without_directional_glyphs(av01_page)
     for row in p['reactions']:row.update(rx_N=0,ry_N=0)
     mount(av01_page,p)
     assert av01_page.locator('[data-av01-reaction]').count()==0
-    assert '反力均为 0 N' in av01_page.locator('[data-av01-status]').inner_text()
+    assert '反力均為 0 N' in av01_page.locator('[data-av01-status]').inner_text()
 
 
 def test_label_overflow_has_a_real_readonly_numeric_fallback(av01_page):
-    p=projection_fixture();p['label_source']['nodes'][0]['label']='左支座的历史工程说明'*30
+    p=projection_fixture();p['label_source']['nodes'][0]['label']='左支座的歷史工程說明'*30
     mount(av01_page,p)
     assert av01_page.locator('[data-av01-overflow]').is_visible()
     av01_page.locator('[data-av01-values] summary').click()

@@ -18,24 +18,24 @@ function presentationBlocks(explanation, members, labels, displacement, comparis
   const tokens = [...internalStrings(payload)];
   const message = (text, fallback) => typeof text === "string" && text.trim()
     && !INTERNAL_TEXT.test(text) && !tokens.some(token => token && text.includes(token))
-    && !/正确|错误|答错|失分|评分|得分/.test(text) ? text : fallback;
+    && !/正確|錯誤|答錯|失分|評分|得分/.test(text) ? text : fallback;
   return explanation.blocks.filter(block => comparisonAvailable
     || !["PREDICTION_COMPARISON", "REPRESENTATIVE_LOAD_PATH"].includes(block.type)).map(block => {
-    if (!KNOWN_BLOCKS.has(block.type)) return { kind: "UNAVAILABLE", label: "结果说明", messages: {
-      level_1: "这项说明暂不可用。", level_2: "请查看其他已提供的分析证据。", level_3: "请重新选择分析记录后重试。" }, segments: [], candidates: [] };
+    if (!KNOWN_BLOCKS.has(block.type)) return { kind: "UNAVAILABLE", label: "結果說明", messages: {
+      level_1: "這項說明暫不可用。", level_2: "請檢視其他已提供的分析證據。", level_3: "請重新選擇分析記錄後重試。" }, segments: [], candidates: [] };
     const key = block.subject?.physical_member_client_key;
     const member = members.find(item => item.key === key);
     const isMaximum = block.type === "MAXIMUM_DISPLACEMENT";
-    const label = isMaximum ? "最大位移" : member?.label || "构件";
+    const label = isMaximum ? "最大位移" : member?.label || "構件";
     const source = block.message_zh_CN || {};
     const maximumSummary = displacement.available
-      ? `最大位移出现在 ${displacement.candidates.map(item => item.label).join("、")}，大小为 ${displacement.maximumMm} mm。`
-      : "最大位移证据暂不可用，请重新选择分析记录后重试。";
+      ? `最大位移出現在 ${displacement.candidates.map(item => item.label).join("、")}，大小為 ${displacement.maximumMm} mm。`
+      : "最大位移證據暫不可用，請重新選擇分析記錄後重試。";
     return { kind: block.type, memberKey: member?.key || null, label,
       messages: {
-        level_1: isMaximum ? maximumSummary : message(source.level_1, "请对照该构件的分析段受力证据。"),
-        level_2: message(source.level_2, isMaximum ? "观察这些位置和相邻构件的变形关系。" : "请对照各分析段的受力状态，说明支持你判断的证据。"),
-        level_3: message(source.level_3, "以下数值来自所选分析记录，不是当前草稿的重新计算。"),
+        level_1: isMaximum ? maximumSummary : message(source.level_1, "請對照該構件的分析段受力證據。"),
+        level_2: message(source.level_2, isMaximum ? "觀察這些位置和相鄰構件的變形關係。" : "請對照各分析段的受力狀態，說明支援你判斷的證據。"),
+        level_3: message(source.level_3, "以下數值來自所選分析記錄，不是當前草稿的重新計算。"),
       },
       segments: member ? (block.facts?.segments || []).map(segment => ({ ...segment,
         label: labels.analysisMember(key, segment.analysis_member_id) })) : [],
@@ -62,7 +62,7 @@ function projectDisplacement(maximum, comparison, snapshot, labels) {
   for (const id of ids) {
     const row = rows.get(id);
     const label = labels.analysisNode(id);
-    if (typeof id !== "string" || !row || ["节点", "连接", "分析节点", "构件 起点", "构件 终点"].includes(label)
+    if (typeof id !== "string" || !row || ["節點", "連線", "分析節點", "構件 起點", "構件 終點"].includes(label)
       || ![row.ux_mm, row.uy_mm, row.displacement_mm].every(Number.isFinite) || row.displacement_mm < 0) return unavailable();
     candidates.push({ id, label, uxMm: row.ux_mm, uyMm: row.uy_mm, magnitudeMm: row.displacement_mm });
   }

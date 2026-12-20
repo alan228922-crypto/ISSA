@@ -23,7 +23,7 @@ def save_bt01(client, project, material, section, *, version=0):
 
 def singular_payload(material, section, *, version=0):
     payload = valid_payload(material, section, version=version)
-    payload['nodes'].append({'client_key': 'nmid', 'x_mm': 400.0, 'y_mm': 0.0, 'label': '中点'})
+    payload['nodes'].append({'client_key': 'nmid', 'x_mm': 400.0, 'y_mm': 0.0, 'label': '中點'})
     payload['connections'].extend([
         {'client_key': 'cmid', 'geometry_node_client_key': 'nmid', 'participating_member_client_keys': ['m1']},
         {'client_key': 'c2', 'geometry_node_client_key': 'n2', 'participating_member_client_keys': ['m1']},
@@ -236,7 +236,7 @@ def test_analyze_http_maps_unexpected_prediction_service_failure_to_safe_json(
         'ok': False,
         'error': {
             'code': 'INTERNAL_ERROR',
-            'message': '服务器暂时无法处理请求，请稍后重试。',
+            'message': '伺服器暫時無法處理請求，請稍後重試。',
             'details': {},
         },
     }
@@ -271,7 +271,7 @@ def test_analyze_http_explicit_invalid_prediction_fails_closed(
         source_version = 0
     elif kind == 'CROSS_PROJECT':
         prediction_project = Project.objects.create(
-            event=project.event, owner_user=owner, name='外部预测项目',
+            event=project.event, owner_user=owner, name='外部預測專案',
         )
     prediction = Prediction.objects.create(
         project=prediction_project,
@@ -306,7 +306,7 @@ def test_result_data_enforces_read_scope_and_preserves_failed_metadata(context, 
     other = User.objects.create_user('endpoint-other')
     client.force_login(other)
     denied = client.get(reverse('projects:analysis_data', kwargs={'project_id': project.id, 'run_id': run.id}))
-    other_project = Project.objects.create(event=project.event, owner_user=owner, name='其他项目')
+    other_project = Project.objects.create(event=project.event, owner_user=owner, name='其他專案')
     client.force_login(owner)
     cross_project = client.get(reverse('projects:analysis_data', kwargs={'project_id': other_project.id, 'run_id': run.id}))
 

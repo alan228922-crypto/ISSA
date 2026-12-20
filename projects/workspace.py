@@ -156,7 +156,7 @@ def workspace(request, project_id):
             "owner": {"id": project.owner_user_id, "username": project.owner_user.username},
             "event": {"id": project.event_id, "name": project.event.name},
             "editable": not read_only,
-            "read_only_reason": (f"旧模型转换已暂停：{blocked_audit.reason_code}。请先导出并核对旧草稿。" if blocked_audit else "你正在以只读身份查看此项目。" if read_only else ""),
+            "read_only_reason": (f"舊模型轉換已暫停：{blocked_audit.reason_code}。請先匯出並核對舊草稿。" if blocked_audit else "你正在以只讀身份檢視此專案。" if read_only else ""),
         },
         "materials": _available_materials(project.owner_user),
         "sections": _available_sections(project.owner_user),

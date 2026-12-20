@@ -18,7 +18,7 @@ class Truss2DSolver:
     version = 'truss2d-0.1.0'
 
     def solve(self, model: TrussModel) -> TrussSolveResult:
-        """先驗證、再組裝與縮減；singular 或非有限計算輸出均回機器代碼。"""
+        """先驗證、再組裝與縮減；singular 或非有限計算輸出均回機器程式碼。"""
         # 對外入口統一攔截數值溢位等計算錯誤，讓上層收到穩定的 MechanicsError。
         with np.errstate(over='raise',invalid='raise',divide='raise'):
             try:
@@ -44,7 +44,7 @@ class Truss2DSolver:
                 raise MechanicsError((ValidationIssue('SINGULAR_GLOBAL_STIFFNESS'),))
             # 對角尺度化只改善單位/剛度量級差；不增加人工彈簧或使用偽逆。
             # matrix_rank 使用 float64 尺寸×machine epsilon 判斷數值 rank，
-            # 不能据此宣稱某一種結構機構；病態近奇異亦可能被拒絕。
+            # 不能據此宣稱某一種結構機構；病態近奇異亦可能被拒絕。
             scale=np.sqrt(diagonal)
             normalized=reduced/scale[:,None]/scale[None,:]
             try:

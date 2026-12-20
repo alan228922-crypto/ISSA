@@ -1,15 +1,15 @@
 # AUTHORIZATION_AND_EVENT_ARCHITECTURE.md
 
-## 0. 文件狀態
+## 0. 檔案狀態
 
-- 文件角色：RBAC、Event scope、Project ownership、帳號 provisioning、密碼 lifecycle、Event lifecycle、Purge 與 audit 架構。
+- 檔案角色：RBAC、Event scope、Project ownership、帳號 provisioning、密碼 lifecycle、Event lifecycle、Purge 與 audit 架構。
 - 階段：Truss-first P0。
 - 不包含 production code / migration。
-- Source of Truth：[MASTER_SPEC.md v1.12](MASTER_SPEC.md)；2026-10-21 仅同步已批准的 M7 / M8 decision status，不重新设计权限。
-- 当前稳定实现基线：`main@96c335dc1c1d742d4143817c02a51a0fc3961892`；**M8 CLOSED — STABLE ON MAIN**。
+- Source of Truth：[MASTER_SPEC.md v1.12](MASTER_SPEC.md)；2026-10-21 僅同步已批准的 M7 / M8 decision status，不重新設計許可權。
+- 當前穩定實現基線：`main@96c335dc1c1d742d4143817c02a51a0fc3961892`；**M8 CLOSED — STABLE ON MAIN**。
 - O-003：**RESOLVED**；O-006：**RESOLVED — APPROVED SCOPE ONLY**；O-004：**OPEN**；O-001：**OPEN — MECHANICS REVIEW REQUIRED**。
 
-D-M7-001/002/003、D-M8-001/002/003/004 均已 RESOLVED。下方原有 role / lifecycle 架构不表示 Event transition UI、scheduler 或所有 Event administration 已交付；M9 已完成 Tasks 1–8 技术门槛，状态 **M9 IMPLEMENTED — TEACHER REVIEW PENDING**，Owner review PENDING，未 merge main；本轮未改变任何授权服务语义。
+D-M7-001/002/003、D-M8-001/002/003/004 均已 RESOLVED。下方原有 role / lifecycle 架構不表示 Event transition UI、scheduler 或所有 Event administration 已交付；M9 已完成 Tasks 1–8 技術門檻，狀態 **M9 IMPLEMENTED — TEACHER REVIEW PENDING**，Owner review PENDING，未 merge main；本輪未改變任何授權服務語義。
 
 ---
 
@@ -17,11 +17,11 @@ D-M7-001/002/003、D-M8-001/002/003/004 均已 RESOLVED。下方原有 role / li
 
 【Confirmed】
 
-> 所有權限必須 server-side 驗證；前端隱藏按鈕不是權限控制。
+> 所有許可權必須 server-side 驗證；前端隱藏按鈕不是許可權控制。
 
 【Recommended】
 
-P0 不導入第三方 object-permission framework。使用：
+P0 不匯入第三方 object-permission framework。使用：
 
 - custom Django User model
 - global role
@@ -47,23 +47,23 @@ USER
 
 - 建立所有角色帳號。
 - 建立/管理所有 Event。
-- 查看所有 Project。
+- 檢視所有 Project。
 - 執行系統維護。
 
 ### Manager
 
 - 建立 User。
-- 批量建立 User。
+- 批次建立 User。
 - 管理被授權 Event。
-- 查看 assigned Event 的參賽隊伍 Project。
+- 檢視 assigned Event 的參賽隊伍 Project。
 - 預設不得修改學生 Project。
 - 不得建立 Developer / Manager。
 
 ### User
 
 - 一個帳號 = 一支參賽隊伍。
-- 只能查看/修改自己的 Project。
-- 不得查看其他隊伍 Project。
+- 只能檢視/修改自己的 Project。
+- 不得檢視其他隊伍 Project。
 
 ---
 
@@ -177,7 +177,7 @@ YYYYMMDD + TT
 - team number 必須可正規化為兩位。
 - 同一 Event team number unique。
 - username 系統層 unique。
-- 若日期改動會造成既有 username 變更，應由 Event 管理流程阻止在 provisioning 後任意改 competition date，或要求明確 migration/action；不可靜默重命名帳號。
+- 若日期改動會造成既有 username 變更，應由 Event 管理流程阻止在 provisioning 後任意改 competition date，或要求明確 migration/action；不可靜默重新命名帳號。
 
 【Recommended】Event 一旦已有參賽帳號，competition date 視為受保護欄位，修改需 Developer-level explicit workflow。
 
@@ -209,7 +209,7 @@ discard plaintext provisioning value
 
 - 儲存 `initial_password` plaintext。
 - Audit log 存 plaintext。
-- 管理員查看目前密碼。
+- 管理員檢視目前密碼。
 - 在匯入完成頁永久回顯隊長學號作密碼。
 
 ---
@@ -303,7 +303,7 @@ P0 採「blocking duplicate」，不自動 overwrite、merge 或 skip。
 
 【Recommended】
 
-Audit 只保存：
+Audit 只儲存：
 
 - actor
 - event
@@ -314,7 +314,7 @@ Audit 只保存：
 - created account count
 - validation error summary codes
 
-不得保存 CSV 原文或初始 password plaintext，除非另有明確 operational requirement；P0 不需要。
+不得儲存 CSV 原文或初始 password plaintext，除非另有明確 operational requirement；P0 不需要。
 
 ---
 
@@ -368,13 +368,13 @@ PURGED
 
 - User 可使用 own Project。
 - Analyze enabled if Project valid。
-- 【RESOLVED — M8 approved scope】ACTIVE 在既有资格与期限检查下允许单笔 CREATE_USER / JOIN_EXISTING / REACTIVATE / DEACTIVATE；ACTIVE CSV 仍 fail closed（PROVISIONING_STATUS_POLICY_GAP），其余未批准能力不因此开放。旧 blanket ACTIVE provisioning denial 已被此限定范围取代。
+- 【RESOLVED — M8 approved scope】ACTIVE 在既有資格與期限檢查下允許單筆 CREATE_USER / JOIN_EXISTING / REACTIVATE / DEACTIVATE；ACTIVE CSV 仍 fail closed（PROVISIONING_STATUS_POLICY_GAP），其餘未批准能力不因此開放。舊 blanket ACTIVE provisioning denial 已被此限定範圍取代。
 
 #### FINISHED_GRACE
 
 - 比賽已結束，purge 尚未發生。
-- 【Confirmed — D-M7-003】READ-ONLY HISTORY：保留既有角色历史读取权限，禁止所有学生 authoring、Save、Check、Analyze、create。
-- Manager/Developer 可查看/匯出必要資料。
+- 【Confirmed — D-M7-003】READ-ONLY HISTORY：保留既有角色歷史讀取許可權，禁止所有學生 authoring、Save、Check、Analyze、create。
+- Manager/Developer 可檢視/匯出必要資料。
 
 #### PURGED
 
@@ -382,7 +382,7 @@ PURGED
 - User 無 Project operational access。
 - Research 只剩核定 derived metrics。
 
-【Resolved — Master O-003 / D-M7-003】FINISHED_GRACE 为 READ-ONLY HISTORY；PURGED residual operational rows 不得继续读取。合法历史 GET 可保留既有最小 disclosure receipt，不得创建学习作者内容。共享 owner resources 不得间接修改只读 Project。
+【Resolved — Master O-003 / D-M7-003】FINISHED_GRACE 為 READ-ONLY HISTORY；PURGED residual operational rows 不得繼續讀取。合法歷史 GET 可保留既有最小 disclosure receipt，不得建立學習作者內容。共享 owner resources 不得間接修改只讀 Project。
 
 M7 D-M7-001/002 (RESOLVED): authenticated active USER + exact active PARTICIPANT may self-create only in ACTIVE before purge_at. One normal Event/owner Project; one valid existing Project is reused unchanged; legacy multiples remain explicitly selectable without new Create CTA. No Manager/Developer on-behalf create; no new domain/schema. Historical M7 scope did not authorize ACTIVE account/Membership provisioning and left O-006 OPEN / FAIL CLOSED at that stage; M8 subsequently resolved only the approved single-entry scope in §22. M7 self-create semantics remain unchanged.
 
@@ -402,7 +402,7 @@ P0：
 
 - Django management command：例如 `purge_due_events`
 - OS cron / platform scheduler 每日執行
-- 不導入 Celery/Redis
+- 不匯入 Celery/Redis
 
 每日一次足以符合 7 日政策；若老師要求精確到分鐘，再改 schedule，不需改 PurgeService。
 
@@ -430,13 +430,13 @@ Preconditions：
 主要步驟：
 
 1. lock/serialize Event purge operation。
-2. 計算並保存核定 research derived metrics。
+2. 計算並儲存核定 research derived metrics。
 3. 記錄 pre-delete counts。
 4. 刪除 Project child operational data。
 5. 刪除 raw revisions/results/log payloads。
 6. 刪除 identity→research key mapping。
 7. Event → PURGED。
-8. 保存 PurgeAudit summary。
+8. 儲存 PurgeAudit summary。
 
 ### Idempotency
 
@@ -494,7 +494,7 @@ PurgeService 不允許：
 
 ## 19. Event Status Authorization Effects
 
-【Status reconciliation — D-M7-003 / M8 approved scope】FINISHED_GRACE / PURGED 与 provisioning 单元格服从已确认决策；其余既有建议不在本轮重新定义。O-003 不再未决。
+【Status reconciliation — D-M7-003 / M8 approved scope】FINISHED_GRACE / PURGED 與 provisioning 單元格服從已確認決策；其餘既有建議不在本輪重新定義。O-003 不再未決。
 
 | Status | User Edit | User Analyze | User View | Manager View | Provisioning |
 |---|---:|---:|---:|---:|---:|
@@ -503,7 +503,7 @@ PurgeService 不允許：
 | FINISHED_GRACE | ✗ | ✗ | authorized READ-ONLY HISTORY | authorized read-only | ✗ |
 | PURGED | ✗ | ✗ | no raw project | metadata only | ✗ |
 
-FINISHED_GRACE 禁止 Project create、Save Draft、Model Check、Analyze、Prediction / Reflection / Reasoning authoring 和其他学生写入；允许依既有权限查看历史 Results / Report。PURGED 拒绝所有 operational GET/write，即使仍有 residual rows；表中 metadata 不授予 raw Project access。
+FINISHED_GRACE 禁止 Project create、Save Draft、Model Check、Analyze、Prediction / Reflection / Reasoning authoring 和其他學生寫入；允許依既有許可權檢視歷史 Results / Report。PURGED 拒絕所有 operational GET/write，即使仍有 residual rows；表中 metadata 不授予 raw Project access。
 
 ---
 
@@ -537,7 +537,7 @@ P0 至少：
 5. Manager cannot create Manager/Developer。
 6. Developer can perform allowed global actions。
 7. `must_change_password=True` cannot bypass password-change flow by direct URL。
-8. 验证 D-M7-003：FINISHED_GRACE 仅允许依既有权限读取历史，拒绝 create、Save、Check、Analyze 与所有学生 authoring；PURGED operational GET/write 均拒绝，包括 residual rows。旧 M7 前“不建立永久 assertions”的建议已被已批准并完成的决策取代。
+8. 驗證 D-M7-003：FINISHED_GRACE 僅允許依既有許可權讀取歷史，拒絕 create、Save、Check、Analyze 與所有學生 authoring；PURGED operational GET/write 均拒絕，包括 residual rows。舊 M7 前“不建立永久 assertions”的建議已被已批准並完成的決策取代。
 9. CSV import re-checks authorization at confirm，不只 preview。
 10. purge management command cannot be triggered by ordinary User HTTP action。
 
@@ -559,15 +559,15 @@ Master O-004 確認前，不由 PurgeService 自動刪除或停用 team User。P
 
 ### OD-AUTH-02 — FINISHED_GRACE User access（authoritative gate: Master O-003）
 
-【RESOLVED — D-M7-003】FINISHED_GRACE = READ-ONLY HISTORY，详见 §13 / §19；不再等待 read-only policy 决策。旧“建议 read-only / 需 Owner 确认”为被取代的历史状态。
+【RESOLVED — D-M7-003】FINISHED_GRACE = READ-ONLY HISTORY，詳見 §13 / §19；不再等待 read-only policy 決策。舊“建議 read-only / 需 Owner 確認”為被取代的歷史狀態。
 
 ### OD-AUTH-03 — ACTIVE Event Team Provisioning（authoritative gate: Master O-006）
 
-【RESOLVED — APPROVED SCOPE ONLY; Owner acceptance PASS, 2026-10-20 Asia/Shanghai】DRAFT CSV 与 DRAFT/ACTIVE 的 CREATE_USER、JOIN_EXISTING、REACTIVATE、DEACTIVATE 单笔资格操作按 M8 scoped contract 开放；ACTIVE CSV 与未批准管理能力仍 fail closed。GRACE 资格管理只读，PURGED operational data 拒绝访问。不包含 Manager assignment/revoke/promotion、signup/join code、admin password reset、global User recovery、Event transition UI/scheduler 或 automatic Project provisioning；O-004 仍 OPEN。此处取代旧 blanket ACTIVE fallback，不扩张既有 Project authority。
+【RESOLVED — APPROVED SCOPE ONLY; Owner acceptance PASS, 2026-10-20 Asia/Shanghai】DRAFT CSV 與 DRAFT/ACTIVE 的 CREATE_USER、JOIN_EXISTING、REACTIVATE、DEACTIVATE 單筆資格操作按 M8 scoped contract 開放；ACTIVE CSV 與未批准管理能力仍 fail closed。GRACE 資格管理只讀，PURGED operational data 拒絕訪問。不包含 Manager assignment/revoke/promotion、signup/join code、admin password reset、global User recovery、Event transition UI/scheduler 或 automatic Project provisioning；O-004 仍 OPEN。此處取代舊 blanket ACTIVE fallback，不擴張既有 Project authority。
 
 ### Master O-001 — Mechanics gate unchanged
 
-**OPEN — MECHANICS REVIEW REQUIRED**。Explicit E/I/L/K Euler helper 不等于 product buckling screening 已可用；本轮没有关闭有效长度、控制轴或风险解释政策。
+**OPEN — MECHANICS REVIEW REQUIRED**。Explicit E/I/L/K Euler helper 不等於 product buckling screening 已可用；本輪沒有關閉有效長度、控制軸或風險解釋政策。
 
 ---
 

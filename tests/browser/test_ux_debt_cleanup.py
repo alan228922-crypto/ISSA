@@ -16,11 +16,11 @@ pytestmark = [pytest.mark.browser, pytest.mark.django_db(transaction=True)]
 
 
 @pytest.mark.parametrize('kind,collection,prefix,expected', [
-    ('GEOMETRY_NODE', 'nodes', 'node', '节点 N4'),
-    ('PHYSICAL_MEMBER', 'physical_members', 'member', '构件 M4'),
+    ('GEOMETRY_NODE', 'nodes', 'node', '節點 N4'),
+    ('PHYSICAL_MEMBER', 'physical_members', 'member', '構件 M4'),
     ('SUPPORT', 'supports', 'support', '支座 S4'),
-    ('NODE_LOAD', 'node_loads', 'load', '荷载 L4'),
-    ('CONNECTION', 'connections', 'connection', '连接 C4'),
+    ('NODE_LOAD', 'node_loads', 'load', '荷載 L4'),
+    ('CONNECTION', 'connections', 'connection', '連線 C4'),
 ])
 def test_identity_survives_deletion_reorder_and_snapshot(context, workspace_page, kind, collection, prefix, expected):
     """Break: deriving names from current collection rank or ignoring snapshot id."""
@@ -38,7 +38,7 @@ def test_identity_survives_deletion_reorder_and_snapshot(context, workspace_page
     assert result == [expected] * 9
 
 
-@pytest.mark.parametrize('key', ['550e8400-e29b-41d4-a716-446655440000', '旧模型/α', 'member-04', 'member-0', 'a'*128, '汉'*64])
+@pytest.mark.parametrize('key', ['550e8400-e29b-41d4-a716-446655440000', '舊模型/α', 'member-04', 'member-0', 'a'*128, '漢'*64])
 def test_nonstandard_identity_digest_and_description(context, workspace_page, key):
     """Break: rank, raw-key, lossy UTF8 hash, or custom label replacing identity."""
     page, _ = open_core(context, workspace_page)
@@ -48,7 +48,7 @@ def test_nonstandard_identity_digest_and_description(context, workspace_page, ke
       return [r({physical_members:[{client_key:key,label:'上弦杆'}]}).label('PHYSICAL_MEMBER',key),
         r({physical_members:[{client_key:'unrelated'}, {client_key:key,label:'上弦杆'}]}).label('PHYSICAL_MEMBER',key)];
     }""", key)
-    assert result == [f'上弦杆 · 构件 M·{code}'] * 2
+    assert result == [f'上弦杆 · 構件 M·{code}'] * 2
 
 
 @pytest.mark.parametrize('schema', ['physical-draft-v1', 'physical-draft-v2'])
@@ -63,23 +63,23 @@ def test_public_incomplete_delete_history_save_reload_identity(context, workspac
     save_physical_draft(actor=owner, project=project, payload=draft)
     page = workspace_page(user=owner, project=project)
     page.locator('[data-draft-object-key="member-4"]').click()
-    expect(page.locator('[data-property-identity]')).to_have_text('上弦杆 · 构件 M4')
+    expect(page.locator('[data-property-identity]')).to_have_text('上弦杆 · 構件 M4')
     page.locator('[data-incomplete-inventory]').evaluate('(e)=>e.open=true')
     for n in [2,3]:
-        page.locator(f'[data-incomplete-object-key="member-{n}"]').get_by_role('button', name='删除', exact=True).click()
-    expect(page.locator('[data-draft-object-key="member-4"]')).to_contain_text('上弦杆 · 构件 M4')
+        page.locator(f'[data-incomplete-object-key="member-{n}"]').get_by_role('button', name='刪除', exact=True).click()
+    expect(page.locator('[data-draft-object-key="member-4"]')).to_contain_text('上弦杆 · 構件 M4')
     page.locator('[data-cad-undo]').click()
     page.locator('[data-cad-redo]').click()
     with page.expect_response('**/model/save/'):
         page.locator('#workspace-save').click()
-    expect(page.locator('[data-ux-save-indicator]')).to_have_text('已保存')
+    expect(page.locator('[data-ux-save-indicator]')).to_have_text('已儲存')
     page.reload()
-    expect(page.locator('[data-draft-object-key="member-4"]')).to_contain_text('上弦杆 · 构件 M4')
+    expect(page.locator('[data-draft-object-key="member-4"]')).to_contain_text('上弦杆 · 構件 M4')
     assert [r['client_key'] for r in read_draft(project)['physical_members']] == ['member-1','member-4']
     page.locator('[data-ux-stage-target="check"]').click()
     with page.expect_response('**/model/check/'):
         page.locator('#workspace-model-check').click()
-    expect(page.locator('[data-incomplete-check-card]').filter(has_text='构件 M4')).to_contain_text('上弦杆 · 构件 M4')
+    expect(page.locator('[data-incomplete-check-card]').filter(has_text='構件 M4')).to_contain_text('上弦杆 · 構件 M4')
     evidence = Path(__file__).resolve().parents[2] / '.superpowers/sdd/ux-debt-01/screenshots'
     evidence.mkdir(parents=True, exist_ok=True)
     page.screenshot(path=str(evidence / f'stable-incomplete-{schema}.png'), full_page=True)
@@ -98,7 +98,7 @@ def test_error_and_unmapped_check_do_not_disclose_internals(context, workspace_p
     }""")
     assert text['hasTechnical'] is False
     for field in ['error','check']:
-        assert not any(s in text[field] for s in ['MACHINE_PRIVATE','raw-private-key','schema-secret','技术信息'])
+        assert not any(s in text[field] for s in ['MACHINE_PRIVATE','raw-private-key','schema-secret','技術資訊'])
         assert text[field]
     assert '下一步' in text['error']
 
@@ -109,7 +109,7 @@ def test_snapshot_engineering_and_report_hide_ids_keep_values(context, workspace
     result = page.evaluate("""async()=>{
       const {renderReport}=await import('/static/projects/workspace/report.js');
       const {renderEngineeringDetails,showEngineeringDetails}=await import('/static/projects/workspace/results.js');
-      const snapshot={nodes:[{id:'node-4',label:'历史节点'}],physical_members:[{id:'member-4',label:'历史构件'}],member_joint_incidences:[]};
+      const snapshot={nodes:[{id:'node-4',label:'歷史節點'}],physical_members:[{id:'member-4',label:'歷史構件'}],member_joint_incidences:[]};
       const numbers={node_displacements:[{analysis_node_id:'node:node-4',ux_mm:0.125,uy_mm:-0.25}],support_reactions:[{analysis_node_id:'node:node-4',rx_N:12,ry_N:20}],member_results:[{analysis_member_id:'RAW_SEGMENT',physical_member_id:'member-4',axial_force_N:20,axial_stress_MPa:5,mass_g:7}],total_mass_g:7};
       const report={geometry_connectivity:{...snapshot,analysis_member_mapping:{'member-4':['RAW_SEGMENT']}},
         provenance:{analysis_run_id:987654321,model_revision_id:987654322,model_hash:'RAW_HASH',input_hash:'RAW_INPUT',solver_version:'Truss2D-v1',source_draft_version:1,current_draft_version:2,is_stale:true},
@@ -121,8 +121,8 @@ def test_snapshot_engineering_and_report_hide_ids_keep_values(context, workspace
       return {report:root.textContent,tech:tech.textContent};
     }""")
     for text in result.values():
-        assert '历史构件 · 构件 M4' in text
-        assert '历史节点 · 节点 N4' in text
+        assert '歷史構件 · 構件 M4' in text
+        assert '歷史節點 · 節點 N4' in text
         assert '0.125' in text and '20' in text and '5' in text
         assert not any(s in text for s in ['RAW_', '98765432', 'node:node-4', 'member-4', 'TRUSS_2D', 'SMALL_DISPLACEMENT', 'AnalysisRun', 'hash'])
 
@@ -138,7 +138,7 @@ def test_delete_dialog_uses_same_stable_name(context, workspace_page):
       const dialog=document.querySelector('[data-delete-impact-dialog]'); const text=dialog.textContent;
       dialog.querySelector('[data-delete-impact-choice="cancel"]').click(); await promise;return text;
     }""")
-    assert '上弦杆 · 构件 M4' in result
+    assert '上弦杆 · 構件 M4' in result
 
 
 def test_report_reactions_and_v1_free_endpoint_keep_student_meaning(context, workspace_page):
@@ -157,8 +157,8 @@ def test_report_reactions_and_v1_free_endpoint_keep_student_meaning(context, wor
     }""")
     assert '123.75' in result['report'] and '234.5' in result['report']
     for text in result.values():
-        assert '节点 N4' in text
-        assert '构件 M4 · 分析段 1' in text and '构件 M4 · 分析段 2' in text
+        assert '節點 N4' in text
+        assert '構件 M4 · 分析段 1' in text and '構件 M4 · 分析段 2' in text
         assert 'opaque-seg' not in text and 'free:' not in text
 
 
@@ -169,21 +169,21 @@ def test_missing_snapshot_result_has_safe_names_not_raw_fallback(context, worksp
       const {showLevelOne,renderLevelOne}=await import('/static/projects/workspace/results.js');
       const data={source_draft_version:1,result_json:{member_results:[]},level_one:{maximum_displacement:{candidate_analysis_node_ids:['RAW_NODE_KEY'],maximum_displacement_mm:0.5}}};
       const root=document.createElement('section');document.body.append(root);
-      renderLevelOne(root,showLevelOne({runId:987654321,historical:false,canLinkCanvas:false,comparisonAvailable:false,members:[],displacement:{available:true,maximumMm:0.5,candidates:[{id:'RAW_NODE_KEY',label:'节点'}]}}));
+      renderLevelOne(root,showLevelOne({runId:987654321,historical:false,canLinkCanvas:false,comparisonAvailable:false,members:[],displacement:{available:true,maximumMm:0.5,candidates:[{id:'RAW_NODE_KEY',label:'節點'}]}}));
       return root.textContent;
     }""")
     assert '987654321' not in result and 'RAW_NODE_KEY' not in result
-    assert '0.5' in result and '结论' in result
+    assert '0.5' in result and '結論' in result
 
 
 @pytest.mark.parametrize('code,words', [
-    ('EDITOR_EXPLICIT_NODE_REQUIRED', ['节点','捕捉']),
-    ('EDITOR_UNJOINED_CROSSING_ENDPOINT', ['交点','节点']),
+    ('EDITOR_EXPLICIT_NODE_REQUIRED', ['節點','捕捉']),
+    ('EDITOR_UNJOINED_CROSSING_ENDPOINT', ['交點','節點']),
     ('MEMBER_PROPERTIES_REQUIRED', ['材料','截面']),
-    ('CAD_INPUT_MALFORMED', ['坐标','长度','角度']),
-    ('CAD_COMMAND_CONTEXT', ['节点','构件']),
-    ('NODE_MOVE_CONFLICT', ['已有节点','未移动']),
-    ('NODE_NOT_ON_MEMBER', ['构件','节点']),
+    ('CAD_INPUT_MALFORMED', ['座標','長度','角度']),
+    ('CAD_COMMAND_CONTEXT', ['節點','構件']),
+    ('NODE_MOVE_CONFLICT', ['已有節點','未移動']),
+    ('NODE_NOT_ON_MEMBER', ['構件','節點']),
 ])
 def test_known_local_errors_keep_recovery_without_trusting_message(context,workspace_page,code,words):
     """Break: safety fallback destroys existing specific CAD recovery guidance."""
@@ -205,33 +205,33 @@ def test_public_historical_results_report_use_own_snapshot(context,workspace_pag
     owner, original, material, section=context
     project=Project.objects.create(event=original.event,owner_user=owner,name='Historical names',draft_schema_version=schema)
     payload=_bt01_payload(material,section,0,schema)
-    payload['physical_members'][0]['label']='历史构件'
+    payload['physical_members'][0]['label']='歷史構件'
     save_physical_draft(actor=owner,project=project,payload=payload)
     project.refresh_from_db()
     run=analyze_project(project=project,actor=owner,expected_draft_version=project.draft_version)
     assert run.status=='SUCCESS'
     page=workspace_page(user=owner,project=project)
     page.locator('[data-draft-object-key="m1"]').click()
-    page.locator('[data-property-label]').fill('当前新名称')
+    page.locator('[data-property-label]').fill('當前新名稱')
     page.locator('[data-property-label]').press('Tab')
     with page.expect_response('**/model/save/'):
         page.locator('#workspace-save').click()
-    expect(page.locator('[data-ux-save-indicator]')).to_have_text('已保存')
+    expect(page.locator('[data-ux-save-indicator]')).to_have_text('已儲存')
     page.locator('[data-ux-stage-target="summary"]').click()
     page.locator('#workspace-run-select').select_option(str(run.pk))
-    expect(page.locator('#workspace-results')).to_contain_text('历史构件 · 构件 M·ZIG7FSK2UF')
+    expect(page.locator('#workspace-results')).to_contain_text('歷史構件 · 構件 M·ZIG7FSK2UF')
     report=page.locator('#workspace-report-view')
-    expect(report).to_contain_text('历史构件 · 构件 M·ZIG7FSK2UF')
-    assert '当前新名称' not in report.text_content()
+    expect(report).to_contain_text('歷史構件 · 構件 M·ZIG7FSK2UF')
+    assert '當前新名稱' not in report.text_content()
     assert 'm1:1' not in report.text_content() and 'connection:c1' not in report.text_content()
 
 
 @pytest.mark.parametrize('code,words', [
-    ('UNATTACHED_SUPPORT_NODE',['支座','构件']),
-    ('UNATTACHED_LOAD_NODE',['荷载','构件']),
-    ('DUPLICATE_NODE_COORDINATE',['节点','同一位置']),
-    ('INVALID_MEMBER_INCIDENCE',['构件','节点']),
-    ('MEMBER_PASSES_THROUGH_NODE_WITHOUT_INCIDENCE',['构件','节点','参与']),
+    ('UNATTACHED_SUPPORT_NODE',['支座','構件']),
+    ('UNATTACHED_LOAD_NODE',['荷載','構件']),
+    ('DUPLICATE_NODE_COORDINATE',['節點','同一位置']),
+    ('INVALID_MEMBER_INCIDENCE',['構件','節點']),
+    ('MEMBER_PASSES_THROUGH_NODE_WITHOUT_INCIDENCE',['構件','節點','參與']),
 ])
 def test_known_check_explanations_keep_meaning_without_raw_reference(context,workspace_page,code,words):
     """Break: stripping raw issue text also erases the known engineering explanation."""
@@ -253,5 +253,5 @@ def test_public_unattached_check_names_exact_object_safely(context,workspace_pag
     assert 'UNATTACHED_SUPPORT_NODE' in [i['code'] for i in response['issues']]
     card=page.locator('.ux-check-issue').filter(has_text='支座 S4')
     expect(card).to_have_count(1)
-    expect(card).to_contain_text('构件')
+    expect(card).to_contain_text('構件')
     assert 'support-4' not in card.text_content()

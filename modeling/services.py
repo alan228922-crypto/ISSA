@@ -14,7 +14,7 @@ from .topology import find_unrepresented_passes, ordered_member_nodes
 
 
 class DraftSaveError(ValueError):
-    """整稿保存失败的机器代码；调用方可映射到简体中文提示。"""
+    """整稿儲存失敗的機器程式碼；呼叫方可對映到簡體中文提示。"""
 
     def __init__(self, code):
         super().__init__(code)
@@ -23,7 +23,7 @@ class DraftSaveError(ValueError):
 
 
 def _items(payload, key):
-    # 節點、構件等主要資料必須以清單傳入，之後再檢查每個項目的識別名稱。
+    # 節點、構件等主要資料必須以清單傳入，之後再檢查每個專案的識別名稱。
     value = payload.get(key)
     if not isinstance(value, list):
         raise DraftSaveError("INVALID_DRAFT")
@@ -31,7 +31,7 @@ def _items(payload, key):
 
 
 def _keyed(items, key="client_key"):
-    # client_key 是前端用來辨認同一個項目的名稱；重複名稱會讓資料彼此對不上。
+    # client_key 是前端用來辨認同一個專案的名稱；重複名稱會讓資料彼此對不上。
     result = {}
     for item in items:
         if not isinstance(item, dict) or not isinstance(item.get(key), str) or not item[key] or item[key] in result:
@@ -41,7 +41,7 @@ def _keyed(items, key="client_key"):
 
 
 def _instance(instance):
-    # 集中檢查數值和模型規則，再保存資料，避免不同流程漏掉檢查。
+    # 集中檢查數值和模型規則，再儲存資料，避免不同流程漏掉檢查。
     numeric_fields = (("x_mm", "y_mm") if isinstance(instance, GeometryNode) else
                       ("fx_N", "fy_N") if isinstance(instance, NodeLoad) else ())
     if any(not isinstance(getattr(instance, field), (int, float)) or isinstance(getattr(instance, field), bool) or not math.isfinite(getattr(instance, field)) for field in numeric_fields):
@@ -78,13 +78,13 @@ def _reference(objects, data, field, error_code):
 
 
 def save_physical_draft(*, actor, project, payload):
-    """原子替换 mutable physical-draft-v1，物理层不创建任何 solver 实体。"""
+    """原子替換 mutable physical-draft-v1，物理層不建立任何 solver 實體。"""
     # ========================================================
-    # 函數用途：用前端送來的完整資料，替換 Project 目前的 physical draft。
+    # 函式用途：用前端送來的完整資料，替換 Project 目前的 physical draft。
     #
-    # 輸入是包含節點、物理構件、連接點、支承和荷載的字典；輸出是新的 draft_version。
-    # 函數會先檢查權限、格式、數值和跨資料關係，再在同一個 transaction 中重建資料。
-    # 這裡保存的是學生可編輯的設計草稿，不會直接建立 Solver 的分析物件。
+    # 輸入是包含節點、物理構件、連線點、支承和荷載的字典；輸出是新的 draft_version。
+    # 函式會先檢查許可權、格式、數值和跨資料關係，再在同一個 transaction 中重建資料。
+    # 這裡儲存的是學生可編輯的設計草稿，不會直接建立 Solver 的分析物件。
     # ========================================================
     if not can_modify_project(actor, project):
         raise DraftSaveError("PROJECT_WRITE_DENIED")
@@ -123,7 +123,7 @@ def save_physical_draft(*, actor, project, payload):
         Connection.objects.filter(project=project).delete()
         PhysicalMember.objects.filter(project=project).delete()
         GeometryNode.objects.filter(project=project).delete()
-        # 先建立節點，後面構件、連接點和荷載才能用 client_key 找到正確的資料。
+        # 先建立節點，後面構件、連線點和荷載才能用 client_key 找到正確的資料。
         node_objects = {}
         for key, data in nodes.items():
             node_objects[key] = _instance(GeometryNode(
@@ -167,7 +167,7 @@ def save_physical_draft(*, actor, project, payload):
             _instance(Support(project=project, client_key=key, target_connection=connection, support_type=data.get("support_type"), restrained_axis=data.get("restrained_axis")))
 
         for key, data in loads.items():
-            # 荷載同樣綁定 Connection，保存 fx_N / fy_N 兩個全域方向的節點外力。
+            # 荷載同樣繫結 Connection，儲存 fx_N / fy_N 兩個全域方向的節點外力。
             connection = _reference(connection_objects, data, "target_connection_client_key", "UNKNOWN_CONNECTION")
             _instance(NodeLoad(project=project, client_key=key, target_connection=connection, fx_N=data.get("fx_N"), fy_N=data.get("fy_N"), label=data.get("label", "")))
 

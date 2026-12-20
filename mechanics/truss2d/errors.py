@@ -1,4 +1,4 @@
-"""穩定的機器代碼與定位資訊；學生文案由未來上層轉譯。"""
+"""穩定的機器程式碼與定位資訊；學生文案由未來上層轉譯。"""
 from dataclasses import dataclass
 
 
@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class ValidationIssue:
-    """錯誤上下文不含 UI 文案；numeric_context 以不可變鍵值對保存。"""
+    """錯誤上下文不含 UI 文案；numeric_context 以不可變鍵值對儲存。"""
     code: str
     severity: str = 'ERROR'
     entity_type: str = 'model'

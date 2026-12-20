@@ -1,11 +1,11 @@
 # FRAME_EXTENSION_STRATEGY.md
 
-## 0. 文件狀態
+## 0. 檔案狀態
 
-- 文件角色：Stage 2 `FRAME_2D` 的 architecture seam 與 migration risk 控制。
+- 檔案角色：Stage 2 `FRAME_2D` 的 architecture seam 與 migration risk 控制。
 - 狀態：Future strategy，**不是 Frame implementation spec**。
-- 目的：避免 P0 為 Future Frame 過度抽象，同時避免把 Truss 寫成無法擴展的死路。
-- P0 不得因本文件而實作 Frame mechanics。
+- 目的：避免 P0 為 Future Frame 過度抽象，同時避免把 Truss 寫成無法擴充套件的死路。
+- P0 不得因本檔案而實作 Frame mechanics。
 
 ---
 
@@ -163,7 +163,7 @@ Stage 2 才開啟 `FRAME_2D`。
 - rigid connection
 - pinned/released connection
 
-P0 只需要「明確連接」且 Truss idealization 為 pinned。
+P0 只需要「明確連線」且 Truss idealization 為 pinned。
 
 【Recommended migration seam】未來可新增 connection behavior/analysis idealization 欄位或 Frame-specific connection assignment，而不修改 Connection identity/geometry relationship。
 
@@ -316,7 +316,7 @@ Member properties = E, A, I
 Result = u, rotation, reaction, N, V, M
 ```
 
-【Recommended】Frame contract 建新文件，例如未來 `FRAME_SOLVER_CONTRACT.md`，而不是改寫 `TRUSS_SOLVER_CONTRACT.md` 變成大量 optional fields。
+【Recommended】Frame contract 建新檔案，例如未來 `FRAME_SOLVER_CONTRACT.md`，而不是改寫 `TRUSS_SOLVER_CONTRACT.md` 變成大量 optional fields。
 
 ---
 
@@ -546,7 +546,7 @@ Truss P0 不需要 rotational DOF。
 - Frame report blocks
 - Frame research tests
 
-此文件存在的目的正是**阻止**提前做這些。
+此檔案存在的目的正是**阻止**提前做這些。
 
 ---
 
@@ -586,4 +586,4 @@ P0 可宣稱「Frame-ready architecture」只需要滿足：
 
 > P0 要做的是「清楚的 Truss」，不是「半完成的 Generic FEM」。
 
-只要 Physical / Idealization / Mechanics 分界、共享 Section、versioned AnalysisRun 與 independent benchmark seam 被守住，Stage 2 Frame 可以作為新增 kernel 與 idealizer，而不需要推翻整個平台。
+只要 Physical / Idealization / Mechanics 分界、共享 Section、versioned AnalysisRun 與 independent benchmark seam 被守住，Stage 2 Frame 可以作為新增 kernel 與 idealizer，而不需要推翻整個平臺。

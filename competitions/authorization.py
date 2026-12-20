@@ -7,12 +7,12 @@ def _active_actor(actor):
 
 
 def _event_status(event_id):
-    # 读取当前持久化状态，不允许缓存的 Event 对象绕过关闭状态。
+    # 讀取當前持久化狀態，不允許快取的 Event 物件繞過關閉狀態。
     return CompetitionEvent.objects.filter(pk=event_id).values_list('status', flat=True).first()
 
 
 def _has_membership(actor,event_id,membership_type):
-    # 權限要同時看使用者角色和活動成員身分，不能只靠全域角色決定。
+    # 許可權要同時看使用者角色和活動成員身分，不能只靠全域角色決定。
     return EventMembership.objects.filter(user=actor,event_id=event_id,membership_type=membership_type,is_active=True).exists()
 
 
@@ -65,7 +65,7 @@ def can_create_role(actor,event,role):
 def can_view_project(actor,*,event_id,owner_user_id):
     if not _active_actor(actor) or _event_status(event_id) in {None, CompetitionEvent.Status.PURGED}:
         return False
-    # 活動經理可以查看活動內的專案；一般參與者只能查看自己擁有的專案。
+    # 活動經理可以檢視活動內的專案；一般參與者只能檢視自己擁有的專案。
     if actor.role==User.Role.DEVELOPER:
         return True
     if _has_membership(actor,event_id,EventMembership.Type.MANAGER):

@@ -30,7 +30,7 @@ def element_stiffness(member: Member, node_i: Node, node_j: Node) -> NDArray[np.
     c=dx/L、s=dy/L 是全域方向餘弦；軸向伸長為 [-c,-s,c,s]·u。
     僅有軸向能量，所以全域剛度等於 EA/L 乘此投影向量的外積。
     """
-    # 輸入是一根已通過驗證的構件及其兩端節點；輸出是這根構件對四個節點自由度的剛度貢獻。
+    # 輸入是一根已透過驗證的構件及其兩端節點；輸出是這根構件對四個節點自由度的剛度貢獻。
     # E 使用 MPa（等同 N/mm²），A 使用 mm²，長度使用 mm，因此矩陣單位為 N/mm。
     # 先計算單根構件對兩端節點的影響，再把結果放進整體矩陣。
     # 目前模型只計算構件的軸向伸縮，不計算彎曲。
@@ -49,7 +49,7 @@ def element_stiffness(member: Member, node_i: Node, node_j: Node) -> NDArray[np.
 
 def assemble_global_stiffness(model: TrussModel) -> AssembledSystem:
     """驗證後組裝 K/P，固定零位移支承索引；重複節點外力相加。"""
-    # 這個函數先確認模型可以進入計算，再依節點順序建立自由度編號、K 矩陣和 P 向量。
+    # 這個函式先確認模型可以進入計算，再依節點順序建立自由度編號、K 矩陣和 P 向量。
     # 最後把支承方向轉成 restrained_dofs，讓 Solver 知道哪些位移必須設為零。
     # 把所有構件的剛度放進 K 矩陣，再把節點荷載放進 P 向量。
     # DOF（自由度）就是節點可以移動的方向；這裡每個節點有水平和垂直兩個方向。

@@ -19,34 +19,34 @@ def test_historical_run_a_survives_b_and_changed_draft(public_page):
     base = page.url.split('/projects/')[0] + f'/projects/{project.pk}'
     paths = ('data', 'comparison', 'explanation', 'report')
     frozen = {name: page.context.request.get(f'{base}/analyses/{first}/{name}/').json() for name in paths}
-    reflect(page, 'A：先观察原来模型的位移位置。')
+    reflect(page, 'A：先觀察原來模型的位移位置。')
     page.locator('[data-ux-stage-target="build"]').click()
     page.locator('[data-workspace-tool="SELECT"]').click()
     page.locator('[data-client-key="member-1"]').focus()
     page.keyboard.press('Enter')
-    page.locator('[data-property-label]').fill('当前版本新描述')
+    page.locator('[data-property-label]').fill('當前版本新描述')
     page.locator('[data-property-label]').press('Tab')
     load = draft['node_loads'][0]['client_key']
     page.locator(f'[data-draft-object-key="{load}"]').click()
     page.locator('[data-property-fy]').fill('-40')
     page.locator('[data-property-fy]').press('Tab')
     save_reload(page)
-    page.get_by_role('link', name='管理材料与截面', exact=True).click()
-    page.get_by_role('table').filter(has=page.get_by_role('columnheader', name='弹性模量 E / MPa', exact=True)).get_by_role('link', name='编辑', exact=True).click()
-    page.get_by_label('弹性模量 E（MPa）').fill('3000')
-    page.get_by_role('button', name='保存材料', exact=True).click()
-    page.get_by_role('link', name=f'返回 {project.name} 工作区', exact=True).click()
+    page.get_by_role('link', name='管理材料與截面', exact=True).click()
+    page.get_by_role('table').filter(has=page.get_by_role('columnheader', name='彈性模量 E / MPa', exact=True)).get_by_role('link', name='編輯', exact=True).click()
+    page.get_by_label('彈性模量 E（MPa）').fill('3000')
+    page.get_by_role('button', name='儲存材料', exact=True).click()
+    page.get_by_role('link', name=f'返回 {project.name} 工作區', exact=True).click()
     predict(page)
     second = analyze(page)
     assert second != first
-    reflect(page, 'B：我改变荷载和材料后再观察。')
+    reflect(page, 'B：我改變荷載和材料後再觀察。')
     page.locator('#workspace-run-select').select_option(str(first))
-    expect(page.locator('#workspace-reflection [name="next_iteration_intent"]')).to_have_value('A：先观察原来模型的位移位置。')
+    expect(page.locator('#workspace-reflection [name="next_iteration_intent"]')).to_have_value('A：先觀察原來模型的位移位置。')
     page.locator('[data-ux-stage-target="understanding"]').click()
-    expect(page.locator('[data-result-context]')).to_contain_text('较早的模型版本')
-    expect(page.locator('[data-result-conclusion]')).not_to_contain_text('当前版本新描述')
-    page.get_by_role('tab', name='为什么', exact=True).click()
-    expect(page.locator('[data-result-explanation]')).not_to_contain_text('当前版本新描述')
+    expect(page.locator('[data-result-context]')).to_contain_text('較早的模型版本')
+    expect(page.locator('[data-result-conclusion]')).not_to_contain_text('當前版本新描述')
+    page.get_by_role('tab', name='為什麼', exact=True).click()
+    expect(page.locator('[data-result-explanation]')).not_to_contain_text('當前版本新描述')
     expect(page.locator('[data-object-kind="PhysicalMember"][data-result-state]:not([data-result-state=""])')).to_have_count(0)
     for name in paths:
         current = page.context.request.get(f'{base}/analyses/{first}/{name}/').json()
@@ -63,7 +63,7 @@ def test_historical_run_a_survives_b_and_changed_draft(public_page):
                     assert provenance[key] == value, key
         else:
             assert current == frozen[name], name
-    assert db_read(lambda: Reflection.objects.get(analysis_run_id=second).next_iteration_intent) == 'B：我改变荷载和材料后再观察。'
+    assert db_read(lambda: Reflection.objects.get(analysis_run_id=second).next_iteration_intent) == 'B：我改變荷載和材料後再觀察。'
 
 
 def test_grace_is_history_only(active_m9_run, workspace_page):
@@ -72,7 +72,7 @@ def test_grace_is_history_only(active_m9_run, workspace_page):
     project.event.save()
     page = open_evidence(workspace_page, owner, project, run)
     expect(page.locator('[data-teaching-level="1"]')).to_be_visible()
-    page.get_by_role('button', name='进入反思', exact=True).click()
+    page.get_by_role('button', name='進入反思', exact=True).click()
     expect(page.locator('#workspace-reflection button')).to_have_count(0)
     base = page.url.split('/projects/')[0] + f'/projects/{project.pk}'
     for name in ('data', 'comparison', 'explanation', 'report'):

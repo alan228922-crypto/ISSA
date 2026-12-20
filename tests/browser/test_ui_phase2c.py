@@ -15,10 +15,10 @@ def test_learning_surfaces_share_layout_run_context_and_focus(active_m9_run,work
     owner,project,run=active_m9_run
     page=workspace_page(user=owner,project=project);page.set_viewport_size({'width':width,'height':height})
     select_public(page,run.pk);ready_plot(page)
-    page.get_by_role('tab',name='为什么',exact=True).click()
+    page.get_by_role('tab',name='為什麼',exact=True).click()
     expect(page.locator('[data-learning-step]')).to_have_count(3)
     expect(page.locator('[data-learning-visible-context]')).to_be_visible()
-    for tab in ['为什么','预测对比']:
+    for tab in ['為什麼','預測對比']:
         page.get_by_role('tab',name=tab,exact=True).click()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         expect(page.locator('[data-result-panel]:visible [data-teaching-context]').first).to_contain_text('第 1 次分析')
@@ -53,12 +53,12 @@ def test_all_reasoning_and_reflection_fields_keep_real_save_and_completion(activ
     page.locator('[data-ux-stage-target=summary]').click();page.locator('[data-ux-summary-target=reasoning]').click()
     fields=page.locator('#workspace-report-reasoning textarea')
     expect(fields).to_have_count(7)
-    for index,field in enumerate(fields.all()):field.fill(f'学生自己的第{index+1}项说明')
-    with page.expect_response('**/reasoning/') as response:page.get_by_role('button',name='保存设计说明',exact=True).click()
+    for index,field in enumerate(fields.all()):field.fill(f'學生自己的第{index+1}項說明')
+    with page.expect_response('**/reasoning/') as response:page.get_by_role('button',name='儲存設計說明',exact=True).click()
     assert response.value.ok and response.value.json()['analysis_run_id']==run.pk
-    page.locator('[data-ux-summary-target=reflection]').click();page.get_by_role('button',name='开始反思',exact=True).click()
-    for index,field in enumerate(page.locator('#workspace-reflection textarea').all()):field.fill(f'学生自己的第{index+1}项反思')
-    with page.expect_response('**/reflection/') as response:page.get_by_role('button',name='保存草稿',exact=True).click()
+    page.locator('[data-ux-summary-target=reflection]').click();page.get_by_role('button',name='開始反思',exact=True).click()
+    for index,field in enumerate(page.locator('#workspace-reflection textarea').all()):field.fill(f'學生自己的第{index+1}項反思')
+    with page.expect_response('**/reflection/') as response:page.get_by_role('button',name='儲存草稿',exact=True).click()
     assert response.value.ok
     with page.expect_response('**/reflection/complete/') as response:page.get_by_role('button',name='完成反思',exact=True).click()
     assert response.value.ok
@@ -78,5 +78,5 @@ def test_history_names_saved_draft_without_claiming_unsaved_model(active_m9_run,
     page=workspace_page(user=owner,project=project);select_public(page,run.pk);ready_plot(page)
     page.locator('[data-ux-stage-target=summary]').click();page.locator('[data-ux-summary-target=history]').click()
     card=page.locator(f'[data-history-run="{run.pk}"]')
-    expect(card).to_contain_text('与当前已保存草稿一致')
-    expect(card).not_to_contain_text('当前模型版本')
+    expect(card).to_contain_text('與當前已儲存草稿一致')
+    expect(card).not_to_contain_text('當前模型版本')

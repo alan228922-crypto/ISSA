@@ -16,12 +16,12 @@ def _owned_project(request, project_id, *, write=False):
     if not can_view_project(request.user, project):
         raise Http404
     if write and not can_modify_project(request.user, project):
-        raise PermissionDenied('当前项目只读，不能修改资源。请返回赛事页查看历史。')
+        raise PermissionDenied('當前專案只讀，不能修改資源。請返回賽事頁檢視歷史。')
     return project
 
 
 def _readonly_resource_response(request):
-    return render(request, "shared/request_error.html", {"error_message": "此资源被只读历史项目使用，不能修改或删除。请返回材料与截面列表，选择其他可用资源。"}, status=403)
+    return render(request, "shared/request_error.html", {"error_message": "此資源被只讀歷史專案使用，不能修改或刪除。請返回材料與截面列表，選擇其他可用資源。"}, status=403)
 
 
 def _section_initial(section):
@@ -84,8 +84,8 @@ def _delete_page(request, project, resource):
         except SectionServiceError:
             return _readonly_resource_response(request)
         request.session["resource_delete_feedback"] = (
-            f"已删除{resource.name}。{receipt.object_counts_json['members']} 个构件"
-            f"和 {receipt.object_counts_json['strips']} 个条材需要重新指定；这些对象不会被删除。"
+            f"已刪除{resource.name}。{receipt.object_counts_json['members']} 個構件"
+            f"和 {receipt.object_counts_json['strips']} 個條材需要重新指定；這些物件不會被刪除。"
         )
         return redirect("materials:index", project_id=project.id)
     return render(request, "materials/delete_confirm.html", {
@@ -122,7 +122,7 @@ def strip_material(request, project_id, strip_id):
         except SectionServiceError as exc:
             if str(exc) == 'PROJECT_WRITE_DENIED':
                 return _readonly_resource_response(request)
-            error = "请选择自己的材料。"
+            error = "請選擇自己的材料。"
         else:
             return redirect("materials:index", project_id=project.id)
     return render(request, "materials/strip_material.html", {
@@ -140,7 +140,7 @@ def section_create(request, project_id):
         try:
             create_section(owner=request.user, name=form.cleaned_data["name"], definition=form.definition())
         except SectionServiceError:
-            form.add_error(None, "请检查截面尺寸与密度。")
+            form.add_error(None, "請檢查截面尺寸與密度。")
         else:
             return redirect("materials:index", project_id=project.id)
     return render(request, "materials/section_form.html", {"project": project, "form": form, "editing": False})
@@ -153,7 +153,7 @@ def _composite_editor(request, project, section=None):
     if request.method == "POST" and form.is_valid() and formset.is_valid():
         components = [row.definition() for row in formset.forms if row.cleaned_data and not row.cleaned_data.get("DELETE")]
         if not components:
-            form.add_error(None, "请至少保留一个矩形组件。")
+            form.add_error(None, "請至少保留一個矩形元件。")
         else:
             definition = {"schema_version": "section-definition-v1", "type": "composite", "components": components}
             if section and section.definition_json.get("strip_id") is not None:
@@ -166,7 +166,7 @@ def _composite_editor(request, project, section=None):
             except SectionServiceError as exc:
                 if str(exc) == 'PROJECT_WRITE_DENIED':
                     return _readonly_resource_response(request)
-                form.add_error(None, "矩形组件不能重叠，请调整位置或尺寸。" if str(exc) == "OVERLAP_UNSUPPORTED" else "请检查组件尺寸、位置与密度。")
+                form.add_error(None, "矩形元件不能重疊，請調整位置或尺寸。" if str(exc) == "OVERLAP_UNSUPPORTED" else "請檢查元件尺寸、位置與密度。")
             else:
                 return redirect("materials:index", project_id=project.id)
     return render(request, "materials/composite_section_form.html", {
@@ -187,7 +187,7 @@ def section_edit(request, project_id, section_id):
     if section.section_type == "COMPOSITE":
         return _composite_editor(request, project, section)
     if section.section_type != "RECTANGLE":
-        raise Http404("不支持编辑此截面类型")
+        raise Http404("不支援編輯此截面型別")
     form = RectangleSectionForm(request.POST or None, initial=_section_initial(section))
     if request.method == "POST" and form.is_valid():
         try:
@@ -195,7 +195,7 @@ def section_edit(request, project_id, section_id):
         except SectionServiceError as exc:
             if str(exc) == 'PROJECT_WRITE_DENIED':
                 return _readonly_resource_response(request)
-            form.add_error(None, "请检查截面尺寸与密度。")
+            form.add_error(None, "請檢查截面尺寸與密度。")
         else:
             return redirect("materials:index", project_id=project.id)
     return render(request, "materials/section_form.html", {"project": project, "form": form, "editing": True})

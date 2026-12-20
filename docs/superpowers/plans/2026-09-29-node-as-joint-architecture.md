@@ -17,7 +17,7 @@
 - New v2 topology authority is Node identity plus member endpoint reference or explicit `MemberJointIncidence`. Normal v2 member-through-Node without participation fails save with `MEMBER_PASSES_THROUGH_NODE_WITHOUT_INCIDENCE`; only exact audited legacy exemptions pass. Geometric crossing without Node is not connected.
 - Preserve `PhysicalMember` identity, independent delete/incomplete-Draft UX, immutable ModelRevision/AnalysisRun/Prediction/Reflection/Reasoning, and v1 historical reader. Do not drop `Connection`/`ConnectionParticipation` tables in this project.
 - Solver remains `truss2d-input-v1`; 2D pin-jointed, axial-only, `EA/L`, PINNED/ROLLER global X/Y, signs, and `mm / N / MPa / g` are unchanged. Numerical comparisons use `abs_tol=1e-8`, `rel_tol=1e-8` in canonical units.
-- Student UI says 选择、节点、构件、支座、荷载 and “有节点才连接；没有节点，交叉也不连接。” / “节点表示这里的构件真正相连，可以传力。” No student-facing Connection object, ring, key, or Properties panel in v2.
+- Student UI says 選擇、節點、構件、支座、荷載 and “有節點才連線；沒有節點，交叉也不連線。” / “節點表示這裡的構件真正相連，可以傳力。” No student-facing Connection object, ring, key, or Properties panel in v2.
 - Each phase follows RED → minimal implementation → targeted GREEN → review → logical commit. A later phase starts only after the previous phase contract is green and reviewed; legacy v1 regression stays green throughout.
 
 ## File ownership map
@@ -134,7 +134,7 @@ Connection retirement is staged: Tasks 1–3 retain v1 editable services/tables 
   assert build_report_package(run=old_v1_run, actor=owner)["geometry_connectivity"]["connections"]
   ```
 - [ ] **Step 2 — RED command:** `pytest tests/application/test_node_joint_learning.py tests/application/test_report_package.py -q`; new v2 tests fail, old v1 tests still pass.
-- [ ] **Step 3 — Minimal implementation:** Add v2 prediction validation/authored payload; dispatch comparison/explanation/report/result overlay from frozen artifact versions. Keep v1 parsers, provenance and stored payload JSON unchanged. Hide Connection terminology only in v2 product surfaces; old historical report may truthfully say “显式连接”. Preserve existing result disclosure and permission checks.
+- [ ] **Step 3 — Minimal implementation:** Add v2 prediction validation/authored payload; dispatch comparison/explanation/report/result overlay from frozen artifact versions. Keep v1 parsers, provenance and stored payload JSON unchanged. Hide Connection terminology only in v2 product surfaces; old historical report may truthfully say “顯式連線”. Preserve existing result disclosure and permission checks.
 - [ ] **Step 4 — GREEN/review:** `pytest tests/application/test_node_joint_learning.py tests/application/test_prediction.py tests/application/test_comparison.py tests/application/test_explanation.py tests/application/test_report_package.py tests/endpoints/test_prediction_json.py tests/endpoints/test_compare_explanation_json.py tests/endpoints/test_report_json.py -q`; `git diff --check`. Review a v1 historical run after a v2 current-Draft edit and a new v2 run side by side.
 - [ ] **Step 5 — Commit:** Stage only Task 5 files listed above; run `git commit -m "feat: version node-joint learning and report readers"`.
 

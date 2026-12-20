@@ -38,21 +38,21 @@ def test_tension_explanation_uses_the_authoritative_teaching_state():
     block = member_block(explain(run_for()))
 
     assert block["facts"]["actual_state"] == "TENSION"
-    assert block["message_zh_CN"]["level_1"] == "该构件当前为受拉。"
+    assert block["message_zh_CN"]["level_1"] == "該構件當前為受拉。"
 
 
 def test_compression_explanation_uses_the_authoritative_teaching_state():
     output = explain(run_for(result=authoritative_result(m1_first=-10.0, m1_second=-5.0)))
 
-    assert member_block(output)["message_zh_CN"]["level_1"] == "该构件当前为受压。"
+    assert member_block(output)["message_zh_CN"]["level_1"] == "該構件當前為受壓。"
 
 
 def test_zero_force_calls_the_member_approximately_zero_force_and_keeps_real_force():
     output = explain(run_for(result=authoritative_result(m1_first=0.0000005, m1_second=0.0000005, m2=0.0, m3=0.0)))
     block = member_block(output)
 
-    assert "近似零力构件" in block["message_zh_CN"]["level_1"]
-    assert "不表示轴力数学上严格等于 0" in block["message_zh_CN"]["level_2"]
+    assert "近似零力構件" in block["message_zh_CN"]["level_1"]
+    assert "不表示軸力數學上嚴格等於 0" in block["message_zh_CN"]["level_2"]
     assert block["professional_values"]["segments"][0]["axial_force_N"] == 0.0000005
 
 
@@ -70,30 +70,30 @@ def comparison_block(output, key="m1"):
 
 
 def test_match_explanation_says_prediction_and_analysis_agree():
-    assert "预测与分析结果一致" in comparison_block(explain(run_for()))["message_zh_CN"]["level_1"]
+    assert "預測與分析結果一致" in comparison_block(explain(run_for()))["message_zh_CN"]["level_1"]
 
 
 def test_mismatch_explanation_invites_force_relationship_observation():
     output = explain(run_for(payload=prediction_payload(m1_state="COMPRESSION")))
     message = comparison_block(output)["message_zh_CN"]
 
-    assert "预测与分析结果不同" in message["level_1"]
-    assert "节点平衡" in message["level_2"]
+    assert "預測與分析結果不同" in message["level_1"]
+    assert "節點平衡" in message["level_2"]
 
 
 def test_unsure_explanation_remains_non_error():
     output = explain(run_for(payload=prediction_payload(m1_state="UNSURE")))
     message = comparison_block(output)["message_zh_CN"]
 
-    assert "尚未确定" in message["level_1"]
-    assert "答错" not in " ".join(message.values())
+    assert "尚未確定" in message["level_1"]
+    assert "答錯" not in " ".join(message.values())
 
 
 def test_not_comparable_explanation_remains_non_error():
     output = explain(run_for(result=authoritative_result(m1_first=10.0, m1_second=-10.0)))
     message = comparison_block(output)["message_zh_CN"]
 
-    assert "不能用一个单一类别直接判断预测对错" in message["level_1"]
+    assert "不能用一個單一類別直接判斷預測對錯" in message["level_1"]
     assert "MISMATCH" not in json.dumps(message)
 
 
@@ -138,7 +138,7 @@ def test_maximum_displacement_rejects_node_outside_immutable_idealization_proven
 def test_representative_load_path_uses_prediction_wording_and_evidence():
     block = blocks(explain(run_for()), "REPRESENTATIVE_LOAD_PATH")[0]
 
-    assert "你预测的一条重要传力路径" in block["message_zh_CN"]["level_1"]
+    assert "你預測的一條重要傳力路徑" in block["message_zh_CN"]["level_1"]
     assert block["facts"]["actual_state"] == "TENSION"
 
 
@@ -160,5 +160,5 @@ def test_explanation_has_only_structured_contract_blocks_and_no_design_recommend
     rendered = json.dumps(output, ensure_ascii=False)
     messages = " ".join(message for block in output["blocks"] for message in block["message_zh_CN"].values())
     assert "PhysicalMember" not in messages
-    for forbidden in ("必须删除", "必须加强", "设计很好", "设计很差", "一定会失效", "最佳设计", "actual_load_path", "correct_path", "incorrect_path", "path_score"):
+    for forbidden in ("必須刪除", "必須加強", "設計很好", "設計很差", "一定會失效", "最佳設計", "actual_load_path", "correct_path", "incorrect_path", "path_score"):
         assert forbidden not in rendered

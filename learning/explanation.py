@@ -15,7 +15,7 @@ from .comparison import (
 
 # ============================================================
 # 它接收已驗證的比較資料和 AnalysisRun，輸出 explanation-v1 的多個說明區塊。
-# 每個區塊同時保留白話訊息與專業數值，讓學生先理解現象，再需要時查看細節。
+# 每個區塊同時保留白話訊息與專業數值，讓學生先理解現象，再需要時檢視細節。
 # 如果結果來源、版本或對應關係不符合契約，這裡會停止產生說明，不猜測缺少的資料。
 # ============================================================
 
@@ -46,24 +46,24 @@ def _professional_segments(segments):
 def _member_message(actual_state):
     templates = {
         "TENSION": (
-            "该构件当前为受拉。",
-            "该物理构件的分析段均显示为受拉。",
-            "可结合各分析段的轴力数值进一步观察。",
+            "該構件當前為受拉。",
+            "該物理構件的分析段均顯示為受拉。",
+            "可結合各分析段的軸力數值進一步觀察。",
         ),
         "COMPRESSION": (
-            "该构件当前为受压。",
-            "该物理构件的分析段均显示为受压。",
-            "可结合各分析段的轴力数值进一步观察。",
+            "該構件當前為受壓。",
+            "該物理構件的分析段均顯示為受壓。",
+            "可結合各分析段的軸力數值進一步觀察。",
         ),
         "ZERO_FORCE": (
-            "该构件为近似零力构件。",
-            "这是教学阈值下的近似零力，不表示轴力数学上严格等于 0。",
-            "可结合各分析段的真实轴力数值进一步观察。",
+            "該構件為近似零力構件。",
+            "這是教學閾值下的近似零力，不表示軸力數學上嚴格等於 0。",
+            "可結合各分析段的真實軸力數值進一步觀察。",
         ),
         "MIXED": (
-            "该构件的不同分析段呈现不同受力状态。",
-            "理想化后的不同分析段不能被压成单一受拉或受压。",
-            "可对照每个分析段的真实轴力和教学状态进一步观察。",
+            "該構件的不同分析段呈現不同受力狀態。",
+            "理想化後的不同分析段不能被壓成單一受拉或受壓。",
+            "可對照每個分析段的真實軸力和教學狀態進一步觀察。",
         ),
     }
     try:
@@ -113,7 +113,7 @@ def _maximum_displacement_block(*, run, comparison, idealization):
         "tie_tolerance_mm": tolerance,
         "candidate_analysis_node_ids": candidate_ids,
     }
-    level_2 = "可以观察该位置和相邻构件的变形关系。"
+    level_2 = "可以觀察該位置和相鄰構件的變形關係。"
     if comparison is not None:
         compared = comparison.get("maximum_displacement")
         if not isinstance(compared, dict) or compared.get("candidate_analysis_node_ids") != candidate_ids:
@@ -123,18 +123,18 @@ def _maximum_displacement_block(*, run, comparison, idealization):
             _fail("EXPLANATION_COMPARISON_INVALID")
         facts["location_match"] = location_match
         level_2 = (
-            "你的预测位置与最大位移位置一致；可以观察该位置和相邻构件的变形关系。"
+            "你的預測位置與最大位移位置一致；可以觀察該位置和相鄰構件的變形關係。"
             if location_match
-            else "你的预测位置与最大位移位置不一致；可以观察该位置和相邻构件的变形关系。"
+            else "你的預測位置與最大位移位置不一致；可以觀察該位置和相鄰構件的變形關係。"
         )
     return {
         "type": "MAXIMUM_DISPLACEMENT",
         "subject": {"kind": "ANALYSIS_NODE_SET", "analysis_node_ids": candidate_ids},
         "facts": facts,
         "message_zh_CN": {
-            "level_1": f"最大位移出现在 {'、'.join(candidate_ids)}，大小为 {maximum} mm。",
+            "level_1": f"最大位移出現在 {'、'.join(candidate_ids)}，大小為 {maximum} mm。",
             "level_2": level_2,
-            "level_3": "专业数值保留最大位移、候选节点的 ux、uy 和位移大小。",
+            "level_3": "專業數值保留最大位移、候選節點的 ux、uy 和位移大小。",
         },
         "professional_values": {
             "maximum_displacement_mm": maximum,
@@ -147,24 +147,24 @@ def _maximum_displacement_block(*, run, comparison, idealization):
 def _comparison_message(status):
     templates = {
         "MATCH": (
-            "你的预测与分析结果一致。",
-            "可对照构件的受力状态理解原因。",
-            "实际状态与各分析段的专业数值见下方。",
+            "你的預測與分析結果一致。",
+            "可對照構件的受力狀態理解原因。",
+            "實際狀態與各分析段的專業數值見下方。",
         ),
         "MISMATCH": (
-            "你的预测与分析结果不同。",
-            "可重新观察节点平衡和受力关系。",
-            "实际状态与各分析段的专业数值见下方。",
+            "你的預測與分析結果不同。",
+            "可重新觀察節點平衡和受力關係。",
+            "實際狀態與各分析段的專業數值見下方。",
         ),
         "UNSURE": (
-            "你在分析前尚未确定该构件的受力状态。",
-            "现在可依据分析结果观察。",
-            "实际状态与各分析段的专业数值见下方。",
+            "你在分析前尚未確定該構件的受力狀態。",
+            "現在可依據分析結果觀察。",
+            "實際狀態與各分析段的專業數值見下方。",
         ),
         "NOT_COMPARABLE": (
-            "该构件的多个分析段呈现不同受力状态，不能用一个单一类别直接判断预测对错。",
-            "请保留各分析段的证据进行观察，而不是把它改写为不一致。",
-            "各分析段的专业数值见下方。",
+            "該構件的多個分析段呈現不同受力狀態，不能用一個單一類別直接判斷預測對錯。",
+            "請保留各分析段的證據進行觀察，而不是把它改寫為不一致。",
+            "各分析段的專業數值見下方。",
         ),
     }
     try:
@@ -218,9 +218,9 @@ def _load_path_blocks(comparison):
             "subject": {"kind": "PHYSICAL_MEMBER", "physical_member_client_key": entry["physical_member_client_key"]},
             "facts": {"actual_state": entry.get("actual_state"), "segments": copied_segments},
             "message_zh_CN": {
-                "level_1": "这是你预测的一条重要传力路径中的构件。",
-                "level_2": "可观察该构件及其分析段呈现的轴力证据。",
-                "level_3": "各分析段的专业数值见下方。",
+                "level_1": "這是你預測的一條重要傳力路徑中的構件。",
+                "level_2": "可觀察該構件及其分析段呈現的軸力證據。",
+                "level_3": "各分析段的專業數值見下方。",
             },
             "professional_values": {"segments": _professional_segments(copied_segments)},
         })

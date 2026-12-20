@@ -9,7 +9,7 @@ const ready = cap => cap?.status === 'READY';
 const unavailable = () => ({available: false, nodes: [], segments: [], supports: [], loads: [], reactions: []});
 
 export function formatVisualizationNumber(value, {exact = false} = {}) {
-  if (!finite(value)) return '暂不可用';
+  if (!finite(value)) return '暫不可用';
   if (value === 0) return '0';
   if (exact) return String(value);
   if (Math.abs(value) < .001 || Math.abs(value) >= 1e6) {
@@ -102,9 +102,9 @@ export function buildAnalysisVisualizationView({projection, teachingView = null,
 // The one Object Evidence projection for Canvas, list, Inspector and Preview.
 // References are exact saved identities; no geometry or classification inference.
 const objectKey = ref => JSON.stringify([ref.kind,ref.id]);
-const STATE_TEXT = Object.freeze({TENSION:'受拉',COMPRESSION:'受压',ZERO_FORCE:'近似零力',MIXED:'各分析段的受力状态不同'});
-const COMPARISON_TEXT = Object.freeze({MATCH:'和预测一致',MISMATCH:'和预测不同',UNSURE:'之前选择“不确定”',NOT_COMPARABLE:'不能用单一类别直接对照'});
-const SUPPORT_TEXT = Object.freeze({PINNED:'铰支座',ROLLER:'滚动支座'});
+const STATE_TEXT = Object.freeze({TENSION:'受拉',COMPRESSION:'受壓',ZERO_FORCE:'近似零力',MIXED:'各分析段的受力狀態不同'});
+const COMPARISON_TEXT = Object.freeze({MATCH:'和預測一致',MISMATCH:'和預測不同',UNSURE:'之前選擇“不確定”',NOT_COMPARABLE:'不能用單一類別直接對照'});
+const SUPPORT_TEXT = Object.freeze({PINNED:'鉸支座',ROLLER:'滾動支座'});
 const field = (key,label,value,unit='',signed=false) => ({key,label,value,unit,signed});
 function fieldText(row,exact=false) {
   if(typeof row.value==='string')return row.value;
@@ -118,7 +118,7 @@ function buildObjectEvidence(view) {
     const ref=Object.freeze({kind,id});
     objects.set(objectKey(ref),Object.freeze({ref,name,fields,preview:fields.filter(row=>previewKeys.includes(row.key)),...extra}));
   };
-  const reactionFields=id=>{const r=reactions.get(id);return [field('Rx','Rx（节点合计）',r?.rx_N,'N',true),field('Ry','Ry（节点合计）',r?.ry_N,'N',true)];};
+  const reactionFields=id=>{const r=reactions.get(id);return [field('Rx','Rx（節點合計）',r?.rx_N,'N',true),field('Ry','Ry（節點合計）',r?.ry_N,'N',true)];};
   const supportsAt=id=>view.supports.filter(row=>row.analysis_node_id===id).map(row=>view.labels.label('SUPPORT',row.support_id));
   for(const row of view.nodes) {
     const ux=row.displacement?.ux_mm,uy=row.displacement?.uy_mm;
@@ -130,9 +130,9 @@ function buildObjectEvidence(view) {
   }
   for(const row of view.supports) {
     if(!nodes.has(row.analysis_node_id))continue;
-    const restrictions=row.support_type==='PINNED'?'X、Y':row.support_type==='ROLLER'&&['X','Y'].includes(row.restrained_axis)?row.restrained_axis:'暂不可用';
+    const restrictions=row.support_type==='PINNED'?'X、Y':row.support_type==='ROLLER'&&['X','Y'].includes(row.restrained_axis)?row.restrained_axis:'暫不可用';
     add('SUPPORT',row.support_id,view.labels.label('SUPPORT',row.support_id),[
-      field('node','所属节点',view.labels.analysisNode(row.analysis_node_id)),field('type','支座类型',SUPPORT_TEXT[row.support_type]||'暂不可用'),
+      field('node','所屬節點',view.labels.analysisNode(row.analysis_node_id)),field('type','支座型別',SUPPORT_TEXT[row.support_type]||'暫不可用'),
       field('restrictions','受限方向',restrictions),...reactionFields(row.analysis_node_id)],['node','type','Rx','Ry'],
       {relatedSupports:supportsAt(row.analysis_node_id),aggregateReaction:true});
   }
@@ -141,13 +141,13 @@ function buildObjectEvidence(view) {
     const siblings=view.segments.filter(item=>item.physical_member_id===row.physical_member_id).map(item=>({
       name:view.labels.analysisMember(item.physical_member_id,item.analysis_segment_id),
       force:field('N','N',ready(view.capabilities.axial_forces)?item.axial_force_N:null,'N',true),
-      state:view.forceStatesAvailable?STATE_TEXT[view.segmentStates.get(item.analysis_segment_id)]||'暂不可用':'暂不可用'}));
+      state:view.forceStatesAvailable?STATE_TEXT[view.segmentStates.get(item.analysis_segment_id)]||'暫不可用':'暫不可用'}));
     add('ANALYSIS_SEGMENT',row.analysis_segment_id,view.labels.analysisMember(row.physical_member_id,row.analysis_segment_id),[
-      field('member','所属构件',view.labels.label('PHYSICAL_MEMBER',row.physical_member_id)),
+      field('member','所屬構件',view.labels.label('PHYSICAL_MEMBER',row.physical_member_id)),
       field('N','N',ready(view.capabilities.axial_forces)?row.axial_force_N:null,'N',true),
-      field('state','受力状态',view.forceStatesAvailable?STATE_TEXT[view.segmentStates.get(row.analysis_segment_id)]||'暂不可用':'暂不可用'),
-      field('memberState','构件已有分类',view.forceStatesAvailable?STATE_TEXT[member?.actualState]||'暂不可用':'暂不可用'),
-      field('comparison','已有预测对比',COMPARISON_TEXT[member?.comparisonStatus]||'暂不可用')],['member','N','state'],{siblings});
+      field('state','受力狀態',view.forceStatesAvailable?STATE_TEXT[view.segmentStates.get(row.analysis_segment_id)]||'暫不可用':'暫不可用'),
+      field('memberState','構件已有分類',view.forceStatesAvailable?STATE_TEXT[member?.actualState]||'暫不可用':'暫不可用'),
+      field('comparison','已有預測對比',COMPARISON_TEXT[member?.comparisonStatus]||'暫不可用')],['member','N','state'],{siblings});
   }
   return objects;
 }
@@ -165,48 +165,48 @@ export function createAnalysisVisualization({root, onRetry = () => {}}) {
   root.classList.add('av01-view','ui-controls'); root.dataset.av01Root = '';
   const icon = name => { const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','ui-icon');svg.setAttribute('aria-hidden','true');const use=document.createElementNS(svg.namespaceURI,'use');use.setAttribute('href',new URL(`../../ui/icons.svg#${name}`,import.meta.url).href);svg.append(use);return svg; };
   const header = element('header', {class: 'av01-header'});
-  header.append(element('h3', {}, '结构视图 · 只读'));
+  header.append(element('h3', {}, '結構檢視 · 只讀'));
   const zoomIn = element('button', {type:'button', 'data-av01-zoom-in':''}, '放大');
-  const zoomOut = element('button', {type:'button', 'data-av01-zoom-out':''}, '缩小');zoomIn.prepend(icon('zoomIn'));zoomOut.prepend(icon('zoomOut'));header.append(zoomIn,zoomOut);
-  const fit = element('button', {type: 'button', 'data-av01-fit': ''}, '适合视窗'); fit.prepend(icon('fit'));header.append(fit);
+  const zoomOut = element('button', {type:'button', 'data-av01-zoom-out':''}, '縮小');zoomIn.prepend(icon('zoomIn'));zoomOut.prepend(icon('zoomOut'));header.append(zoomIn,zoomOut);
+  const fit = element('button', {type: 'button', 'data-av01-fit': ''}, '適合視窗'); fit.prepend(icon('fit'));header.append(fit);
   const instanceId=++instanceNumber;
-  const controls=element('div',{class:'av01-layers',role:'group','aria-label':'结构视图图层'});
+  const controls=element('div',{class:'av01-layers',role:'group','aria-label':'結構檢檢視層'});
   const controlRows=new Map();
-  for(const [key,title] of [['loads','外部荷载'],['reactions','支座反力'],['forceStates','拉压状态'],['deformation','变形图 AUTO']]) {
+  for(const [key,title] of [['loads','外部荷載'],['reactions','支座反力'],['forceStates','拉壓狀態'],['deformation','變形圖 AUTO']]) {
     const label=element('label');const input=element('input',{type:'checkbox','data-av01-layer':key,'aria-describedby':`av01-${instanceId}-${key}-reason`});
     const reason=element('span',{'data-av01-layer-reason':key,id:`av01-${instanceId}-${key}-reason`});
     label.append(input,document.createTextNode(title),reason);controls.append(label);controlRows.set(key,{input,reason});
   }
-  const retry = element('button',{type:'button','data-av01-retry':''},'重试结构视图');retry.hidden=true;header.append(retry);retry.addEventListener('click',()=>onRetry());
+  const retry = element('button',{type:'button','data-av01-retry':''},'重試結構檢視');retry.hidden=true;header.append(retry);retry.addEventListener('click',()=>onRetry());
   const status = element('p', {'data-av01-status': '', role: 'status'});
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('data-av01-canvas', ''); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', '保存分析的只读结构视图');
+  svg.setAttribute('data-av01-canvas', ''); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', '儲存分析的只讀結構檢視');
   svg.setAttribute('tabindex','0');
   const wrap=element('div',{class:'av01-canvas-wrap'});
   const tooltip=element('aside',{'data-av01-hover':'',role:'tooltip',class:'av01-hover'});tooltip.hidden=true;
   wrap.append(svg,tooltip);
-  const inspector=element('section',{'data-av01-evidence':'','aria-label':'所选分析证据','aria-live':'polite'});
+  const inspector=element('section',{'data-av01-evidence':'','aria-label':'所選分析證據','aria-live':'polite'});
   const diagram=element('div',{class:'av01-diagram'});diagram.append(wrap,inspector);
-  const objectList=element('details',{'data-av01-object-list':''});objectList.append(element('summary',{},'选择分析对象（节点、支座、分析段）'));
+  const objectList=element('details',{'data-av01-object-list':''});objectList.append(element('summary',{},'選擇分析物件（節點、支座、分析段）'));
   const objectGroups=new Map();
-  for(const [kind,title] of [['ANALYSIS_NODE','节点'],['SUPPORT','支座'],['ANALYSIS_SEGMENT','分析段']]) {const section=element('section');section.append(element('h4',{},title));const ul=element('ul');section.append(ul);objectList.append(section);objectGroups.set(kind,ul);}
-  const legend = element('p', {'data-av01-legend': '', class: 'av01-legend'}, '原始结构：灰色实线；支座反力：绿色箭头。坐标单位 mm，力单位 N。箭头长度经过显示缩放，请以标示数值为准。');
-  const legendDetails=element('details',{'data-av01-legend-details':''});legendDetails.append(element('summary',{},'图例与显示说明'),legend);
-  const displaySummary=element('p',{'data-av01-display-summary':'',class:'av01-display-summary'},'坐标 mm；力 N。箭头长度经过显示缩放，请以数值为准。');
-  const overflow = element('p', {'data-av01-overflow': '', role: 'status'}, '部分标注请展开下方数值列表查看。'); overflow.hidden = true;
-  const values = element('details', {'data-av01-values': ''});values.append(element('summary', {}, '工程数值与关联支座（完整原值）'));
-  const table = element('table');const head = element('thead');const tr = element('tr');for (const text of ['节点与关联支座','Rx (N)','Ry (N)'])tr.append(element('th', {scope:'col'}, text));head.append(tr);const body=element('tbody');table.append(head,body);values.append(table);
+  for(const [kind,title] of [['ANALYSIS_NODE','節點'],['SUPPORT','支座'],['ANALYSIS_SEGMENT','分析段']]) {const section=element('section');section.append(element('h4',{},title));const ul=element('ul');section.append(ul);objectList.append(section);objectGroups.set(kind,ul);}
+  const legend = element('p', {'data-av01-legend': '', class: 'av01-legend'}, '原始結構：灰色實線；支座反力：綠色箭頭。座標單位 mm，力單位 N。箭頭長度經過顯示縮放，請以標示數值為準。');
+  const legendDetails=element('details',{'data-av01-legend-details':''});legendDetails.append(element('summary',{},'圖例與顯示說明'),legend);
+  const displaySummary=element('p',{'data-av01-display-summary':'',class:'av01-display-summary'},'座標 mm；力 N。箭頭長度經過顯示縮放，請以數值為準。');
+  const overflow = element('p', {'data-av01-overflow': '', role: 'status'}, '部分標註請展開下方數值列表檢視。'); overflow.hidden = true;
+  const values = element('details', {'data-av01-values': ''});values.append(element('summary', {}, '工程數值與關聯支座（完整原值）'));
+  const table = element('table');const head = element('thead');const tr = element('tr');for (const text of ['節點與關聯支座','Rx (N)','Ry (N)'])tr.append(element('th', {scope:'col'}, text));head.append(tr);const body=element('tbody');table.append(head,body);values.append(table);
   const exactScale = element('p', {'data-av01-exact-scale':''});exactScale.hidden=true;values.append(exactScale);
   const displacementTable=element('table',{'data-av01-displacement-values':''});const displacementHead=element('thead');const displacementHeader=element('tr');
-  for(const text of ['节点','ux (mm)','uy (mm)'])displacementHeader.append(element('th',{scope:'col'},text));displacementHead.append(displacementHeader);
+  for(const text of ['節點','ux (mm)','uy (mm)'])displacementHeader.append(element('th',{scope:'col'},text));displacementHead.append(displacementHeader);
   const displacementBody=element('tbody');displacementTable.append(displacementHead,displacementBody);values.append(displacementTable);
   const loadTable=element('table',{'data-av01-load-values':''});const loadHead=element('thead'),loadHeader=element('tr'),loadBody=element('tbody');
-  for(const text of ['荷载与作用节点','Fx (N)','Fy (N)'])loadHeader.append(element('th',{scope:'col'},text));
+  for(const text of ['荷載與作用節點','Fx (N)','Fy (N)'])loadHeader.append(element('th',{scope:'col'},text));
   loadHead.append(loadHeader);loadTable.append(loadHead,loadBody);values.append(loadTable);
-  const sidebar=element('aside',{class:'av01-sidebar','aria-label':'分析结论与工程证据'});
+  const sidebar=element('aside',{class:'av01-sidebar','aria-label':'分析結論與工程證據'});
   const conclusionSlot=element('section',{'data-av01-conclusion-slot':''});
-  const layersTitle=element('h4',{},'图层');layersTitle.prepend(icon('layers'));
-  const evidenceTitle=element('h4',{},'对象证据');evidenceTitle.prepend(icon('book'));
+  const layersTitle=element('h4',{},'圖層');layersTitle.prepend(icon('layers'));
+  const evidenceTitle=element('h4',{},'物件證據');evidenceTitle.prepend(icon('book'));
   sidebar.append(conclusionSlot,layersTitle,controls,evidenceTitle,inspector,objectList,legendDetails,values);
   diagram.prepend(sidebar);
   root.replaceChildren(header, status, diagram, displaySummary, overflow);
@@ -226,8 +226,8 @@ export function createAnalysisVisualization({root, onRetry = () => {}}) {
   const rowsInto=(container,fields,{exact=false,preview=false}={})=>{
     for(const row of fields){const line=element('p',{'data-av01-field':row.key,...(preview?{'data-av01-preview-field':''}:{})});
       line.append(element('span',{},`${row.label}：`),element('strong',{'data-av01-value':''},fieldText(row,exact)));
-      if(!exact&&finite(row.value)&&row.value!==0&&Math.abs(row.value)<.001)line.append(document.createTextNode('（极小非零值）'));
-      if(!preview&&['Rx','Ry'].includes(row.key)&&finite(row.value))line.append(document.createTextNode(row.value===0?'（零值，无方向）':row.key==='Rx'?(row.value>0?'（向右）':'（向左）'):(row.value>0?'（向上）':'（向下）')));
+      if(!exact&&finite(row.value)&&row.value!==0&&Math.abs(row.value)<.001)line.append(document.createTextNode('（極小非零值）'));
+      if(!preview&&['Rx','Ry'].includes(row.key)&&finite(row.value))line.append(document.createTextNode(row.value===0?'（零值，無方向）':row.key==='Rx'?(row.value>0?'（向右）':'（向左）'):(row.value>0?'（向上）':'（向下）')));
       container.append(line);
     }
   };
@@ -235,14 +235,14 @@ export function createAnalysisVisualization({root, onRetry = () => {}}) {
     const oldDetails=inspector.querySelector('[data-av01-exact]'),wasOpen=oldDetails?.open;
     const keepFocus=oldDetails?.querySelector('summary')===document.activeElement;
     inspector.replaceChildren();const record=view?.objects?.get(selected?objectKey(selected):'');
-    if(!record){inspector.append(element('p',{},'请选择节点、支座或分析段，查看这次分析的工程证据。'));return;}
-    inspector.append(element('h4',{},record.name),element('p',{class:'av01-evidence-note'},'图中为显示精度；完整保存值可按需展开。'));
+    if(!record){inspector.append(element('p',{},'請選擇節點、支座或分析段，檢視這次分析的工程證據。'));return;}
+    inspector.append(element('h4',{},record.name),element('p',{class:'av01-evidence-note'},'圖中為顯示精度；完整儲存值可按需展開。'));
     rowsInto(inspector,record.fields);
-    if(record.relatedSupports?.length)inspector.append(element('p',{},`关联支座：${record.relatedSupports.join('、')}。`));
-    if(record.aggregateReaction)inspector.append(element('p',{},'这里是该节点的合计反力，不分配到个别支座。'));
-    if(record.siblings){const section=element('section');section.append(element('h5',{},'同一构件的各分析段结果'));
+    if(record.relatedSupports?.length)inspector.append(element('p',{},`關聯支座：${record.relatedSupports.join('、')}。`));
+    if(record.aggregateReaction)inspector.append(element('p',{},'這裡是該節點的合計反力，不分配到個別支座。'));
+    if(record.siblings){const section=element('section');section.append(element('h5',{},'同一構件的各分析段結果'));
       for(const sibling of record.siblings)section.append(element('p',{'data-av01-sibling':''},`${sibling.name}：${fieldText(sibling.force)}；${sibling.state}。`));inspector.append(section);}
-    const exact=element('details',{'data-av01-exact':''});exact.open=Boolean(wasOpen);exact.append(element('summary',{},'完整保存值'));
+    const exact=element('details',{'data-av01-exact':''});exact.open=Boolean(wasOpen);exact.append(element('summary',{},'完整儲存值'));
     rowsInto(exact,record.fields,{exact:true});
     if(record.siblings)for(const sibling of record.siblings)exact.append(element('p',{},`${sibling.name}：${fieldText(sibling.force,true)}；${sibling.state}。`));
     inspector.append(exact);if(keepFocus&&isVisible())exact.querySelector('summary').focus({preventScroll:true});
@@ -254,7 +254,7 @@ export function createAnalysisVisualization({root, onRetry = () => {}}) {
     const positions=new Map();
     for(const [key,record] of objects){let button=listButtons.get(key);const parent=objectGroups.get(record.ref.kind);
       if(!button){button=element('button',{type:'button','data-object-kind':record.ref.kind,'data-object-id':record.ref.id});button.addEventListener('click',()=>selectObject(record.ref));const li=element('li');li.append(button);parent.append(li);listButtons.set(key,button);}
-      button.textContent=record.name+(record.maximumCandidate?' · 最大位移候选':'');
+      button.textContent=record.name+(record.maximumCandidate?' · 最大位移候選':'');
       if(record.maximumCandidate)button.dataset.av01MaximumCandidate='';else delete button.dataset.av01MaximumCandidate;
       button.setAttribute('aria-pressed',String(selected&&objectKey(selected)===key));
       const index=positions.get(record.ref.kind)||0;if(parent.children[index]!==button.parentElement)parent.insertBefore(button.parentElement,parent.children[index]||null);positions.set(record.ref.kind,index+1);
@@ -267,25 +267,25 @@ export function createAnalysisVisualization({root, onRetry = () => {}}) {
     body.replaceChildren();displacementBody.replaceChildren();loadBody.replaceChildren();exactScale.hidden=true;
     for(const [key,{input,reason}] of controlRows) {
       const available=Boolean(view?.available && (key==='deformation'?view.deformation.available:view[`${key}Available`]));
-      input.disabled=!available;input.checked=available&&layers[key];reason.textContent=available?'':'（暂不可用）';reason.hidden=available;
+      input.disabled=!available;input.checked=available&&layers[key];reason.textContent=available?'':'（暫不可用）';reason.hidden=available;
     }
-    if (!view?.available) { svg.replaceChildren();legend.textContent='';legend.hidden=true;legendDetails.hidden=true;displaySummary.hidden=true;retry.hidden=loadState!=='ERROR';status.textContent=({LOADING:'正在载入所选分析的结构视图…',ERROR:'结构视图暂时无法载入，请重试。',DENIED:'无权查看这次分析，结构视图已清除。',UNAVAILABLE:'这次分析的结构视图暂不可用，请查看已有数值资料。'})[loadState]||(projection?'这次分析的结构视图暂不可用，请查看已有数值资料。':'请选择分析记录。');root.dataset.av01Availability='UNAVAILABLE';values.hidden=true;overflow.hidden=true;return; }
+    if (!view?.available) { svg.replaceChildren();legend.textContent='';legend.hidden=true;legendDetails.hidden=true;displaySummary.hidden=true;retry.hidden=loadState!=='ERROR';status.textContent=({LOADING:'正在載入所選分析的結構檢視…',ERROR:'結構檢視暫時無法載入，請重試。',DENIED:'無權檢視這次分析，結構檢視已清除。',UNAVAILABLE:'這次分析的結構檢視暫不可用，請檢視已有數值資料。'})[loadState]||(projection?'這次分析的結構檢視暫不可用，請檢視已有數值資料。':'請選擇分析記錄。');root.dataset.av01Availability='UNAVAILABLE';values.hidden=true;overflow.hidden=true;return; }
     root.dataset.av01Availability='READY';values.hidden=false;legend.hidden=false;legendDetails.hidden=false;displaySummary.hidden=false;retry.hidden=true;
     if (!viewTransform) { const size=svg.getBoundingClientRect();const displaced=layers.deformation&&view.deformation.available?displacedAnalysisNodes(view.nodes,view.deformation.alpha):null;viewTransform=fitAnalysisVisualization(displaced?[...view.nodes,...displaced]:view.nodes,size.width,size.height,VISUAL_CALIBRATION); }
     const rendered=renderAnalysisVisualization(svg,view,{layers,viewTransform,alpha:view.deformation.alpha,selected});
     for(const [key,button] of listButtons)button.setAttribute('aria-pressed',String(Boolean(selected&&objectKey(selected)===key)));
     overflow.hidden=!rendered.overflow;
-    const descriptions=['坐标 mm；力 N。箭头长度经过显示缩放，请以数值为准。尺寸标注为保存的原始节点范围，不量测变形图。'];
-    descriptions.push(rendered.deformationOn?'原始结构：浅灰虚线；变形结构：主线。':'原始结构：主线。');
-    if(layers.forceStates&&view.forceStatesAvailable) descriptions.push('拉伸：红色实线；压缩：蓝色长虚线；近零力：灰色点线；混合状态：紫色点划线，按各分析段查看。');
-    if(layers.reactions&&view.reactionsAvailable) descriptions.push('支座反力：绿色，由原始节点向外。');
-    if(layers.loads&&view.loadsAvailable) descriptions.push(view.loads.length?'外部荷载：橙色，指向原始节点；逐笔显示。':'本次未保存外部荷载。');
-    if(view.maximumCandidates.length) descriptions.push(`最大位移候选（圈标）：${view.maximumCandidates.map(id=>view.labels.analysisNode(id)).join('、')}。`);
+    const descriptions=['座標 mm；力 N。箭頭長度經過顯示縮放，請以數值為準。尺寸標註為儲存的原始節點範圍，不量測變形圖。'];
+    descriptions.push(rendered.deformationOn?'原始結構：淺灰虛線；變形結構：主線。':'原始結構：主線。');
+    if(layers.forceStates&&view.forceStatesAvailable) descriptions.push('拉伸：紅色實線；壓縮：藍色長虛線；近零力：灰色點線；混合狀態：紫色點劃線，按各分析段檢視。');
+    if(layers.reactions&&view.reactionsAvailable) descriptions.push('支座反力：綠色，由原始節點向外。');
+    if(layers.loads&&view.loadsAvailable) descriptions.push(view.loads.length?'外部荷載：橙色，指向原始節點；逐筆顯示。':'本次未儲存外部荷載。');
+    if(view.maximumCandidates.length) descriptions.push(`最大位移候選（圈標）：${view.maximumCandidates.map(id=>view.labels.analysisNode(id)).join('、')}。`);
     legend.textContent=descriptions.join(' ');
-    displaySummary.textContent='坐标 mm；力 N。箭头长度经过显示缩放，请以数值为准。'+(layers.deformation&&view.deformation.available ? ` AUTO ×${formatVisualizationNumber(view.deformation.alpha)} · 最大位移 ${formatVisualizationNumber(view.deformation.maximumMm)} mm。` : '');
-    status.textContent=!rendered.available && !rendered.hidden ? '这次分析的结构视图暂不可用，请查看已有数值资料。' : view.reactionsAvailable ? (view.reactions.length && view.reactions.every(row=>row.rx_N===0&&row.ry_N===0) ? '本次支座反力均为 0 N（无方向箭头）。' : '结构视图已载入。') : '支座反力暂不可用；仍可查看原始结构。';
+    displaySummary.textContent='座標 mm；力 N。箭頭長度經過顯示縮放，請以數值為準。'+(layers.deformation&&view.deformation.available ? ` AUTO ×${formatVisualizationNumber(view.deformation.alpha)} · 最大位移 ${formatVisualizationNumber(view.deformation.maximumMm)} mm。` : '');
+    status.textContent=!rendered.available && !rendered.hidden ? '這次分析的結構檢視暫不可用，請檢視已有數值資料。' : view.reactionsAvailable ? (view.reactions.length && view.reactions.every(row=>row.rx_N===0&&row.ry_N===0) ? '本次支座反力均為 0 N（無方向箭頭）。' : '結構檢視已載入。') : '支座反力暫不可用；仍可檢視原始結構。';
     for(const row of view.nodes) {const tr=element('tr');tr.append(element('th',{scope:'row'},view.labels.analysisNode(row.analysis_node_id)),element('td',{},formatVisualizationNumber(row.displacement?.ux_mm,{exact:true})),element('td',{},formatVisualizationNumber(row.displacement?.uy_mm,{exact:true})));displacementBody.append(tr);}
-    if(layers.deformation&&rendered.deformationOn){exactScale.hidden=false;exactScale.textContent=`显示倍率原值 ${String(rendered.alpha)}×；最大位移 ${formatVisualizationNumber(view.deformation.maximumMm,{exact:true})} mm。`;}
+    if(layers.deformation&&rendered.deformationOn){exactScale.hidden=false;exactScale.textContent=`顯示倍率原值 ${String(rendered.alpha)}×；最大位移 ${formatVisualizationNumber(view.deformation.maximumMm,{exact:true})} mm。`;}
     for(const row of view.loads) {
       const tr=element('tr',{'data-av01-load-row':''});
       tr.append(element('th',{scope:'row'},`${view.labels.label('NODE_LOAD',row.load_id)} · ${view.labels.analysisNode(row.analysis_node_id)}`),

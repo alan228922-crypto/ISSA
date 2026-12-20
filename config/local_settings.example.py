@@ -1,4 +1,4 @@
-"""本机开发配置示例；复制为local_settings.py，真实密钥只从环境读取。"""
+"""本機開發配置示例；複製為local_settings.py，真實金鑰只從環境讀取。"""
 import os
 from pathlib import Path
 from .settings import *

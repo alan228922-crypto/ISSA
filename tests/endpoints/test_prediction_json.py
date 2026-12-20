@@ -472,7 +472,7 @@ def test_prediction_read_and_completion_hide_cross_project_ids(
 ):
     project_with_two_members.refresh_from_db()
     other_project = Project.objects.create(
-        event=project_with_two_members.event, owner_user=owner, name="另一个项目"
+        event=project_with_two_members.event, owner_user=owner, name="另一個專案"
     )
     prediction = Prediction.objects.create(
         project=project_with_two_members,

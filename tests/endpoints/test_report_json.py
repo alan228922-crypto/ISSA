@@ -135,7 +135,7 @@ def test_failed_run_returns_report_unavailable_error(analyzed_project, client, s
         "ok": False,
         "error": {
             "code": "REPORT_ANALYSIS_NOT_SUCCESS",
-            "message": "该分析尚未成功完成，暂时无法生成计算书资料。",
+            "message": "該分析尚未成功完成，暫時無法生成計算書資料。",
             "details": {"analysis_run_id": run.id, "analysis_status": status},
         },
     }

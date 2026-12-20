@@ -285,7 +285,7 @@ def _locked_reflection(reflection):
 
 
 def create_reflection(*, run, actor):
-    # 只有分析成功且學生已看過結果後，才可以建立反思，避免提前看到答案。
+    # 只有分析成功且學生已看過結果後，才可以建立反思，避擴音前看到答案。
     with transaction.atomic():
         try:
             run = AnalysisRun.objects.select_related("project__event", "model_revision").get(
@@ -371,8 +371,8 @@ def _current_predictions(project):
 
 def discover_current_prediction(project, actor=None):
     """Return the sole current-draft Prediction, or fail closed on ambiguity."""
-    # 未显式传 actor 的既有内部调用仍以 owner 权限读取；两条路径都
-    # 经过当前持久化 Event 状态，不能靠 HTTP wrapper 或缓存状态保护。
+    # 未顯式傳 actor 的既有內部呼叫仍以 owner 許可權讀取；兩條路徑都
+    # 經過當前持久化 Event 狀態，不能靠 HTTP wrapper 或快取狀態保護。
     reader = actor if actor is not None else project.owner_user
     if not can_view_project(reader, project):
         raise PredictionError('PROJECT_READ_DENIED', 403)

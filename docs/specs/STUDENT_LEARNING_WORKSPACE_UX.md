@@ -29,8 +29,8 @@ This contract freezes interaction and presentation only. It neither changes the 
 A first-time student can use one Project Workspace in a browser to complete:
 
 ```text
-建模 → 模型检查 → 预测（可跳过）→ 分析 → 理解结果 → Compare → Explain
-→ 反思（可跳过）→ 返回模型继续修改
+建模 → 模型檢查 → 預測（可跳過）→ 分析 → 理解結果 → Compare → Explain
+→ 反思（可跳過）→ 返回模型繼續修改
 ```
 
 The student must not need raw JSON, solver arrays, FEM internal numbering, or an expert FEM parameter panel. Solver calculations remain backstage; the learning outcome is foregrounded.
@@ -43,7 +43,7 @@ The M5 workspace is one server-rendered Project page enhanced with Vanilla JavaS
 |---|---|
 | Left | Modeling tools and the selected object's properties. |
 | Center | Persistent SVG structural canvas for modeling, selection, and stage-specific overlays. |
-| Right | Stage-based learning workflow: ① 建模, ② 预测, ③ 分析, ④ 理解, ⑤ 反思. |
+| Right | Stage-based learning workflow: ① 建模, ② 預測, ③ 分析, ④ 理解, ⑤ 反思. |
 | Bottom | CAD-style status bar: `X`, `Y`, `ΔL`, `Angle`, `ORTHO`, `SNAP`. |
 
 The canvas remains visible whenever practical during Prediction, Result, Explain, and Reflection. Only the relevant overlay is shown: base model, Prediction, actual result, or Compare; overlays are never indiscriminately stacked.
@@ -52,9 +52,9 @@ The canvas remains visible whenever practical during Prediction, Result, Explain
 
 M5 is a lightweight CAD-style structural model editor. Mouse input performs picking, selecting, and geometric pointing. Keyboard input supplies exact coordinates, distances, angles, confirmation, and cancellation. The property panel supports inspection and exact post-editing; it does not replace direct canvas input.
 
-The P0 modeling tool set is: **选择、节点、构件、连接、支座、荷载**. Student copy says “构件”, never `AnalysisElement`.
+The P0 modeling tool set is: **選擇、節點、構件、連線、支座、荷載**. Student copy says “構件”, never `AnalysisElement`.
 
-For member drawing, the interaction is: choose the 构件 tool → select a start point → move pointer while a preview is shown → click or enter numeric input → confirm. The dynamic display always shows current `X`, `Y`, distance, and angle.
+For member drawing, the interaction is: choose the 構件 tool → select a start point → move pointer while a preview is shown → click or enter numeric input → confirm. The dynamic display always shows current `X`, `Y`, distance, and angle.
 
 ### Coordinate grammar
 
@@ -144,7 +144,7 @@ Valid complete numeric input (`x,y`, `@dx,dy`, or `length<angle`) is the authori
 
 ORTHO is a drawing aid only. When on, it preferentially locks a drawing preview to global horizontal or vertical direction. It is not a mechanics constraint and does not change supports, degrees of freedom, or analysis assumptions.
 
-Intersection Snap may detect, highlight, and use the geometric crossing as a pointing location. It must never create a structural Connection automatically. At a geometric crossing without an explicit Connection, the UI explicitly says: **“这里有构件交叉，但尚未建立连接。”** A Connection is created only by the explicit 连接 tool and subsequent server validation. This preserves `Intersection ≠ Connection` and `PhysicalMember ≠ AnalysisElement`.
+Intersection Snap may detect, highlight, and use the geometric crossing as a pointing location. It must never create a structural Connection automatically. At a geometric crossing without an explicit Connection, the UI explicitly says: **“這裡有構件交叉，但尚未建立連線。”** A Connection is created only by the explicit 連線 tool and subsequent server validation. This preserves `Intersection ≠ Connection` and `PhysicalMember ≠ AnalysisElement`.
 
 ### O-M5-CAD-05 — Structural Editor Action Contract
 
@@ -168,31 +168,31 @@ The canonical view is the O-M5-CAD-04 affine world-to-CSS transform `{a,b,c,d,e,
 
 ## 5. Modeling, draft, and revision UX
 
-The workspace shows the server-authoritative current draft version, for example **“当前草稿 v4”**. Local edits remain clearly marked as unsaved; Save sends the complete physical draft with its expected draft version. A successful save replaces the displayed version with the server response. Model Check uses that current saved version and does not create an AnalysisRun.
+The workspace shows the server-authoritative current draft version, for example **“當前草稿 v4”**. Local edits remain clearly marked as unsaved; Save sends the complete physical draft with its expected draft version. A successful save replaces the displayed version with the server response. Model Check uses that current saved version and does not create an AnalysisRun.
 
 On stale-draft rejection, the UI explains: what happened, why the page is older, and how to recover (reload the newest model before retrying). It must not merge concurrent drafts in the browser or fabricate a new version.
 
-Every AnalysisRun is labelled with its immutable source draft version. When the current draft differs, result-related panels state: **“这个分析结果属于上一版结构，不能代表当前草稿。”** The old result remains historical evidence and may be viewed under read authorization; it cannot be presented as the current draft's result. M5 creates no DesignIteration domain.
+Every AnalysisRun is labelled with its immutable source draft version. When the current draft differs, result-related panels state: **“這個分析結果屬於上一版結構，不能代表當前草稿。”** The old result remains historical evidence and may be viewed under read authorization; it cannot be presented as the current draft's result. M5 creates no DesignIteration domain.
 
 ## 6. Learning workflow
 
 The right panel communicates progress as guidance, not a hard gate:
 
 1. **建模** — edit, save, and Model Check the physical draft.
-2. **预测** — “先猜一猜”; explicitly offers **“跳过预测，直接分析”**.
+2. **預測** — “先猜一猜”; explicitly offers **“跳過預測，直接分析”**.
 3. **分析** — submit the existing Analyze request for the current saved draft and, if applicable, its completed Prediction.
 4. **理解** — present results, Compare, and Explain with progressive disclosure.
-5. **反思** — “建议记录这次分析后的想法”; explicitly offers **“稍后再说”**.
+5. **反思** — “建議記錄這次分析後的想法”; explicitly offers **“稍後再說”**.
 
 Skipped Prediction and skipped/absent Reflection never block save, Model Check, Analyze, result access, or further editing.
 
 ## 7. Prediction UX
 
-Prediction is student-owner authoring only and is a hypothesis, never Solver input or an examination. The canvas is used to choose the maximum-displacement `PhysicalPointRef` and to identify the representative ordered path. The path prompt is: **“请选择你认为比较关键的一条传力路径。”** It must not say “正确传力路径”.
+Prediction is student-owner authoring only and is a hypothesis, never Solver input or an examination. The canvas is used to choose the maximum-displacement `PhysicalPointRef` and to identify the representative ordered path. The path prompt is: **“請選擇你認為比較關鍵的一條傳力路徑。”** It must not say “正確傳力路徑”.
 
-For every current PhysicalMember, the student chooses exactly one visible option: **受拉、受压、近似零力、不确定**. These map only to the existing prediction contract choices `TENSION`, `COMPRESSION`, `ZERO_FORCE`, and `UNSURE`. “近似零力” is student-facing wording; it does not expose or alter the numerical residual-cleanup rule.
+For every current PhysicalMember, the student chooses exactly one visible option: **受拉、受壓、近似零力、不確定**. These map only to the existing prediction contract choices `TENSION`, `COMPRESSION`, `ZERO_FORCE`, and `UNSURE`. “近似零力” is student-facing wording; it does not expose or alter the numerical residual-cleanup rule.
 
-After a completed Prediction is linked to an AnalysisRun, it is immutable. Workspace reload resumes the sole current-draft DRAFT or COMPLETED Prediction under O-M5-P01; it never creates a second Prediction. A current DRAFT is not auto-bound: the student may complete it or select “跳过预测，直接分析”, which sends `prediction_id = null`. A current COMPLETED Prediction may be explicitly bound. If legacy data is ambiguous, the Workspace presents `PREDICTION_AMBIGUOUS` with **“当前预测记录存在数据歧义，暂时无法继续使用预测。请联系管理员处理。”** and does not select a Prediction. A Prediction from an old draft is visibly historical/stale rather than reused for the new draft. No score, grade, correctness percentage, ranking, selector, or forced completion is introduced.
+After a completed Prediction is linked to an AnalysisRun, it is immutable. Workspace reload resumes the sole current-draft DRAFT or COMPLETED Prediction under O-M5-P01; it never creates a second Prediction. A current DRAFT is not auto-bound: the student may complete it or select “跳過預測，直接分析”, which sends `prediction_id = null`. A current COMPLETED Prediction may be explicitly bound. If legacy data is ambiguous, the Workspace presents `PREDICTION_AMBIGUOUS` with **“當前預測記錄存在資料歧義，暫時無法繼續使用預測。請聯絡管理員處理。”** and does not select a Prediction. A Prediction from an old draft is visibly historical/stale rather than reused for the new draft. No score, grade, correctness percentage, ranking, selector, or forced completion is introduced.
 
 ## 8. Analyze and result disclosure
 
@@ -200,9 +200,9 @@ Analyze first performs the existing server-side model/authorization path. A fail
 
 For a successful run, the workspace presents results in this fixed progressive-disclosure order:
 
-1. **发生了什么？** Maximum displacement, tension members, compression members, and approximate-zero members, plus an optional Prediction comparison entry point.
-2. **为什么？** Deterministic Explain blocks and their linked member evidence.
-3. **工程数据** Raw authoritative engineering values and segment evidence for inspection, not as the first screen.
+1. **發生了什麼？** Maximum displacement, tension members, compression members, and approximate-zero members, plus an optional Prediction comparison entry point.
+2. **為什麼？** Deterministic Explain blocks and their linked member evidence.
+3. **工程資料** Raw authoritative engineering values and segment evidence for inspection, not as the first screen.
 
 Result state is conveyed by text, symbol/line treatment, and focusable labels as well as color. Color alone is never the sole carrier of force state or selection.
 
@@ -212,13 +212,13 @@ Compare is a disclosure of deterministic backend facts. Student-facing labels ar
 
 | Backend state | Student wording |
 |---|---|
-| `MATCH` | 和预测一致 |
-| `MISMATCH` | 和预测不同 |
-| `UNSURE` | 之前选择“不确定” |
-| `NOT_COMPARABLE` | 暂不比较 |
-| `NO_PREDICTION` | 未进行预测，仍可查看分析说明。 |
+| `MATCH` | 和預測一致 |
+| `MISMATCH` | 和預測不同 |
+| `UNSURE` | 之前選擇“不確定” |
+| `NOT_COMPARABLE` | 暫不比較 |
+| `NO_PREDICTION` | 未進行預測，仍可檢視分析說明。 |
 
-`NO_PREDICTION`, `UNSURE`, `NOT_COMPARABLE`, and skipped prediction are normal learning states, not errors. The UI never says “正确/错误”, assigns a score, or claims one unique solver-truth load path.
+`NO_PREDICTION`, `UNSURE`, `NOT_COMPARABLE`, and skipped prediction are normal learning states, not errors. The UI never says “正確/錯誤”, assigns a score, or claims one unique solver-truth load path.
 
 When a PhysicalMember projects to `MIXED`, the UI says that one physical member can correspond to multiple analysis segments and those positions have different force states. It exposes the supplied segment evidence and does not force a single state or verdict.
 
@@ -237,15 +237,15 @@ The selected item has a text name and non-color focus indication. If the selecte
 
 Reflection is AnalysisRun-scoped, optional, and follows its existing `DRAFT → COMPLETED` lifecycle. The workspace provides the three fixed prompts:
 
-1. “我原本是怎么判断这个结构的？”
-2. “哪些分析结果和我的预想不同？”
-3. “下一版我想修改什么，或重新观察什么？”
+1. “我原本是怎麼判斷這個結構的？”
+2. “哪些分析結果和我的預想不同？”
+3. “下一版我想修改什麼，或重新觀察什麼？”
 
 The student may save a partial DRAFT explicitly, edit it, or clear a field. Complete is an explicit action. A completed Reflection is read-only and must clearly say it cannot be modified. Reflection remains a Soft Gate; it never blocks a later model edit or Analyze. M5 adds no standalone DesignRationale or DesignIteration aggregate.
 
 ## 12. Read-only Manager and Developer UX
 
-The workspace honours existing server-side Project-read authorization. Assigned Managers and Developers may inspect read-authorized project/results; student learning evidence follows its specialist visibility contracts (notably, only completed Reflection is visible to those roles). They receive a clear **“只读查看”** state and no student-authoring controls for Prediction or Reflection.
+The workspace honours existing server-side Project-read authorization. Assigned Managers and Developers may inspect read-authorized project/results; student learning evidence follows its specialist visibility contracts (notably, only completed Reflection is visible to those roles). They receive a clear **“只讀檢視”** state and no student-authoring controls for Prediction or Reflection.
 
 Manager write access to a student project remains false by default. Developer maintenance authority is not reinterpreted as a normal student-learning authoring flow. The FINISHED_GRACE page behavior is not frozen here: Master O-003 remains open, so the workspace must defer final view/edit/analyze presentation to the existing server decision.
 
@@ -253,11 +253,11 @@ Manager write access to a student project remains false by default. Developer ma
 
 Every student-facing error follows this order:
 
-1. **发生了什么** — concise outcome.
-2. **为什么** — a safe, understandable cause supplied or mapped by the backend.
-3. **可以怎么处理** — the next safe action, such as correcting a support, saving, or reloading a stale draft.
+1. **發生了什麼** — concise outcome.
+2. **為什麼** — a safe, understandable cause supplied or mapped by the backend.
+3. **可以怎麼處理** — the next safe action, such as correcting a support, saving, or reloading a stale draft.
 
-Machine codes are optional expandable **技术信息**, not primary student copy. Normal learning states listed in §9 are not errors.
+Machine codes are optional expandable **技術資訊**, not primary student copy. Normal learning states listed in §9 are not errors.
 
 The keyboard can reach tools, dynamic fields, property fields, workflow actions, result rows, and status indicators. Focus is visible; controls have programmatic names; status/error changes are announced accessibly; and contrast/text labels prevent reliance on color. Pan/zoom/fit controls have keyboard alternatives. Canvas pointer affordances are supplemented by the exact keyboard grammar and property panel.
 
@@ -291,7 +291,7 @@ Student opens the Workspace, builds a simple truss, saves/checks it, completes P
 
 ### Scenario B — Soft Gate
 
-Student models/checks, selects “跳过预测，直接分析”, analyzes, reaches Result, sees Compare as no-prediction/unavailable rather than an error, uses Explain, selects “稍后再说”, and continues editing. Neither skipped step blocks the flow.
+Student models/checks, selects “跳過預測，直接分析”, analyzes, reaches Result, sees Compare as no-prediction/unavailable rather than an error, uses Explain, selects “稍後再說”, and continues editing. Neither skipped step blocks the flow.
 
 ### Scenario C — CAD Precision
 
@@ -311,20 +311,20 @@ M5 UX implementation is complete only when a server-rendered single Workspace wi
 
 ## 19. POC V1 reconciliation status（2026-09-21）
 
-BCG-M5-01、BCG-M5-02、BCG-M5-03 已由 Workspace read/bootstrap、current Prediction discovery 与 server-rendered Workspace/static assets 分别解决。它们保留在 §15 作为 Gate 0A 的历史记录，不再是当前 capability gap。
+BCG-M5-01、BCG-M5-02、BCG-M5-03 已由 Workspace read/bootstrap、current Prediction discovery 與 server-rendered Workspace/static assets 分別解決。它們保留在 §15 作為 Gate 0A 的歷史記錄，不再是當前 capability gap。
 
-真实 Playwright 旅程 `tests/browser/test_poc_v1_student_journey.py` 只使用公开页面与控件，覆盖 Scenario A、显式 Run 历史恢复和空白项目第一根构件。补充浏览器回归覆盖 Soft Gate、CAD 解析/捕捉、Intersection ≠ Connection、只读角色、依赖删除保护、1024px 桌面布局与技术错误折叠。
+真實 Playwright 旅程 `tests/browser/test_poc_v1_student_journey.py` 只使用公開頁面與控制元件，覆蓋 Scenario A、顯式 Run 歷史恢復和空白專案第一根構件。補充瀏覽器迴歸覆蓋 Soft Gate、CAD 解析/捕捉、Intersection ≠ Connection、只讀角色、依賴刪除保護、1024px 桌面佈局與技術錯誤摺疊。
 
-Level 1 现在以“荷载 → 支座 → 传力路径”的谨慎观察顺序呈现后端事实，使用对象标签与舍入显示值；源数值仍保持不变。机器码仅位于折叠的“技术信息”中。任何不稳定提示都要求检查支座、连接、孤立节点与整体稳定性，不宣称唯一失稳机制。
+Level 1 現在以“荷載 → 支座 → 傳力路徑”的謹慎觀察順序呈現後端事實，使用物件標籤與舍入顯示值；源數值仍保持不變。機器碼僅位於摺疊的“技術資訊”中。任何不穩定提示都要求檢查支座、連線、孤立節點與整體穩定性，不宣稱唯一失穩機制。
 
 ## 20. Frontend contract closure status（2026-09-23）
 
-状态：**POC V1 FRONTEND CONTRACT COMPLETE — MANUAL PRODUCT ACCEPTANCE PENDING**。本轮确认的前端 P1 与 P2 差距均已归零，并补入 transient CAD feedback、初学者稳定标签、MIXED 分段证据、Canvas→教学项目焦点、持久化事实流程投影、键盘视图控制与多视窗核验。所有变更停留在交互与教学呈现边界，没有修改 mechanics、idealization、postprocess 或结果 schema。
+狀態：**POC V1 FRONTEND CONTRACT COMPLETE — MANUAL PRODUCT ACCEPTANCE PENDING**。本輪確認的前端 P1 與 P2 差距均已歸零，並補入 transient CAD feedback、初學者穩定標籤、MIXED 分段證據、Canvas→教學專案焦點、持久化事實流程投影、鍵盤檢視控制與多視窗核驗。所有變更停留在互動與教學呈現邊界，沒有修改 mechanics、idealization、postprocess 或結果 schema。
 
-Euler 自动产品行为的成功条件标记为 `SPEC_CONFLICT`，继续由 O-001 阻塞；本轮没有实现或暗示任何 K、控制轴或风险等级政策。
+Euler 自動產品行為的成功條件標記為 `SPEC_CONFLICT`，繼續由 O-001 阻塞；本輪沒有實現或暗示任何 K、控制軸或風險等級政策。
 
 ## 21. UX V2 student-first implementation（2026-09-24）
 
-状态：**UX V2 IMPLEMENTED — MANUAL PRODUCT ACCEPTANCE PENDING**。在原有 M5/M6 与 POC V1 权威契约之上，界面改为一个 Project 的六阶段学习流程：建模、检查、预测（可选）、分析、理解、总结。Canvas 保持建模主视觉；工具、对象属性、精确绘制和 Material/Section 按当前任务逐级显示。理解阶段先给结论，再提供预测对比、解释和技术数据；总结阶段的计算依据、学生自行填写的设计说明与可选反思绑定显式选择的同一 AnalysisRun。
+狀態：**UX V2 IMPLEMENTED — MANUAL PRODUCT ACCEPTANCE PENDING**。在原有 M5/M6 與 POC V1 權威契約之上，介面改為一個 Project 的六階段學習流程：建模、檢查、預測（可選）、分析、理解、總結。Canvas 保持建模主視覺；工具、物件屬性、精確繪製和 Material/Section 按當前任務逐級顯示。理解階段先給結論，再提供預測對比、解釋和技術資料；總結階段的計算依據、學生自行填寫的設計說明與可選反思繫結顯式選擇的同一 AnalysisRun。
 
-安全定位仅在 validation issue 能唯一对应当前 Physical Draft 对象时出现；`entity_refs` 不能可靠映射时只显示文字问题，绝不猜测对象。键盘页签、可读保存状态、非颜色受力语义与 1024×768／1280×800／1440×900 桌面视窗均纳入浏览器回归。此轮未修改力学数值权威、授权、purge、开放决策或 Report/Reasoning 数据契约。Product Owner 人工体验与验收仍待进行。
+安全定位僅在 validation issue 能唯一對應當前 Physical Draft 物件時出現；`entity_refs` 不能可靠對映時只顯示文字問題，絕不猜測物件。鍵盤頁籤、可讀儲存狀態、非顏色受力語義與 1024×768／1280×800／1440×900 桌面視窗均納入瀏覽器迴歸。此輪未修改力學數值權威、授權、purge、開放決策或 Report/Reasoning 資料契約。Product Owner 人工體驗與驗收仍待進行。

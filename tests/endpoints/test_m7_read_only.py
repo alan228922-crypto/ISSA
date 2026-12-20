@@ -113,7 +113,7 @@ def test_grace_blocks_every_project_resource_post(context, client, action):
     from materials.models import Strip
     from tests.application.test_m7_resource_guards import resource_state
     owner, project, material, section = context
-    strip = Strip.objects.create(owner_user=owner, name='条材', width_mm=2, thickness_mm=1, material=material)
+    strip = Strip.objects.create(owner_user=owner, name='條材', width_mm=2, thickness_mm=1, material=material)
     project.event.status = 'FINISHED_GRACE'
     project.event.save()
     path = {'materials/edit':f'materials/{material.pk}/edit', 'materials/delete':f'materials/{material.pk}/delete',
@@ -153,5 +153,5 @@ def test_grace_owner_readonly_header_does_not_misidentify_owner(context, client)
     project.event.save()
     client.force_login(owner)
     response = client.get(f'/projects/{project.pk}/workspace/')
-    assert '只读（项目所有者）' in response.content.decode()
-    assert '只读（非项目所有者）' not in response.content.decode()
+    assert '只讀（專案所有者）' in response.content.decode()
+    assert '只讀（非專案所有者）' not in response.content.decode()

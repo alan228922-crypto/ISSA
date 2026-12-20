@@ -1,4 +1,4 @@
-"""輸入驗證必須在矩陣運算前報告可定位的機器代碼，不依賴 UI 文案。"""
+"""輸入驗證必須在矩陣運算前報告可定位的機器程式碼，不依賴 UI 文案。"""
 from dataclasses import replace, FrozenInstanceError
 import pytest
 

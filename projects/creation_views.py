@@ -1,4 +1,4 @@
-"""项目创建的薄 SSR adapter；学生只提交名称，不提交归属与 schema。"""
+"""專案建立的薄 SSR adapter；學生只提交名稱，不提交歸屬與 schema。"""
 import logging
 
 from django.contrib.auth.decorators import login_required
@@ -13,16 +13,16 @@ from .forms import ProjectCreateForm
 logger = logging.getLogger(__name__)
 
 ERROR_COPY = {
-    'PROJECT_CREATE_DENIED': '目前无法创建项目。请确认账号有效，并已取得此赛事的参赛资格。',
-    'EVENT_NOT_ACTIVE': '赛事尚未开放或已结束，不能创建项目。请返回赛事页查看现有项目。',
-    'EVENT_PURGED': '此赛事已关闭，不能创建或进入项目。请返回赛事页。',
-    'EVENT_ACCESS_EXPIRED': '此赛事的操作期限已结束，不能创建项目。请返回赛事页。',
-    'EVENT_NOT_FOUND': '找不到此赛事。请返回赛事页重新选择。',
-    'PROJECT_MULTIPLE_EXISTING': '此赛事中已有多个项目，请返回赛事页选择现有项目。',
-    'PROJECT_EXISTING_UNAVAILABLE': '已有项目暂时无法继续。请返回赛事页查看项目，或联系老师。',
-    'PROJECT_CREATE_BUSY': '目前操作繁忙，项目尚未确认创建。请稍后重试或返回赛事页查看。',
-    'INVALID_PROJECT_NAME': '请填写有效的项目名称（最多 200 个字）。',
-    'INVALID_REQUEST': '无法提交这些内容。请仅填写项目名称后重试。',
+    'PROJECT_CREATE_DENIED': '目前無法建立專案。請確認賬號有效，並已取得此賽事的參賽資格。',
+    'EVENT_NOT_ACTIVE': '賽事尚未開放或已結束，不能建立專案。請返回賽事頁檢視現有專案。',
+    'EVENT_PURGED': '此賽事已關閉，不能建立或進入專案。請返回賽事頁。',
+    'EVENT_ACCESS_EXPIRED': '此賽事的操作期限已結束，不能建立專案。請返回賽事頁。',
+    'EVENT_NOT_FOUND': '找不到此賽事。請返回賽事頁重新選擇。',
+    'PROJECT_MULTIPLE_EXISTING': '此賽事中已有多個專案，請返回賽事頁選擇現有專案。',
+    'PROJECT_EXISTING_UNAVAILABLE': '已有專案暫時無法繼續。請返回賽事頁檢視專案，或聯絡老師。',
+    'PROJECT_CREATE_BUSY': '目前操作繁忙，專案尚未確認建立。請稍後重試或返回賽事頁檢視。',
+    'INVALID_PROJECT_NAME': '請填寫有效的專案名稱（最多 200 個字）。',
+    'INVALID_REQUEST': '無法提交這些內容。請僅填寫專案名稱後重試。',
 }
 
 
@@ -33,7 +33,7 @@ def project_create(request, event_id):
 
     def error_page(code, status):
         return render(request, 'projects/project_create.html', {
-            'form': form, 'error': ERROR_COPY.get(code, '暂时无法完成操作。请返回赛事页，稍后重试。'),
+            'form': form, 'error': ERROR_COPY.get(code, '暫時無法完成操作。請返回賽事頁，稍後重試。'),
         }, status=status)
 
     event = CompetitionEvent.objects.filter(pk=event_id).first()

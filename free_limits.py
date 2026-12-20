@@ -16,6 +16,6 @@ class FreeLimitsMiddleware:
             window = _requests.setdefault(address, [])
             window[:] = [timestamp for timestamp in window if now - timestamp < 60]
             if len(window) >= 30:
-                return JsonResponse({"ok": False, "error": {"code": "RATE_LIMITED", "message": "分析请求过于频繁，请稍后再试。"}}, status=429)
+                return JsonResponse({"ok": False, "error": {"code": "RATE_LIMITED", "message": "分析請求過於頻繁，請稍後再試。"}}, status=429)
             window.append(now)
         return self.get_response(request)

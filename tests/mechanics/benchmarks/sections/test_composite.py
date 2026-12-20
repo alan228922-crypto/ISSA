@@ -16,7 +16,7 @@ def test_asymmetric_composite_and_translation():
     for dx,dy in [(0,0),(12,-4)]:
         p = composite_properties((Rectangle(4,2,.001,dx,dy), Rectangle(2,2,.002,3+dx,2+dy)))
         # 面積 8:4，重心 (1,2/3)；Ix=4+32/3，Iy=12+24。
-        # 使用面積加權而非密度加權；密度只影響 mass/length。
+        # 使用面積加權而非密度加權；密度隻影響 mass/length。
         assert (p.A_mm2,p.centroid_x_mm,p.centroid_y_mm,p.Ix_mm4,p.Iy_mm4,
                 p.mass_per_length_g_per_mm) == pytest.approx((12,1+dx,2/3+dy,44/3,36,.016),rel=1e-12,abs=1e-12)
 

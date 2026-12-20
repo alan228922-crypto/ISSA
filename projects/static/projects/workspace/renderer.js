@@ -102,7 +102,7 @@ function orientationLayer(svg) {
     const box = svg.getBoundingClientRect();
     const origin = new DOMPoint(box.left + 24, box.bottom - 24).matrixTransform(matrix.inverse());
     const unit = 1 / Math.hypot(matrix.a, matrix.b);
-    const group = element("g", { "data-canvas-orientation": "true", "data-orientation-style": "axes", "pointer-events": "none", "aria-label": "坐标方向：X 向右，Y 向上；非模型原点", transform: `translate(${origin.x} ${origin.y}) scale(${unit})`, fill: "var(--text, #17242c)", stroke: "var(--text, #17242c)", "stroke-width": 1.5 });
+    const group = element("g", { "data-canvas-orientation": "true", "data-orientation-style": "axes", "pointer-events": "none", "aria-label": "座標方向：X 向右，Y 向上；非模型原點", transform: `translate(${origin.x} ${origin.y}) scale(${unit})`, fill: "var(--text, #17242c)", stroke: "var(--text, #17242c)", "stroke-width": 1.5 });
     group.append(element("path", { "data-orientation-axis": "x", d: "M0 0H42", fill: "none" }), element("path", { "data-orientation-axis": "y", d: "M0 0V-42", fill: "none" }));
     group.append(element("path", { d: "M42 0L35 -3V3Z M0 -42L-3 -35H3Z", stroke: "none" }), element("circle", { "data-orientation-origin": "true", r: 2.3, stroke: "none" }));
     for (const [text,x,y] of [["X",48,4],["Y",-3,-49]]) { const label=element("text",{x,y,"font-size":11,"font-family":"var(--mono, monospace)",stroke:"none"});label.textContent=text;group.append(label); }
@@ -175,9 +175,9 @@ function cadPresentationLayer(cad = {}, unit = 1) {
         ? element("path", { d: "M -6 -6 L 6 6 M -6 6 L 6 -6", stroke: "#b54708", "stroke-width": 1.5 })
         : element("rect", { x: -4, y: -4, width: 8, height: 8, fill: "none", stroke: "#196127", "stroke-width": 1 });
     const label = element("text", { x: 10, y: -10, fill: "#172033", "font-size": 11, "font-weight": 600, transform: "scale(1 -1)" });
-    label.textContent = feedback.snapType === "NODE" ? `○ ${feedback.studentLabel || "节点"}` : feedback.snapType === "INT" ? "× 交点" : "□ 网格";
+    label.textContent = feedback.snapType === "NODE" ? `○ ${feedback.studentLabel || "節點"}` : feedback.snapType === "INT" ? "× 交點" : "□ 網格";
     const tooltip = element("title");
-    tooltip.textContent = feedback.unconnectedIntersection ? "几何交点，尚未连接；使用节点工具才会连接。" : label.textContent;
+    tooltip.textContent = feedback.unconnectedIntersection ? "幾何交點，尚未連線；使用節點工具才會連線。" : label.textContent;
     marker.append(shape, label, tooltip);
     group.append(marker);
   }
@@ -196,7 +196,7 @@ export function renderCadPresentation(svg, cad = {}, uiState = {}) {
 
 export function renderSnapIndicator(indicator, resolution) {
   const snapType = ["NODE", "INT", "GRID"].includes(resolution?.snapType) ? resolution.snapType : null;
-  indicator.textContent = snapType ? `SNAP: ${snapType}` : "SNAP: 无";
+  indicator.textContent = snapType ? `SNAP: ${snapType}` : "SNAP: 無";
   indicator.dataset.snapType = snapType || "";
 }
 
@@ -225,7 +225,7 @@ export function renderWorkspace(svg, draft, uiState = {}, coordinates = null) {
     const end = nodePositions.get(member.end_node_client_key);
     if (!start || !end) continue;
     const result = uiState.resultOverlay?.[member.client_key];
-    const group = selectable("PhysicalMember", member.client_key, `${labels.label("PHYSICAL_MEMBER", member.client_key)}${result ? `，结果：${result.label}` : ""}`, uiState);
+    const group = selectable("PhysicalMember", member.client_key, `${labels.label("PHYSICAL_MEMBER", member.client_key)}${result ? `，結果：${result.label}` : ""}`, uiState);
     group.dataset.resultState = result?.state || "";
     group.append(renderMember(member, start, end, unit, { result }));
     layers[0].append(group);
@@ -235,7 +235,7 @@ export function renderWorkspace(svg, draft, uiState = {}, coordinates = null) {
     const connection = connectionByKey.get(support.target_connection_client_key);
     const target = v2 ? nodePositions.get(support.target_node_client_key) : connection && position(connection, nodePositions);
     if (!target) continue;
-    const label = support.support_type === "ROLLER" ? `${labels.label("SUPPORT", support.client_key)}，滚动支座，限制 ${support.restrained_axis}` : `${labels.label("SUPPORT", support.client_key)}，铰支座`;
+    const label = support.support_type === "ROLLER" ? `${labels.label("SUPPORT", support.client_key)}，滾動支座，限制 ${support.restrained_axis}` : `${labels.label("SUPPORT", support.client_key)}，鉸支座`;
     const group = selectable("Support", support.client_key, label, uiState);
     group.append(renderSupport(support, target, unit));
     layers[1].append(group);
@@ -264,14 +264,14 @@ export function renderWorkspace(svg, draft, uiState = {}, coordinates = null) {
     if (v2 && coordinateCounts.get(JSON.stringify([node.x_mm, node.y_mm])) > 1) {
       group.dataset.legacyDuplicateIdentity = "true";
       group.append(element("circle", { cx: point.x, cy: point.y, r: 15 * unit, fill: "none", stroke: "#b45309", "stroke-width": 2 * unit, "stroke-dasharray": `${3 * unit} ${2 * unit}`, "pointer-events": "none" }));
-      const warning = element("title"); warning.textContent = "这里有多个位置相同但彼此不连接的旧模型节点。"; group.append(warning);
+      const warning = element("title"); warning.textContent = "這裡有多個位置相同但彼此不連線的舊模型節點。"; group.append(warning);
     }
     if (v2) {
       const unjoined = unjoinedByNode.get(node.client_key)||[];
       if (unjoined.length) {
         group.dataset.legacyUnjoinedPass = unjoined.join(" ");
         group.append(element("path", { d: `M ${point.x + 12 * unit} ${point.y - 12 * unit} l ${8 * unit} ${-8 * unit} m ${-8 * unit} 0 l ${8 * unit} ${8 * unit}`, fill: "none", stroke: "#b45309", "stroke-width": 2 * unit, "pointer-events": "none" }));
-        const warning = element("title"); warning.textContent = `旧模型中构件 ${unjoined.join("、")} 穿过此节点，但彼此不连接。`; group.append(warning);
+        const warning = element("title"); warning.textContent = `舊模型中構件 ${unjoined.join("、")} 穿過此節點，但彼此不連線。`; group.append(warning);
       }
     }
     layers[3].append(group);

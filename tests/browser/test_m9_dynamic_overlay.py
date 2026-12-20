@@ -1,4 +1,4 @@
-"""动态输入保持可编辑，同时不能盖住正在绘图的几何命中目标。"""
+"""動態輸入保持可編輯，同時不能蓋住正在繪圖的幾何命中目標。"""
 
 import json
 
@@ -125,7 +125,7 @@ def test_dynamic_overlay_keeps_nodes_and_canvas_edges_hittable(public_page, tmp_
             assert 0 <= rect['left'] < rect['right'] <= width, observed
             assert 0 <= rect['top'] < rect['bottom'] <= bounds['top'], observed
         assert page.evaluate('p=>!!document.elementFromPoint(p.x,p.y)?.closest("#workspace-canvas")', point), observed
-    # 字段仍可真正用鼠标点选；Enter 使用既有精确端点流程。
+    # 欄位仍可真正用滑鼠點選；Enter 使用既有精確端點流程。
     length, angle = page.locator('[data-cad-dynamic-length]'), page.locator('[data-cad-dynamic-angle]')
     length.click()
     length.fill('30.5')

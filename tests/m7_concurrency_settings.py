@@ -1,4 +1,4 @@
-"""仅用于 M7 文件型 SQLite 并发验证，不改变应用配置。"""
+"""僅用於 M7 檔案型 SQLite 併發驗證，不改變應用配置。"""
 import os
 from copy import deepcopy
 from config.settings import *  # noqa: F403

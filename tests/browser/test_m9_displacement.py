@@ -14,16 +14,16 @@ def test_displacement_comparison_uses_server_candidates_and_match(m9_page):
         {"analysis_node_id": "node:node-3", "ux_mm": 999.0, "uy_mm": 999.0},
     ]
     view = project_view(m9_page, payload)
-    assert view["displacement"]["predictedLocationLabel"] == "节点 N2"
+    assert view["displacement"]["predictedLocationLabel"] == "節點 N2"
     assert view["displacement"]["locationMatch"] is True
     assert view["displacement"]["maximumMm"] == 0.5
-    assert [row["label"] for row in view["displacement"]["candidates"]] == ["节点 N2", "节点 N3"]
+    assert [row["label"] for row in view["displacement"]["candidates"]] == ["節點 N2", "節點 N3"]
 
 
 def test_ties_display_all_candidates_without_winner(m9_page):
     observed = render_teaching(m9_page, sample_payload(), renderer="renderComparison")
-    assert "预测位置：节点 N2" in observed["text"]
-    assert "节点 N2" in observed["text"] and "节点 N3" in observed["text"]
+    assert "預測位置：節點 N2" in observed["text"]
+    assert "節點 N2" in observed["text"] and "節點 N3" in observed["text"]
     assert "0.5 mm" in observed["text"]
     assert m9_page.locator('[data-maximum-candidate]').count() == 2
     assert "唯一" not in observed["text"]
@@ -47,14 +47,14 @@ def test_zero_ties_and_missing_displacement_are_distinct(m9_page):
     del maximum["facts"]["maximum_displacement_mm"]
     assert project_view(m9_page, payload)["displacement"]["available"] is False
     missing = render_teaching(m9_page, payload, renderer="renderComparison")
-    assert "位移" in missing["text"] and "暂不可用" in missing["text"]
+    assert "位移" in missing["text"] and "暫不可用" in missing["text"]
     assert "0 mm" not in missing["text"]
 
 
 def test_displacement_prediction_has_location_not_magnitude_or_percent(m9_page):
     shown = render_teaching(m9_page, sample_payload(), renderer="renderComparison")
-    assert "预测位置" in shown["text"]
-    assert "%" not in shown["text"] and "预测位移值" not in shown["text"]
+    assert "預測位置" in shown["text"]
+    assert "%" not in shown["text"] and "預測位移值" not in shown["text"]
     assert m9_page.locator('#m9-evidence-test input').count() == 0
 
 
@@ -72,11 +72,11 @@ def test_invalid_candidate_provenance_is_unavailable_not_coordinate_matched(m9_p
         payload["comparison"]["maximum_displacement"]["maximum_displacement_mm"] = 0.6
     assert project_view(m9_page, payload)["displacement"]["available"] is False
     shown = render_teaching(m9_page, payload, renderer="renderComparison")
-    assert "暂不可用" in shown["text"]
+    assert "暫不可用" in shown["text"]
     assert "node:missing" not in shown["text"]
 
 
-@pytest.mark.parametrize(("kind", "expected"), [("CONNECTION", "连接 C2"), ("MEMBER_ENDPOINT", "节点 N3")])
+@pytest.mark.parametrize(("kind", "expected"), [("CONNECTION", "連線 C2"), ("MEMBER_ENDPOINT", "節點 N3")])
 def test_legacy_location_uses_snapshot_provenance(m9_page, kind, expected):
     payload = sample_payload()
     geometry = payload["report"]["report"]["geometry_connectivity"]

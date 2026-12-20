@@ -11,7 +11,7 @@ def event(db):
     from competitions.models import CompetitionEvent
 
     return CompetitionEvent.objects.create(
-        name="赛事 A",
+        name="賽事 A",
         event_code="M3-A",
         competition_date=date(2026, 11, 7),
         starts_at=timezone.make_aware(datetime(2026, 11, 7)),
@@ -102,13 +102,13 @@ def test_section_persists_non_overlapping_composite_and_rejects_overlap(owner):
             {"width_mm": 2.0, "height_mm": 2.0, "density_g_per_mm3": 0.0007, "center_x_mm": 2.0, "center_y_mm": 0.0, "angle_deg": 0.0},
         ],
     }
-    section = create_section(owner=owner, name="组合截面", definition=composite)
+    section = create_section(owner=owner, name="組合截面", definition=composite)
     assert section.section_type == "COMPOSITE"
     assert section.properties_json["A_mm2"] == 8.0
 
     composite["components"][1]["center_x_mm"] = -1.0
     with pytest.raises(SectionServiceError, match="OVERLAP_UNSUPPORTED"):
-        create_section(owner=owner, name="重叠截面", definition=composite)
+        create_section(owner=owner, name="重疊截面", definition=composite)
 
 
 @pytest.mark.django_db
@@ -123,7 +123,7 @@ def test_section_denies_cross_user_strip_reference(owner):
         density_g_per_mm3=Decimal("0.0007"), source_type="MEASURED"
     )
     strip = Strip.objects.create(
-        owner_user=other, material=material, name="条材", width_mm=1, thickness_mm=6
+        owner_user=other, material=material, name="條材", width_mm=1, thickness_mm=6
     )
     definition = {
         "schema_version": "section-definition-v1", "type": "rectangle",

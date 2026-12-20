@@ -12,7 +12,7 @@ def _finite(value):
 
 
 class GeometryNode(models.Model):
-    # 這些資料保存學生正在編輯的 physical draft，不是 Solver 直接使用的分析模型。
+    # 這些資料儲存學生正在編輯的 physical draft，不是 Solver 直接使用的分析模型。
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="geometry_nodes")
     client_key = models.CharField(max_length=128)
     x_mm = models.FloatField()
@@ -29,7 +29,7 @@ class GeometryNode(models.Model):
 
 
 class PhysicalMember(models.Model):
-    # PhysicalMember 保存學生設計中的完整構件，之後才會被轉成 Solver 使用的分析構件。
+    # PhysicalMember 儲存學生設計中的完整構件，之後才會被轉成 Solver 使用的分析構件。
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="physical_members")
     client_key = models.CharField(max_length=128)
     start_geometry_node = models.ForeignKey(GeometryNode, on_delete=models.SET_NULL, null=True, blank=True, related_name="starting_physical_members")
@@ -46,23 +46,23 @@ class PhysicalMember(models.Model):
         super().clean()
         errors = {}
         if self.start_geometry_node_id and self.start_geometry_node.project_id != self.project_id:
-            errors["start_geometry_node"] = "杆件端点必须属于同一项目。"
+            errors["start_geometry_node"] = "杆件端點必須屬於同一專案。"
         if self.end_geometry_node_id and self.end_geometry_node.project_id != self.project_id:
-            errors["end_geometry_node"] = "杆件端点必须属于同一项目。"
+            errors["end_geometry_node"] = "杆件端點必須屬於同一專案。"
         if self.material_id and self.material.owner_user_id != self.project.owner_user_id:
-            errors["material"] = "材料必须属于项目所有者。"
+            errors["material"] = "材料必須屬於專案所有者。"
         if self.section_id and self.section.owner_user_id != self.project.owner_user_id:
-            errors["section"] = "截面必须属于项目所有者。"
+            errors["section"] = "截面必須屬於專案所有者。"
         if self.start_geometry_node_id and self.end_geometry_node_id:
             start, end = self.start_geometry_node, self.end_geometry_node
             if start.x_mm == end.x_mm and start.y_mm == end.y_mm:
-                errors["end_geometry_node"] = "物理杆件不能为零长度。"
+                errors["end_geometry_node"] = "物理杆件不能為零長度。"
         if errors:
             raise ValidationError(errors)
 
 
 class Connection(models.Model):
-    # Connection 是明確的連接點；兩個位置看起來接近，不代表程式會自動把它們連在一起。
+    # Connection 是明確的連線點；兩個位置看起來接近，不代表程式會自動把它們連在一起。
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="connections")
     client_key = models.CharField(max_length=128)
     geometry_node = models.ForeignKey(GeometryNode, on_delete=models.SET_NULL, null=True, blank=True, related_name="connections")
@@ -75,9 +75,9 @@ class Connection(models.Model):
     def clean(self):
         super().clean()
         if self.project_id and self.project.draft_schema_version != "physical-draft-v1":
-            raise ValidationError("Connection 仅属于旧版 Draft。")
+            raise ValidationError("Connection 僅屬於舊版 Draft。")
         if self.geometry_node_id and self.geometry_node.project_id != self.project_id:
-            raise ValidationError({"geometry_node": "连接节点必须属于同一项目。"})
+            raise ValidationError({"geometry_node": "連線節點必須屬於同一專案。"})
 
 
 class ConnectionParticipation(models.Model):
@@ -94,7 +94,7 @@ class ConnectionParticipation(models.Model):
     def clean(self):
         super().clean()
         if self.member_id and self.connection_id and self.member.project_id != self.connection.project_id:
-            raise ValidationError({"member": "参与构件必须属于同一项目。"})
+            raise ValidationError({"member": "參與構件必須屬於同一專案。"})
 
 
 class MemberJointIncidence(models.Model):
@@ -110,9 +110,9 @@ class MemberJointIncidence(models.Model):
     def clean(self):
         super().clean()
         if self.member_id and self.member.project_id != self.project_id:
-            raise ValidationError({"member": "构件必须属于同一项目。"})
+            raise ValidationError({"member": "構件必須屬於同一專案。"})
         if self.node_id and self.node.project_id != self.project_id:
-            raise ValidationError({"node": "节点必须属于同一项目。"})
+            raise ValidationError({"node": "節點必須屬於同一專案。"})
 
 
 class DraftMigrationAudit(models.Model):
@@ -132,8 +132,8 @@ class DraftMigrationAudit(models.Model):
 
 class Support(models.Model):
     class Type(models.TextChoices):
-        PINNED = "PINNED", "铰支座"
-        ROLLER = "ROLLER", "滚动支座"
+        PINNED = "PINNED", "鉸支座"
+        ROLLER = "ROLLER", "滾動支座"
 
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="supports")
     client_key = models.CharField(max_length=128)
@@ -148,17 +148,17 @@ class Support(models.Model):
         super().clean()
         errors = {}
         if self.target_connection_id and self.target_connection.project_id != self.project_id:
-            errors["target_connection"] = "支座连接必须属于同一项目。"
+            errors["target_connection"] = "支座連線必須屬於同一專案。"
         if self.target_node_id and self.target_node.project_id != self.project_id:
-            errors["target_node"] = "支座节点必须属于同一项目。"
+            errors["target_node"] = "支座節點必須屬於同一專案。"
         if self.project_id and self.project.draft_schema_version == "physical-draft-v2" and self.target_connection_id:
-            errors["target_connection"] = "新版支座只能指向节点。"
+            errors["target_connection"] = "新版支座只能指向節點。"
         if self.project_id and self.project.draft_schema_version == "physical-draft-v1" and self.target_node_id:
-            errors["target_node"] = "旧版支座只能指向连接。"
+            errors["target_node"] = "舊版支座只能指向連線。"
         if self.support_type == self.Type.PINNED and self.restrained_axis is not None:
-            errors["restrained_axis"] = "铰支座不设置约束轴。"
+            errors["restrained_axis"] = "鉸支座不設定約束軸。"
         if self.support_type == self.Type.ROLLER and self.restrained_axis not in {"X", "Y"}:
-            errors["restrained_axis"] = "滚动支座只能约束全局 X 或 Y 轴。"
+            errors["restrained_axis"] = "滾動支座只能約束全域性 X 或 Y 軸。"
         if errors:
             raise ValidationError(errors)
 
@@ -167,7 +167,7 @@ class Support(models.Model):
 
 
 class NodeLoad(models.Model):
-    # v1 荷载定位在 Connection；v2 直接定位在 Node。
+    # v1 荷載定位在 Connection；v2 直接定位在 Node。
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="node_loads")
     client_key = models.CharField(max_length=128)
     target_connection = models.ForeignKey(Connection, on_delete=models.SET_NULL, null=True, blank=True, related_name="node_loads")
@@ -183,14 +183,14 @@ class NodeLoad(models.Model):
         super().clean()
         errors = {}
         if self.target_connection_id and self.target_connection.project_id != self.project_id:
-            errors["target_connection"] = "节点荷载连接必须属于同一项目。"
+            errors["target_connection"] = "節點荷載連線必須屬於同一專案。"
         if self.target_node_id and self.target_node.project_id != self.project_id:
-            errors["target_node"] = "荷载节点必须属于同一项目。"
+            errors["target_node"] = "荷載節點必須屬於同一專案。"
         if self.project_id and self.project.draft_schema_version == "physical-draft-v2" and self.target_connection_id:
-            errors["target_connection"] = "新版荷载只能指向节点。"
+            errors["target_connection"] = "新版荷載只能指向節點。"
         if self.project_id and self.project.draft_schema_version == "physical-draft-v1" and self.target_node_id:
-            errors["target_node"] = "旧版荷载只能指向连接。"
+            errors["target_node"] = "舊版荷載只能指向連線。"
         if not _finite(self.fx_N) or not _finite(self.fy_N):
-            errors["fx_N"] = "节点荷载必须是有限数值。"
+            errors["fx_N"] = "節點荷載必須是有限數值。"
         if errors:
             raise ValidationError(errors)

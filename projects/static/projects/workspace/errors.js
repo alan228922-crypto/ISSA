@@ -1,36 +1,36 @@
 export function normalizeApiError(response) {
   const error = response?.error || response || {};
-  return { code: error.code || "REQUEST_FAILED", message: error.message || "请求暂时无法完成。", details: error.details || {} };
+  return { code: error.code || "REQUEST_FAILED", message: error.message || "請求暫時無法完成。", details: error.details || {} };
 }
 
 export function presentWorkspaceError(error) {
   const normalized = normalizeApiError(error);
-  if (normalized.code === "CAD_INPUT_MALFORMED" && normalized.details.input_context === "NODE_DIRECT_XY_ENTRY") return { what: "节点坐标未完成", why: "请输入完整的绝对坐标 X,Y，例如 120,350；支持负数和小数。", nextAction: "修正坐标后按 Enter 确认。" };
-  if (normalized.code === "EDITOR_DEPENDENCY_CONFLICT") return { what: "暂时不能删除这个对象", why: "模型中还有其他对象依赖它。", nextAction: "请先删除或调整依赖该对象的构件、连接、支座或荷载。", technicalCode: normalized.code };
-  if (["SINGULAR_GLOBAL_STIFFNESS", "UNSTABLE_MODEL"].includes(normalized.code)) return { what: "当前模型还不能完成分析", why: "模型可能存在整体稳定性或约束不足，但仅凭这一提示不能确定唯一原因。", nextAction: "请依次检查支座、连接、孤立节点和整体稳定性，再运行模型检查。", technicalCode: normalized.code };
-  if (normalized.code === "STALE_DRAFT") return { what: "无法保存当前模型", why: "当前模型版本已发生变化，请重新加载后再继续。", nextAction: "重新加载页面后再继续编辑。", technicalCode: normalized.code };
-  if (normalized.code === "PREDICTION_AMBIGUOUS") return { what: "预测记录暂时无法使用", why: "当前预测记录存在数据歧义，暂时无法继续使用预测。请联系管理员处理。", nextAction: "请联系管理员处理后再继续。", technicalCode: normalized.code };
-  if (normalized.code === "REQUEST_FAILED") return { what: "当前操作未完成", why: "网络或服务器暂时不可用。", nextAction: "请检查网络连接后重试。", technicalCode: normalized.code };
+  if (normalized.code === "CAD_INPUT_MALFORMED" && normalized.details.input_context === "NODE_DIRECT_XY_ENTRY") return { what: "節點座標未完成", why: "請輸入完整的絕對座標 X,Y，例如 120,350；支援負數和小數。", nextAction: "修正座標後按 Enter 確認。" };
+  if (normalized.code === "EDITOR_DEPENDENCY_CONFLICT") return { what: "暫時不能刪除這個物件", why: "模型中還有其他物件依賴它。", nextAction: "請先刪除或調整依賴該物件的構件、連線、支座或荷載。", technicalCode: normalized.code };
+  if (["SINGULAR_GLOBAL_STIFFNESS", "UNSTABLE_MODEL"].includes(normalized.code)) return { what: "當前模型還不能完成分析", why: "模型可能存在整體穩定性或約束不足，但僅憑這一提示不能確定唯一原因。", nextAction: "請依次檢查支座、連線、孤立節點和整體穩定性，再執行模型檢查。", technicalCode: normalized.code };
+  if (normalized.code === "STALE_DRAFT") return { what: "無法儲存當前模型", why: "當前模型版本已發生變化，請重新載入後再繼續。", nextAction: "重新載入頁面後再繼續編輯。", technicalCode: normalized.code };
+  if (normalized.code === "PREDICTION_AMBIGUOUS") return { what: "預測記錄暫時無法使用", why: "當前預測記錄存在資料歧義，暫時無法繼續使用預測。請聯絡管理員處理。", nextAction: "請聯絡管理員處理後再繼續。", technicalCode: normalized.code };
+  if (normalized.code === "REQUEST_FAILED") return { what: "當前操作未完成", why: "網路或伺服器暫時不可用。", nextAction: "請檢查網路連線後重試。", technicalCode: normalized.code };
   const safe = {
-    UNSAVED_DRAFT: "本地修改尚未保存，请先保存模型。",
-    EDITOR_NODE_MOVE_ZERO_LENGTH: "此位置会使构件长度为零，原节点未移动。",
-    EDITOR_NODE_MOVE_BREAKS_CONNECTION: "移动会使连接脱离构件，原节点未移动。",
-    STALE_DELETE_PREVIEW: "模型已发生变化，请重新执行删除。",
-    EDITOR_EXPLICIT_NODE_REQUIRED: "此处已有节点，请通过节点捕捉明确选择节点。",
-    EDITOR_UNJOINED_CROSSING_ENDPOINT: "此处是尚未连接的构件交点；请先用「节点」工具建立连接。",
-    EDITOR_DUPLICATE_PARTICIPANT: "该构件已在此连接中参与，请选择其他构件。",
-    MEMBER_PROPERTIES_REQUIRED: "请选择新构件使用的材料和截面。",
-    CAD_COMMAND_CONTEXT: "请先选择节点或构件工具。",
-    CAD_INPUT_MALFORMED: "输入格式无效，请输入有效的坐标、长度或角度；可输入 x,y、@dx,dy 或 长度<角度。",
-    CAD_INPUT_EMPTY: "请输入坐标、长度或角度后再确认。",
-    CAD_INPUT_INCOMPLETE: "坐标、长度或角度尚未输入完整，请补齐后再确认。",
-    NODE_MOVE_CONFLICT: "目标位置已有节点，请换一个位置；原节点未移动。",
-    NODE_NOT_ON_MEMBER: "此节点未连接构件；请先绘制构件。",
-    MULTIPLE_JOINTS_AT_NODE: "此节点有多个旧连接，无法确定支座或荷载目标；请先整理模型。",
-    RUN_NOT_DISCOVERED: "请选择列表中的分析记录。",
-    REPORT_RUN_REQUIRED: "请先选择一次分析记录。",
+    UNSAVED_DRAFT: "本地修改尚未儲存，請先儲存模型。",
+    EDITOR_NODE_MOVE_ZERO_LENGTH: "此位置會使構件長度為零，原節點未移動。",
+    EDITOR_NODE_MOVE_BREAKS_CONNECTION: "移動會使連線脫離構件，原節點未移動。",
+    STALE_DELETE_PREVIEW: "模型已發生變化，請重新執行刪除。",
+    EDITOR_EXPLICIT_NODE_REQUIRED: "此處已有節點，請透過節點捕捉明確選擇節點。",
+    EDITOR_UNJOINED_CROSSING_ENDPOINT: "此處是尚未連線的構件交點；請先用「節點」工具建立連線。",
+    EDITOR_DUPLICATE_PARTICIPANT: "該構件已在此連線中參與，請選擇其他構件。",
+    MEMBER_PROPERTIES_REQUIRED: "請選擇新構件使用的材料和截面。",
+    CAD_COMMAND_CONTEXT: "請先選擇節點或構件工具。",
+    CAD_INPUT_MALFORMED: "輸入格式無效，請輸入有效的座標、長度或角度；可輸入 x,y、@dx,dy 或 長度<角度。",
+    CAD_INPUT_EMPTY: "請輸入座標、長度或角度後再確認。",
+    CAD_INPUT_INCOMPLETE: "座標、長度或角度尚未輸入完整，請補齊後再確認。",
+    NODE_MOVE_CONFLICT: "目標位置已有節點，請換一個位置；原節點未移動。",
+    NODE_NOT_ON_MEMBER: "此節點未連線構件；請先繪製構件。",
+    MULTIPLE_JOINTS_AT_NODE: "此節點有多箇舊連線，無法確定支座或荷載目標；請先整理模型。",
+    RUN_NOT_DISCOVERED: "請選擇列表中的分析記錄。",
+    REPORT_RUN_REQUIRED: "請先選擇一次分析記錄。",
   };
-  return { what: "当前操作未完成", why: Object.hasOwn(safe, normalized.code) ? safe[normalized.code] : "暂时无法完成这项操作。", nextAction: "请检查模型后重试；若仍无法完成，请联系管理员。" };
+  return { what: "當前操作未完成", why: Object.hasOwn(safe, normalized.code) ? safe[normalized.code] : "暫時無法完成這項操作。", nextAction: "請檢查模型後重試；若仍無法完成，請聯絡管理員。" };
 }
 
 export function renderWorkspaceError(root, error) {

@@ -10,18 +10,18 @@ from .models import Material, ResourceDeletionAudit, Section, Strip
 
 
 class SectionServiceError(ValueError):
-    """截面定义不能安全持久化时使用的机器可读错误。"""
+    """截面定義不能安全持久化時使用的機器可讀錯誤。"""
 
 
 def can_manage_material(actor,material):
-    """所有权在服务端判断；Manager 默认不能修改学生材料。"""
+    """所有權在服務端判斷；Manager 預設不能修改學生材料。"""
     return bool(getattr(actor, 'is_authenticated', False) and actor.is_active and
         (actor.role==User.Role.DEVELOPER or actor.id==material.owner_user_id))
 
 
 @transaction.atomic
 def assert_resource_mutable(*, actor, resource):
-    """所有现有资源 mutation 的服务级门禁，包含跨 Project 的间接引用。"""
+    """所有現有資源 mutation 的服務級門禁，包含跨 Project 的間接引用。"""
     from django.db.models import F, Q
     from modeling.models import PhysicalMember
     from projects.models import Project
@@ -31,7 +31,7 @@ def assert_resource_mutable(*, actor, resource):
     if not can_manage_material(actor, resource):
         raise SectionServiceError('FORBIDDEN')
     projects = Project.objects.filter(owner_user_id=resource.owner_user_id)
-    # SQLite 的 select_for_update 不生效：先写锁再读引用；不变更版本/时间。
+    # SQLite 的 select_for_update 不生效：先寫鎖再讀引用；不變更版本/時間。
     projects.update(draft_version=F('draft_version'))
     list(projects.select_for_update().order_by('pk'))
     if not type(resource).objects.select_for_update().filter(pk=resource.pk, owner_user_id=resource.owner_user_id).exists():
@@ -53,7 +53,7 @@ def assert_resource_mutable(*, actor, resource):
 
 @transaction.atomic
 def update_material(*, actor, material, fields):
-    """现有材料表单更新也必须经过同一个 service mutation authority。"""
+    """現有材料表單更新也必須經過同一個 service mutation authority。"""
     assert_resource_mutable(actor=actor, resource=material)
     allowed = {'name', 'E_MPa', 'density_g_per_mm3', 'tensile_strength_MPa',
         'compressive_strength_MPa', 'source_type', 'note'}
@@ -128,14 +128,14 @@ def _section_values(*, owner, name, definition):
 
 
 def create_section(*, owner, name, definition):
-    """规范化定义、调用 mechanics.sections，并保存其权威计算结果。"""
-    # 截面計算由純計算模組負責；這裡負責檢查擁有者、整理資料並保存結果。
+    """規範化定義、呼叫 mechanics.sections，並儲存其權威計算結果。"""
+    # 截面計算由純計算模組負責；這裡負責檢查擁有者、整理資料並儲存結果。
     return Section.objects.create(owner_user=owner, **_section_values(owner=owner, name=name, definition=definition))
 
 
 @transaction.atomic
 def update_section(*, actor, section, name, definition):
-    """重新计算并原子更新一个可管理的截面。"""
+    """重新計算並原子更新一個可管理的截面。"""
     assert_resource_mutable(actor=actor, resource=section)
     values = _section_values(owner=section.owner_user, name=name, definition=definition)
     for field, value in values.items():

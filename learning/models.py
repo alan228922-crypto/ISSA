@@ -5,11 +5,11 @@ from analysis.models import AnalysisRun
 from projects.models import Project
 
 
-# 閱讀提示：這些資料保存學生的預測、結果揭示紀錄和分析後反思。
+# 閱讀提示：這些資料儲存學生的預測、結果揭示紀錄和分析後反思。
 
 
 class Prediction(models.Model):
-    # Prediction 先保存學生的預測，等模型分析完成後再與實際結果比較。
+    # Prediction 先儲存學生的預測，等模型分析完成後再與實際結果比較。
     class Status(models.TextChoices):
         DRAFT = "DRAFT", "Draft"
         COMPLETED = "COMPLETED", "Completed"
@@ -57,7 +57,7 @@ class StudentResultReveal(models.Model):
 
 
 class Reflection(models.Model):
-    # Reflection 保存學生看完結果後的想法，以及下一次修改模型的打算。
+    # Reflection 儲存學生看完結果後的想法，以及下一次修改模型的打算。
     class Status(models.TextChoices):
         DRAFT = "DRAFT", "Draft"
         COMPLETED = "COMPLETED", "Completed"

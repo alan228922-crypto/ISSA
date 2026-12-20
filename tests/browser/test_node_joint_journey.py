@@ -25,7 +25,7 @@ def test_real_pointer_new_member_through_existing_node_authors_incidence(context
     from projects.models import Project
 
     owner, legacy, material, section = context
-    fresh = Project.objects.create(event=legacy.event, owner_user=owner, name="穿越节点")
+    fresh = Project.objects.create(event=legacy.event, owner_user=owner, name="穿越節點")
     save_physical_draft(actor=owner, project=fresh, payload={
         "schema_version": "physical-draft-v2", "expected_draft_version": 0,
         "nodes": [{"client_key": key, "x_mm": x, "y_mm": 0.0, "label": ""} for key, x in [("a", -100.0), ("mid", 0.0), ("b", 100.0)]],
@@ -37,11 +37,11 @@ def test_real_pointer_new_member_through_existing_node_authors_incidence(context
     target = page.locator('[data-object-kind="GeometryNode"][data-client-key="b"]').bounding_box()
     page.mouse.move(target["x"] + target["width"] / 2, target["y"] + target["height"] / 2)
     instruction = page.locator('[data-modeling-instruction]').text_content()
-    assert "mid" in instruction and "1 个已有节点" in instruction
+    assert "mid" in instruction and "1 個已有節點" in instruction
     page.locator('[data-object-kind="GeometryNode"][data-client-key="b"]').click(force=True)
     assert page.locator('[data-object-kind="PhysicalMember"]').count() == 1
     page.locator('#workspace-save').click()
-    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('无')")
+    page.wait_for_function("document.querySelector('#workspace-save-status').textContent.includes('無')")
     page.reload()
     incidences = page.evaluate("""() => JSON.parse(document.querySelector('#workspace-bootstrap').textContent).draft.member_joint_incidences""")
     assert incidences == [{"member_client_key": "member-1", "node_client_key": "mid"}]
@@ -54,7 +54,7 @@ def test_numeric_member_completion_previews_existing_node_before_second_enter(co
     from projects.models import Project
 
     owner, legacy, _, _ = context
-    fresh = Project.objects.create(event=legacy.event, owner_user=owner, name="数值穿越节点")
+    fresh = Project.objects.create(event=legacy.event, owner_user=owner, name="數值穿越節點")
     save_physical_draft(actor=owner, project=fresh, payload={
         "schema_version": "physical-draft-v2", "expected_draft_version": 0,
         "nodes": [{"client_key": key, "x_mm": x, "y_mm": 0.0, "label": ""} for key, x in [("a", -100.0), ("mid", 0.0), ("b", 100.0)]],

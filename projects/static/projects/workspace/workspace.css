@@ -29,7 +29,7 @@ body { margin: 0; background: #f4f7fb; color: #172033; }
 #workspace-workflow-steps [data-state="active"], #workspace-workflow-steps [data-state="active-optional"] { color: #0759c7; font-weight: 700; }
 #workspace-workflow-steps [data-state="completed"], #workspace-workflow-steps [data-state="completed-optional"] { color: #196127; }
 #workspace-workflow-steps [data-state="completed"]::after, #workspace-workflow-steps [data-state="completed-optional"]::after { content: " ✓"; font-weight: 700; }
-#workspace-workflow-steps [data-state$="optional"]::before, #workspace-workflow-steps [data-state="optional"]::before { content: "可选 "; font-size: .72rem; color: #6b7280; }
+#workspace-workflow-steps [data-state$="optional"]::before, #workspace-workflow-steps [data-state="optional"]::before { content: "可選 "; font-size: .72rem; color: #6b7280; }
 .workspace-result-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
 [data-result-comparison], [data-result-explanation] { display: grid; gap: 6px; margin-top: 8px; }
 [data-teaching-focused="true"] { outline: 3px solid #7c3aed; outline-offset: 3px; background: #f3e8ff; }

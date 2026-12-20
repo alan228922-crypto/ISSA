@@ -32,7 +32,7 @@ def test_layer_defaults_toggles_and_reset_are_transient(av01_page):
     assert layer(av01_page,'loads').is_checked()
     assert av01_page.evaluate('()=>localStorage.length')==0
     assert av01_page.evaluate('()=>JSON.stringify(inputFacts)===beforeFacts')
-    assert not av01_page.get_by_role('checkbox',name='原始结构',exact=True).count()
+    assert not av01_page.get_by_role('checkbox',name='原始結構',exact=True).count()
 
 
 @pytest.mark.parametrize('name',['loads','reactions','forceStates','deformation'])
@@ -46,7 +46,7 @@ def test_unavailable_layer_is_disabled_with_a_safe_reason(av01_page,name):
         elif name=='deformation':p['nodes'][1]['displacement']=None
     mount(av01_page,p,t);control=layer(av01_page,name)
     assert control.is_disabled() and not control.is_checked()
-    assert '暂不可用' in av01_page.locator(f'[data-av01-layer-reason="{name}"]').inner_text()
+    assert '暫不可用' in av01_page.locator(f'[data-av01-layer-reason="{name}"]').inner_text()
     assert 'PRIVATE_REASON_NOT_FOR_STUDENT' not in av01_page.locator('[data-mount]').inner_text()
     assert av01_page.locator('[data-av01-original-segment]').count()==1
 
@@ -57,12 +57,12 @@ def test_zero_load_ready_is_an_empty_layer_not_unavailable(av01_page):
     assert layer(av01_page,'loads').is_enabled() and layer(av01_page,'loads').is_checked()
     assert av01_page.locator('[data-av01-load]').count()==0
     av01_page.locator('[data-av01-legend-details] summary').click()
-    assert '未保存外部荷载' in av01_page.locator('[data-av01-legend]').inner_text()
+    assert '未儲存外部荷載' in av01_page.locator('[data-av01-legend]').inner_text()
 
 
 def test_keyboard_tab_space_uses_native_controls_and_keeps_focus(av01_page):
     p=projection_fixture();mount(av01_page,p,teaching_fixture(p));layer(av01_page,'loads')
-    av01_page.get_by_role('button',name='适合视窗',exact=True).focus()
+    av01_page.get_by_role('button',name='適合視窗',exact=True).focus()
     for name in ['loads','reactions','forceStates','deformation']:
         av01_page.keyboard.press('Tab');control=layer(av01_page,name)
         assert control.evaluate('(el)=>el===document.activeElement')
@@ -83,7 +83,7 @@ def test_force_layer_never_classifies_raw_axial_force_when_m9_is_absent(av01_pag
 
 def test_mixed_member_keeps_distinct_saved_segment_states(av01_page):
     p=projection_fixture();p['nodes'].insert(1,{'analysis_node_id':'node:mid','source_ref':{'kind':'NODE','identity':'mid','endpoint':None},'x_mm':400,'y_mm':0,'displacement':{'ux_mm':.2,'uy_mm':0},'support_ids':[],'load_ids':[]})
-    p['label_source']['nodes'].append({'id':'mid','label':'中间节点','x_mm':400,'y_mm':0})
+    p['label_source']['nodes'].append({'id':'mid','label':'中間節點','x_mm':400,'y_mm':0})
     p['segments']=[dict(p['segments'][0],end_analysis_node_id='node:mid'),dict(p['segments'][0],analysis_segment_id='m1:2',start_analysis_node_id='node:mid',axial_force_N=-50)]
     p['label_source']['analysis_member_mapping']['m1']=['m1:1','m1:2'];t=teaching_fixture(p);t['members'][0]['actualState']='MIXED';t['members'][0]['segments'][1]['teaching_state']='COMPRESSION'
     mount(av01_page,p,t);assert layer(av01_page,'forceStates').is_enabled()
@@ -105,7 +105,7 @@ def test_mismatched_segment_evidence_does_not_color_the_structure(av01_page):
 
 
 def test_load_rows_stay_separate_and_force_anchors_stay_undeformed(av01_page):
-    p=projection_fixture();p['loads'].append({'load_id':'l2','analysis_node_id':'node:n2','fx_N':-50,'fy_N':10});p['label_source']['node_loads'].append({'id':'l2','label':'第二笔外力'});p['nodes'][1]['load_ids'].append('l2')
+    p=projection_fixture();p['loads'].append({'load_id':'l2','analysis_node_id':'node:n2','fx_N':-50,'fy_N':10});p['label_source']['node_loads'].append({'id':'l2','label':'第二筆外力'});p['nodes'][1]['load_ids'].append('l2')
     mount(av01_page,p,teaching_fixture(p));assert layer(av01_page,'loads').is_enabled()
     assert av01_page.locator('[data-av01-load]').count()==3
     before=av01_page.locator('[data-av01-original-segment]').get_attribute('x2')
@@ -116,7 +116,7 @@ def test_load_rows_stay_separate_and_force_anchors_stay_undeformed(av01_page):
     assert fx.get_attribute('x2')==before
     layer(av01_page,'reactions').uncheck();assert av01_page.locator('[data-av01-load]').count()==3
     layer(av01_page,'loads').uncheck();assert av01_page.locator('[data-av01-load]').count()==0
-    av01_page.get_by_role('button',name='适合视窗',exact=True).click()
+    av01_page.get_by_role('button',name='適合視窗',exact=True).click()
     assert av01_page.locator('[data-av01-original-segment]').get_attribute('x2')!=before
 
 
@@ -125,14 +125,14 @@ def test_layers_pan_zoom_never_write_or_change_saved_facts(av01_page):
     av01_page.evaluate("()=>{Storage.prototype.setItem=()=>{throw new Error('unexpected persistence')}}")
     p=projection_fixture();mount(av01_page,p,teaching_fixture(p));layer(av01_page,'deformation').check()
     alpha=av01_page.locator('[data-av01-scale]').get_attribute('data-alpha')
-    av01_page.get_by_role('button',name='放大',exact=True).click();av01_page.get_by_role('button',name='缩小',exact=True).click()
+    av01_page.get_by_role('button',name='放大',exact=True).click();av01_page.get_by_role('button',name='縮小',exact=True).click()
     rect=av01_page.locator('[data-av01-canvas]').bounding_box();x=rect['x']+rect['width']/2;y=rect['y']+rect['height']/2
     av01_page.mouse.move(x,y);av01_page.mouse.down();av01_page.mouse.move(x+20,y+14);av01_page.mouse.up()
     assert av01_page.locator('[data-av01-scale]').get_attribute('data-alpha')==alpha
     assert not writes and av01_page.evaluate('()=>JSON.stringify(inputFacts)===beforeFacts')
     assert not av01_page.locator('[data-cad-node-grip],input[type=text]').count()
     av01_page.locator('[data-av01-values] summary').click()
-    assert '显示倍率原值' in av01_page.locator('[data-av01-exact-scale]').inner_text()
+    assert '顯示倍率原值' in av01_page.locator('[data-av01-exact-scale]').inner_text()
 
 
 def test_all_supplied_maximum_candidates_are_preserved_without_a_winner(av01_page):
@@ -140,8 +140,8 @@ def test_all_supplied_maximum_candidates_are_preserved_without_a_winner(av01_pag
     mount(av01_page,p,t);layer(av01_page,'deformation').check()
     assert av01_page.locator('[data-av01-maximum]').count()==2
     av01_page.locator('[data-av01-legend-details] summary').click()
-    assert '最大位移候选' in av01_page.locator('[data-av01-legend]').inner_text()
-    assert '均为 0 mm' in av01_page.locator('[data-av01-scale]').text_content()
+    assert '最大位移候選' in av01_page.locator('[data-av01-legend]').inner_text()
+    assert '均為 0 mm' in av01_page.locator('[data-av01-scale]').text_content()
 
 
 def test_two_instances_do_not_share_layers_or_svg_resources(av01_page):
@@ -155,7 +155,7 @@ def test_two_instances_do_not_share_layers_or_svg_resources(av01_page):
 
 def test_hidden_component_update_does_not_steal_other_tab_focus(av01_page):
     p=projection_fixture();t=teaching_fixture(p);mount(av01_page,p,t);layer(av01_page,'loads')
-    av01_page.evaluate("()=>{const b=document.createElement('button');b.textContent='另一个标签页（测试载体）';b.id='other-tab';document.body.append(b);b.focus();document.querySelector('[data-mount]').hidden=true}")
+    av01_page.evaluate("()=>{const b=document.createElement('button');b.textContent='另一個標籤頁（測試載體）';b.id='other-tab';document.body.append(b);b.focus();document.querySelector('[data-mount]').hidden=true}")
     reset_selection(av01_page,p,t,2)
     assert av01_page.locator('#other-tab').evaluate('(el)=>el===document.activeElement')
     av01_page.locator('[data-mount]').evaluate('(el)=>el.hidden=false')
@@ -174,7 +174,7 @@ def test_stale_component_delivery_cannot_override_a_new_local_run_epoch(av01_pag
 @pytest.mark.parametrize('width,height',[(1024,768),(1280,800),(1440,900)])
 def test_layer_controls_and_combined_renderer_three_sizes(av01_page,width,height):
     av01_page.set_viewport_size({'width':width,'height':height});p=projection_fixture();p['nodes'][1]['displacement']['uy_mm']=-.5;t=teaching_fixture(p,1.118033988749895)
-    mount(av01_page,p,t);layer(av01_page,'deformation').check();av01_page.get_by_role('button',name='适合视窗',exact=True).click()
+    mount(av01_page,p,t);layer(av01_page,'deformation').check();av01_page.get_by_role('button',name='適合視窗',exact=True).click()
     assert av01_page.locator('[data-av01-ghost]').count()==1
     assert av01_page.get_by_role('checkbox').count()==4
     assert av01_page.evaluate('()=>document.documentElement.scrollWidth<=innerWidth')
@@ -185,13 +185,13 @@ def test_layer_controls_and_combined_renderer_three_sizes(av01_page,width,height
 def test_load_numeric_fallback_preserves_each_exact_row_and_zero(av01_page):
     p=projection_fixture();p['loads'][0]['fx_N']=1e-12
     p['loads'].append({'load_id':'l2','analysis_node_id':'node:n2','fx_N':0,'fy_N':-3.141592653589793})
-    p['label_source']['node_loads'].append({'id':'l2','label':'第二笔荷载'})
+    p['label_source']['node_loads'].append({'id':'l2','label':'第二筆荷載'})
     mount(av01_page,p,teaching_fixture(p));av01_page.locator('[data-av01-values] summary').click()
     rows=av01_page.locator('[data-av01-load-row]')
     assert rows.count()==2
     assert rows.nth(0).locator('td').all_text_contents()==['1e-12','0']
     assert rows.nth(1).locator('td').all_text_contents()==['0','-3.141592653589793']
-    assert '第二笔荷载' in rows.nth(1).inner_text()
+    assert '第二筆荷載' in rows.nth(1).inner_text()
 
 
 def test_supplied_maximum_marker_tracks_primary_shape_even_when_deformation_is_off(av01_page):
@@ -201,7 +201,7 @@ def test_supplied_maximum_marker_tracks_primary_shape_even_when_deformation_is_o
     assert marker.get_attribute('cx')==original.get_attribute('x2')
     assert marker.get_attribute('cy')==original.get_attribute('y2')
     av01_page.locator('[data-av01-legend-details] summary').click()
-    assert '最大位移候选' in av01_page.locator('[data-av01-legend]').inner_text()
+    assert '最大位移候選' in av01_page.locator('[data-av01-legend]').inner_text()
     layer(av01_page,'deformation').check()
     assert marker.get_attribute('cx')==av01_page.locator('[data-av01-deformed-segment]').get_attribute('x2')
     layer(av01_page,'deformation').uncheck()
@@ -213,7 +213,7 @@ def test_crowded_force_labels_do_not_hide_under_scale_or_shape_notices(av01_page
     for index in range(15):
         key=f'additional-load-{index}'
         p['loads'].append({'load_id':key,'analysis_node_id':'node:n2','fx_N':20+index,'fy_N':0})
-        p['label_source']['node_loads'].append({'id':key,'label':f'独立荷载 {index+1}'})
+        p['label_source']['node_loads'].append({'id':key,'label':f'獨立荷載 {index+1}'})
     mount(av01_page,p,teaching_fixture(p));layer(av01_page,'deformation').check()
     overlaps=av01_page.locator('[data-av01-canvas]').evaluate('''svg=>{
       const rect=svg.querySelector('[data-av01-scale] rect').getBBox();
@@ -230,12 +230,12 @@ def test_crowded_force_labels_do_not_hide_under_scale_or_shape_notices(av01_page
 
 
 def test_clear_removes_old_run_candidate_names_from_the_legend(av01_page):
-    p=projection_fixture();p['label_source']['nodes'][1]['label']='旧分析专属候选名称'
+    p=projection_fixture();p['label_source']['nodes'][1]['label']='舊分析專屬候選名稱'
     mount(av01_page,p,teaching_fixture(p));layer(av01_page,'deformation').check()
     av01_page.locator('[data-av01-legend-details] summary').click()
-    assert '旧分析专属候选名称' in av01_page.locator('[data-av01-legend]').inner_text()
+    assert '舊分析專屬候選名稱' in av01_page.locator('[data-av01-legend]').inner_text()
     av01_page.evaluate('()=>component.setSelection({runId:12,epoch:2})')
-    assert '旧分析专属候选名称' not in av01_page.locator('[data-av01-legend]').text_content()
+    assert '舊分析專屬候選名稱' not in av01_page.locator('[data-av01-legend]').text_content()
     assert not av01_page.locator('[data-av01-maximum]').count()
 
 
@@ -303,13 +303,13 @@ def clock_hover(page,kind,identity):
     return target
 
 
-@pytest.mark.parametrize('kind,identity,expected',[('ANALYSIS_NODE','node:n2',{'X':'1000 mm','Y':'0 mm','ux':'1 mm','uy':'0 mm','magnitude':'1 mm'}),('SUPPORT','s1',{'Rx':'+84 N','Ry':'-326 N','type':'铰支座','restrictions':'X、Y'}),('ANALYSIS_SEGMENT','m1:1',{'N':'+100 N','state':'受拉'})])
+@pytest.mark.parametrize('kind,identity,expected',[('ANALYSIS_NODE','node:n2',{'X':'1000 mm','Y':'0 mm','ux':'1 mm','uy':'0 mm','magnitude':'1 mm'}),('SUPPORT','s1',{'Rx':'+84 N','Ry':'-326 N','type':'鉸支座','restrictions':'X、Y'}),('ANALYSIS_SEGMENT','m1:1',{'N':'+100 N','state':'受拉'})])
 def test_selected_object_evidence_is_snapshot_bound(av01_page,kind,identity,expected):
     p=projection_fixture();mount(av01_page,p,teaching_fixture(p));layer(av01_page,'deformation').check()
     panel=choose_evidence(av01_page,kind,identity)
     for key,value in expected.items():assert evidence_value(panel,key)==value
     panel.locator('[data-av01-exact] summary').click()
-    assert '完整保存值' in panel.inner_text()
+    assert '完整儲存值' in panel.inner_text()
     assert av01_page.evaluate('()=>JSON.stringify(inputFacts)===beforeFacts')
 
 
@@ -318,13 +318,13 @@ def test_support_evidence_retains_node_aggregate_without_force_sharing(av01_page
     p['nodes'][0]['support_ids'].append('s3');p['reactions'][0]['support_ids'].append('s3')
     mount(av01_page,p,teaching_fixture(p));panel=choose_evidence(av01_page,'SUPPORT','s3')
     assert evidence_value(panel,'Rx')=='+84 N' and evidence_value(panel,'Ry')=='-326 N'
-    assert '节点合计' in panel.inner_text() and '第二支座' in panel.inner_text()
+    assert '節點合計' in panel.inner_text() and '第二支座' in panel.inner_text()
     assert av01_page.locator('[data-av01-reaction][data-component=Rx]').count()==1
 
 
 def mixed_evidence_fixture():
     p=projection_fixture();p['nodes'].insert(1,{'analysis_node_id':'node:mid','source_ref':{'kind':'NODE','identity':'mid','endpoint':None},'x_mm':400,'y_mm':0,'displacement':{'ux_mm':.2,'uy_mm':0},'support_ids':[],'load_ids':[]})
-    p['label_source']['nodes'].append({'id':'mid','label':'中间节点'})
+    p['label_source']['nodes'].append({'id':'mid','label':'中間節點'})
     p['segments']=[dict(p['segments'][0],end_analysis_node_id='node:mid'),dict(p['segments'][0],analysis_segment_id='m1:2',start_analysis_node_id='node:mid',axial_force_N=-50)]
     p['label_source']['analysis_member_mapping']['m1']=['m1:1','m1:2'];t=teaching_fixture(p);t['members'][0]['actualState']='MIXED';t['members'][0]['segments'][1]['teaching_state']='COMPRESSION';t['members'][0]['comparisonStatus']='NOT_COMPARABLE'
     return p,t
@@ -332,8 +332,8 @@ def mixed_evidence_fixture():
 
 def test_mixed_segment_evidence_preserves_every_sibling_and_existing_comparison(av01_page):
     p,t=mixed_evidence_fixture();mount(av01_page,p,t);panel=choose_evidence(av01_page,'ANALYSIS_SEGMENT','m1:2')
-    assert evidence_value(panel,'N')=='-50 N' and evidence_value(panel,'state')=='受压'
-    assert '不同' in panel.inner_text() and '不能用单一类别直接对照' in panel.inner_text()
+    assert evidence_value(panel,'N')=='-50 N' and evidence_value(panel,'state')=='受壓'
+    assert '不同' in panel.inner_text() and '不能用單一類別直接對照' in panel.inner_text()
     rows=panel.locator('[data-av01-sibling]');assert rows.count()==2
     assert '+100 N' in rows.nth(0).inner_text() and '-50 N' in rows.nth(1).inner_text()
     assert '平均' not in panel.inner_text()
@@ -423,7 +423,7 @@ def test_hover_preview_cancel_and_dismiss(av01_page,cause):
         other=hit_object(av01_page,'ANALYSIS_NODE','node:n1').bounding_box();av01_page.mouse.move(other['x']+other['width']/2,other['y']+other['height']/2)
     elif cause=='pointerdown':av01_page.mouse.down();av01_page.mouse.up()
     elif cause=='wheel':av01_page.mouse.wheel(0,-80)
-    elif cause=='fit':av01_page.get_by_role('button',name='适合视窗',exact=True).click()
+    elif cause=='fit':av01_page.get_by_role('button',name='適合視窗',exact=True).click()
     elif cause=='pointercancel':av01_page.locator('[data-av01-canvas]').dispatch_event('pointercancel',{'pointerId':1})
     elif cause=='hidden':av01_page.evaluate('()=>component.setVisible(false)')
     elif cause=='removed':target.evaluate('(el)=>el.remove()')
@@ -452,7 +452,7 @@ def test_hover_preview_cannot_survive_run_epoch_change(av01_page,epoch,run):
     assert av01_page.locator('[data-av01-object-list] [aria-pressed=true]').count()==0
 
 
-@pytest.mark.parametrize('value,shown',[(0,'0 N'),(1e-12,'+1e-12 N'),(None,'暂不可用')])
+@pytest.mark.parametrize('value,shown',[(0,'0 N'),(1e-12,'+1e-12 N'),(None,'暫不可用')])
 def test_hover_preview_uses_safe_availability_and_labels(av01_page,value,shown):
     p=projection_fixture();p['reactions'][0]['rx_N']=value;mount(av01_page,p,teaching_fixture(p));panel=choose_evidence(av01_page,'SUPPORT','s1')
     assert evidence_value(panel,'Rx')==shown

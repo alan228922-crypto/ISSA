@@ -80,7 +80,7 @@ export function renderAnalysisVisualization(svg, view, {layers, viewTransform, a
   const primaryPoints = displaced ? new Map(displaced.map(row => [row.analysis_node_id, screenPoint(row, transform)])) : points;
   if ([...points.values(), ...primaryPoints.values()].some(p => !finite(p.x) || !finite(p.y))) return {available: false, overflow: false};
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-  svg.append(node('title', {}, '保存分析的只读结构视图'));
+  svg.append(node('title', {}, '儲存分析的只讀結構檢視'));
   const forceStyle=segment=>{
     if(layers?.forceStates===false||!view.forceStatesAvailable)return {};
     const state=view.segmentStates.get(segment.analysis_segment_id);
@@ -105,7 +105,7 @@ export function renderAnalysisVisualization(svg, view, {layers, viewTransform, a
     for (const [id, point] of primaryPoints) primary.append(node('circle', {'data-av01-displaced-node': '',
       'data-analysis-node': id, cx: point.x, cy: point.y, r: 4, fill: 'white', stroke:'var(--brand, #183c51)', 'stroke-width':1.6}));
     svg.append(primary);
-    svg.append(node('text', {x: 8, y: 8, 'font-size': 11, 'dominant-baseline': 'hanging', fill: 'var(--brand, #183c51)', 'data-av01-shape-legend': ''}, '原始结构（浅灰虚线） / 变形结构（主线）'));
+    svg.append(node('text', {x: 8, y: 8, 'font-size': 11, 'dominant-baseline': 'hanging', fill: 'var(--brand, #183c51)', 'data-av01-shape-legend': ''}, '原始結構（淺灰虛線） / 變形結構（主線）'));
   }
   const guides=node('g',{'data-av01-guides':'','pointer-events':'none',stroke:'var(--control, #7f949d)','stroke-width':.8,fill:'none'});
   const original=[...points.values()],xs=view.nodes.map(n=>n.x_mm),ys=view.nodes.map(n=>n.y_mm);
@@ -115,7 +115,7 @@ export function renderAnalysisVisualization(svg, view, {layers, viewTransform, a
     if(finite(rangeX)&&rangeX>0){guides.append(node('path',{d:`M${left} ${height-16}H${right} M${left-3} ${height-12}l6 -8 M${right-3} ${height-12}l6 -8`}));guides.append(node('text',{'data-av01-dimension':'x',x:(left+right)/2,y:height-23,'text-anchor':'middle','font-size':10,'font-family':'var(--mono, monospace)',fill:'var(--muted, #526570)',stroke:'none'},`${view.format(rangeX)} mm`));}
     if(finite(rangeY)&&rangeY>0){guides.append(node('path',{d:`M${width-16} ${top}V${bottom} M${width-20} ${top+3}l8 -6 M${width-20} ${bottom+3}l8 -6`}));guides.append(node('text',{'data-av01-dimension':'y',transform:`translate(${width-24} ${(top+bottom)/2}) rotate(-90)`,'text-anchor':'middle','font-size':10,'font-family':'var(--mono, monospace)',fill:'var(--muted, #526570)',stroke:'none'},`${view.format(rangeY)} mm`));}
   }
-  const axes=node('g',{'data-av01-direction':'',transform:`translate(24 ${height-38})`,stroke:'var(--text, #172d39)','stroke-width':1,fill:'var(--text, #172d39)','pointer-events':'none','aria-label':'方向：X向右，Y向上；非模型原点'});
+  const axes=node('g',{'data-av01-direction':'',transform:`translate(24 ${height-38})`,stroke:'var(--text, #172d39)','stroke-width':1,fill:'var(--text, #172d39)','pointer-events':'none','aria-label':'方向：X向右，Y向上；非模型原點'});
   axes.append(node('path',{'data-av01-axis':'x',d:'M0 0H30',fill:'none'}),node('path',{'data-av01-axis':'y',d:'M0 0V-30',fill:'none'}),node('path',{d:'M30 0L24 -2.5V2.5Z M0 -30L-2.5 -24H2.5Z',stroke:'none'}),node('circle',{r:2,stroke:'none'}),node('text',{x:35,y:3,'font-size':10,stroke:'none'},'X'),node('text',{x:-3,y:-36,'font-size':10,stroke:'none'},'Y'));
   guides.append(axes);svg.append(guides);
   const hitLayer=node('g',{'data-av01-hit-layer':''});
@@ -210,7 +210,7 @@ export function renderAnalysisVisualization(svg, view, {layers, viewTransform, a
       glyph.append(node('circle', {cx: p.x, cy: p.y, r: 4, fill: 'white', stroke: 'var(--reaction, #15803d)'}));
       group.append(glyph);
       hit('ANALYSIS_NODE',arrow.nodeId,node('line',{x1:p.x,y1:p.y,x2:end.x,y2:end.y,stroke:'transparent','stroke-width':12,'stroke-linecap':'round'}));
-      pendingLabels.push([p,`${view.labels.analysisNode(arrow.nodeId)} · ${arrow.component} = ${arrow.value > 0 ? '+' : ''}${view.format(arrow.value)} N${Math.abs(arrow.value)<.001?'（极小非零值）':''}`]);
+      pendingLabels.push([p,`${view.labels.analysisNode(arrow.nodeId)} · ${arrow.component} = ${arrow.value > 0 ? '+' : ''}${view.format(arrow.value)} N${Math.abs(arrow.value)<.001?'（極小非零值）':''}`]);
     }
   }
   if(layers?.loads!==false&&view.loadsAvailable) {
@@ -236,7 +236,7 @@ export function renderAnalysisVisualization(svg, view, {layers, viewTransform, a
       glyph.append(node('polygon',{points:`${display.x},${display.y} ${display.x-8*dx+3.2*dy},${display.y-8*dy-3.2*dx} ${display.x-8*dx-3.2*dy},${display.y-8*dy+3.2*dx}`,fill:'var(--load, #b45309)'}));
       group.append(glyph);forceBoxes.push(boxOf(glyph));
       if(display!==p)group.append(node('line',{x1:display.x,y1:display.y,x2:p.x,y2:p.y,stroke:'var(--control, #7f949d)','stroke-width':1,'data-av01-load-anchor':'','data-load-id':row.load_id}));
-      pendingLabels.push([start,`${view.labels.label('NODE_LOAD',row.load_id)} · ${component} = ${arrow.value>0?'+':''}${view.format(arrow.value)} N${Math.abs(arrow.value)<.001?'（极小非零值）':''}`,'load']);
+      pendingLabels.push([start,`${view.labels.label('NODE_LOAD',row.load_id)} · ${component} = ${arrow.value>0?'+':''}${view.format(arrow.value)} N${Math.abs(arrow.value)<.001?'（極小非零值）':''}`,'load']);
     }
   }
   for(const id of view.maximumCandidates || []) {
@@ -248,14 +248,14 @@ export function renderAnalysisVisualization(svg, view, {layers, viewTransform, a
   if (requestedDeformation) {
     const notice = node('g', {'data-av01-scale': '', 'pointer-events': 'none', ...(deformationOn ? {'data-alpha': amplification} : {})});
     const lines = [];
-    if (!deformationOn) lines.push('变形图暂不可用；显示原始结构。');
+    if (!deformationOn) lines.push('變形圖暫不可用；顯示原始結構。');
     else {
       let shown = view.format(amplification);
       if (amplification > 1 && Number(shown) === 1) shown = String(amplification);
-      lines.push(amplification === 1 ? '变形显示倍率 ×1。数值仍为实际分析位移。' : `变形显示已放大 ${shown}×；数值仍为实际分析位移。`);
-      if (view.deformation.zero) lines.push('本次节点位移均为 0 mm。');
+      lines.push(amplification === 1 ? '變形顯示倍率 ×1。數值仍為實際分析位移。' : `變形顯示已放大 ${shown}×；數值仍為實際分析位移。`);
+      if (view.deformation.zero) lines.push('本次節點位移均為 0 mm。');
       else if (amplification === view.calibration.maxAlpha && view.deformation.maximumMm * amplification * transform.scale < view.calibration.tinyVisiblePx)
-        lines.push('变形已达到显示放大上限，仍不易辨认；请查看实际位移数值。');
+        lines.push('變形已達到顯示放大上限，仍不易辨認；請檢視實際位移數值。');
     }
     const size = lines.length * 18 + 10;
     notice.append(node('rect', {x: 2, y: height-size, width: Math.max(0,width-4), height: size-2, fill: '#ffffff', opacity: .96}));

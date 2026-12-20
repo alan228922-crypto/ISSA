@@ -49,25 +49,25 @@ def test_visualization_keeps_m9_navigation_and_reflection_contract(public_page,w
     draw_triangle(page);run=analyze(page);ready_plot(page)
     assert page.locator('[data-av01-original-segment]').count()==3
     assert page.locator('[data-av01-root] [data-cad-node-grip], [data-av01-root] input[type=text]').count()==0
-    for name in ['结论','预测对比','为什么','技术数据']:
+    for name in ['結論','預測對比','為什麼','技術資料']:
         expect(page.get_by_role('tab',name=name,exact=True)).to_have_count(1)
         page.get_by_role('tab',name=name,exact=True).click()
-    page.get_by_role('tab',name='结论',exact=True).click();ready_plot(page)
+    page.get_by_role('tab',name='結論',exact=True).click();ready_plot(page)
     expect(page.locator('[data-av01-layer=forceStates]')).to_be_enabled()
     page.locator('[data-av01-layer=deformation]').check()
-    page.get_by_role('button',name='适合视窗',exact=True).click()
+    page.get_by_role('button',name='適合視窗',exact=True).click()
     assert page.locator('[data-av01-deformed-segment]').count()==3
-    assert '变形' in page.locator('[data-av01-scale]').text_content()
+    assert '變形' in page.locator('[data-av01-scale]').text_content()
     choose_evidence(page,'ANALYSIS_SEGMENT','member-1:1')
     assert 'N' in page.locator('[data-av01-evidence]').inner_text()
     assert page.evaluate('()=>document.documentElement.scrollWidth<=innerWidth')
     capture_public(page,f'task7-results-{width}x{height}')
-    reflect(page,'Phase3：仍由学生保存这次分析的反思。')
+    reflect(page,'Phase3：仍由學生儲存這次分析的反思。')
     expect(page.locator('#workspace-run-select')).to_have_value(str(run))
     page.reload();select_public(page,run);ready_plot(page)
     page.locator('[data-ux-stage-target="summary"]').click()
     page.locator('[data-ux-summary-target="reflection"]').click()
-    expect(page.locator('#workspace-reflection [name="next_iteration_intent"]')).to_have_value('Phase3：仍由学生保存这次分析的反思。')
+    expect(page.locator('#workspace-reflection [name="next_iteration_intent"]')).to_have_value('Phase3：仍由學生儲存這次分析的反思。')
 
 
 def test_public_v1_v2_evidence_is_readonly_and_saved_run_bound(saved_context,workspace_page):
@@ -105,7 +105,7 @@ def test_numeric_projection_must_match_the_independent_data_anchor(active_m9_run
     page.route(f'**/analyses/{run.pk}/visualization/',wrong)
     select_public(page,run.pk)
     expect(page.locator('[data-av01-root]')).to_have_attribute('data-av01-availability','UNAVAILABLE')
-    expect(page.locator('[data-av01-status]')).to_contain_text('暂不可用')
+    expect(page.locator('[data-av01-status]')).to_contain_text('暫不可用')
     assert not page.locator('[data-av01-original-segment]').count()
     expect(page.locator('[data-result-conclusion]')).to_be_visible()
 
@@ -126,7 +126,7 @@ def test_optional_visualization_network_failure_keeps_m9_text_and_retries_same_r
     select_public(page,run.pk)
     expect(page.locator('[data-result-conclusion]')).to_be_visible()
     expect(page.locator('[data-av01-retry]')).to_be_visible()
-    expect(page.locator('[data-av01-status]')).to_contain_text('重试')
+    expect(page.locator('[data-av01-status]')).to_contain_text('重試')
     page.unroute(pattern);page.locator('[data-av01-retry]').click();ready_plot(page)
     expect(page.locator('#workspace-run-select')).to_have_value(str(run.pk))
     expect(page.locator('[data-result-conclusion]')).to_be_visible()
@@ -140,7 +140,7 @@ def test_denial_during_retry_clears_every_protected_result_surface(active_m9_run
     select_public(page,run.pk);expect(page.locator('[data-result-conclusion]')).to_be_visible();expect(page.locator('[data-av01-retry]')).to_be_visible()
     db_read(lambda:CompetitionEvent.objects.filter(pk=project.event_id).update(status='PURGED'))
     page.unroute(pattern);page.locator('[data-av01-retry]').click()
-    expect(page.locator('[data-av01-status]')).to_contain_text('无权')
+    expect(page.locator('[data-av01-status]')).to_contain_text('無權')
     assert not page.locator('[data-av01-original-segment],[data-teaching-member],[data-av01-object-list] button').count()
     assert not page.locator('#workspace-reflection textarea,[data-engineering-content] table,#workspace-report-view table').count()
 
@@ -173,7 +173,7 @@ def test_readonly_roles_can_inspect_without_private_reflection(active_m9_run,wor
     from django.test import Client
     owner,project,run=active_m9_run;client=Client();client.force_login(owner)
     assert client.get(f'/projects/{project.pk}/analyses/{run.pk}/data/').status_code==200
-    assert client.post(f'/projects/{project.pk}/analyses/{run.pk}/reflection/',{'original_reasoning':'学生私人草稿密文'},content_type='application/json').status_code==201
+    assert client.post(f'/projects/{project.pk}/analyses/{run.pk}/reflection/',{'original_reasoning':'學生私人草稿密文'},content_type='application/json').status_code==201
     if role=='GRACE':project.event.status='FINISHED_GRACE';project.event.save();viewer=owner
     else:
         viewer=User.objects.create_user('av01-'+role.lower(),role=role)
@@ -184,18 +184,18 @@ def test_readonly_roles_can_inspect_without_private_reflection(active_m9_run,wor
     assert '原始 X' in page.locator('[data-av01-evidence]').inner_text()
     page.locator('[data-ux-stage-target="summary"]').click();page.locator('[data-ux-summary-target="reflection"]').click()
     assert page.locator('#workspace-reflection textarea:not(:disabled)').count()==0
-    assert page.locator('#workspace-reflection').get_by_role('button',name='保存草稿',exact=True).count()==0
+    assert page.locator('#workspace-reflection').get_by_role('button',name='儲存草稿',exact=True).count()==0
     assert page.locator('#workspace-reflection').get_by_role('button',name='完成反思',exact=True).count()==0
-    if role!='GRACE':assert '学生私人草稿密文' not in page.locator('#workspace-reflection').inner_text()
+    if role!='GRACE':assert '學生私人草稿密文' not in page.locator('#workspace-reflection').inner_text()
 
 
 def test_hidden_results_reopen_resize_and_hover_lifecycle(active_m9_run,workspace_page):
     owner,project,run=active_m9_run;page=workspace_page(user=owner,project=project);select_public(page,run.pk);ready_plot(page)
-    page.locator('[data-av01-layer=deformation]').check();page.get_by_role('button',name='适合视窗',exact=True).click()
+    page.locator('[data-av01-layer=deformation]').check();page.get_by_role('button',name='適合視窗',exact=True).click()
     alpha=page.locator('[data-av01-scale]').get_attribute('data-alpha')
     for size in [{'width':1024,'height':768},{'width':1440,'height':900},{'width':1280,'height':800}]:
-        page.get_by_role('tab',name='为什么',exact=True).click();page.set_viewport_size(size)
-        page.get_by_role('tab',name='结论',exact=True).click();ready_plot(page)
+        page.get_by_role('tab',name='為什麼',exact=True).click();page.set_viewport_size(size)
+        page.get_by_role('tab',name='結論',exact=True).click();ready_plot(page)
         assert page.locator('[data-av01-scale]').get_attribute('data-alpha')==alpha
         rect=page.locator('[data-av01-canvas]').bounding_box();assert rect['width']>200 and rect['height']>0
     # Use paused virtual time for preview lifecycle; data itself is a genuine saved Run.
@@ -204,7 +204,7 @@ def test_hidden_results_reopen_resize_and_hover_lifecycle(active_m9_run,workspac
     EVIDENCE.mkdir(parents=True,exist_ok=True)
     page.screenshot(path=str(EVIDENCE/'task7-results-hover-1280x800.png'),full_page=False)
     (EVIDENCE/'task7-results-hover-1280x800.json').write_text(json.dumps({'viewport':page.viewport_size,'scope':'real public Results/genuine Saved Run; paused test clock for hover lifecycle','head':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()},indent=2))
-    page.get_by_role('tab',name='技术数据',exact=True).click();assert not page.locator('[data-av01-hover]').is_visible()
+    page.get_by_role('tab',name='技術資料',exact=True).click();assert not page.locator('[data-av01-hover]').is_visible()
     page.clock.run_for(1000);assert not page.locator('[data-av01-hover]').is_visible()
 
 
@@ -317,12 +317,12 @@ def test_public_historical_plot_and_inspector_keep_a_after_changed_b(public_page
     choose_evidence(page,'ANALYSIS_SEGMENT',segment['analysis_segment_id'])
     page.locator('[data-ux-stage-target="build"]').click()
     page.locator(f'[data-draft-object-key="{draft["physical_members"][0]["client_key"]}"]').click()
-    page.locator('[data-property-label]').fill('仅新草稿的构件描述');page.locator('[data-property-label]').press('Tab')
+    page.locator('[data-property-label]').fill('僅新草稿的構件描述');page.locator('[data-property-label]').press('Tab')
     page.locator(f'[data-draft-object-key="{draft["node_loads"][0]["client_key"]}"]').click()
     page.locator('[data-property-fy]').fill('-40');page.locator('[data-property-fy]').press('Tab');save_reload(page)
     second=analyze(page);ready_plot(page);assert second!=first
     select_public(page,first);ready_plot(page)
-    assert '仅新草稿的构件描述' not in page.locator('[data-av01-root]').inner_text()
+    assert '僅新草稿的構件描述' not in page.locator('[data-av01-root]').inner_text()
     choose_evidence(page,'ANALYSIS_SEGMENT',segment['analysis_segment_id'])
     panel=page.locator('[data-av01-evidence]');panel.locator('[data-av01-exact] summary').click()
     raw=panel.locator('[data-av01-exact] [data-av01-field=N] [data-av01-value]').inner_text()
@@ -353,12 +353,12 @@ def test_late_teaching_keeps_numeric_selection_layers_tab_and_keyboard_focus(act
     expect(page.locator('[data-av01-layer=deformation]')).to_be_disabled()
     page.locator('[data-av01-layer=reactions]').uncheck()
     first=run.solver_input_json['nodes'][0]['id'];choose_evidence(page,'ANALYSIS_NODE',first)
-    page.get_by_role('tab',name='技术数据',exact=True).click()
+    page.get_by_role('tab',name='技術資料',exact=True).click()
     held[0][0].fulfill(response=held[0][1])
     expect(page.locator('[data-result-conclusion]')).to_have_count(1)
-    expect(page.get_by_role('tab',name='技术数据',exact=True)).to_have_attribute('aria-selected','true')
-    assert page.get_by_role('tab',name='技术数据',exact=True).evaluate('(el)=>el===document.activeElement')
-    page.get_by_role('tab',name='结论',exact=True).click();ready_plot(page)
+    expect(page.get_by_role('tab',name='技術資料',exact=True)).to_have_attribute('aria-selected','true')
+    assert page.get_by_role('tab',name='技術資料',exact=True).evaluate('(el)=>el===document.activeElement')
+    page.get_by_role('tab',name='結論',exact=True).click();ready_plot(page)
     assert not page.locator('[data-av01-layer=reactions]').is_checked()
     assert page.locator('[data-av01-object-list] [aria-pressed=true]').count()==1
     expect(page.locator('[data-av01-layer=deformation]')).to_be_enabled()
@@ -387,24 +387,24 @@ def test_late_teaching_cannot_steal_results_control_focus_from_prior_draft_selec
     expect(control).to_be_focused()
 
 
-@pytest.mark.parametrize('tab,dirty',[('结论',False),('预测对比',False),('为什么',False),('为什么',True)])
+@pytest.mark.parametrize('tab,dirty',[('結論',False),('預測對比',False),('為什麼',False),('為什麼',True)])
 def test_teaching_member_links_select_visible_saved_evidence_without_draft_selection(active_m9_run,workspace_page,tab,dirty):
     owner,project,run=active_m9_run;page=workspace_page(user=owner,project=project)
     if dirty:
         page.locator('[data-draft-object-kind="PHYSICAL_MEMBER"]').first.click()
-        page.locator('[data-property-label]').fill('仅当前草稿的描述');page.locator('[data-property-label]').press('Tab')
+        page.locator('[data-property-label]').fill('僅當前草稿的描述');page.locator('[data-property-label]').press('Tab')
     select_public(page,run.pk);ready_plot(page)
     expect(page.locator('[data-result-conclusion]')).to_be_visible()
     before=page.locator('#workspace-canvas').inner_html();status=page.locator('#workspace-save-status').inner_text()
     page.get_by_role('tab',name=tab,exact=True).click()
     link=page.locator('[data-result-panel]:visible [data-teaching-member]').first
     expect(link).to_be_visible();link.click()
-    expect(page.get_by_role('tab',name='结论',exact=True)).to_have_attribute('aria-selected','true')
+    expect(page.get_by_role('tab',name='結論',exact=True)).to_have_attribute('aria-selected','true')
     expect(page.locator('[data-av01-object-list] [aria-pressed=true]')).to_have_count(1)
     expect(page.locator('[data-av01-object-list] [aria-pressed=true]')).to_have_attribute('data-object-kind','ANALYSIS_SEGMENT')
     expect(page.locator('[data-av01-evidence]')).to_contain_text('N')
     expect(page.locator('[data-av01-canvas]')).to_be_focused()
-    assert '仅当前草稿的描述' not in page.locator('[data-av01-evidence]').inner_text()
+    assert '僅當前草稿的描述' not in page.locator('[data-av01-evidence]').inner_text()
     assert page.locator('#workspace-canvas').inner_html()==before
     assert page.locator('#workspace-save-status').inner_text()==status
 
@@ -416,13 +416,13 @@ def test_late_http200_unavailable_teaching_preserves_results_tab_and_focus(activ
     page.route(pattern,lambda route:held.append((route,route.fetch())))
     with page.expect_request(pattern):select_public(page,run.pk)
     ready_plot(page)
-    target=page.get_by_role('tab',name='技术数据',exact=True) if focus=='tab' else page.locator('[data-av01-layer=reactions]')
+    target=page.get_by_role('tab',name='技術資料',exact=True) if focus=='tab' else page.locator('[data-av01-layer=reactions]')
     if focus=='tab':target.click()
     else:target.focus()
     route,response=held[0];body=response.json();body['explanation']['explanation_available']=False
     route.fulfill(response=response,json=body)
-    expect(page.get_by_text('这次分析的证据暂不可用，请重新选择分析记录后重试。',exact=True)).to_be_visible()
+    expect(page.get_by_text('這次分析的證據暫不可用，請重新選擇分析記錄後重試。',exact=True)).to_be_visible()
     expect(target).to_be_focused()
-    expect(page.get_by_role('tab',name='技术数据' if focus=='tab' else '结论',exact=True)).to_have_attribute('aria-selected','true')
+    expect(page.get_by_role('tab',name='技術資料' if focus=='tab' else '結論',exact=True)).to_have_attribute('aria-selected','true')
     expect(page.locator('[data-av01-root]')).to_have_attribute('data-av01-availability','READY')
     expect(page.locator('[data-av01-layer=deformation]')).to_be_disabled()

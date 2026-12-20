@@ -20,7 +20,7 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('name', models.CharField(max_length=200)),
-                ('analysis_type', models.CharField(choices=[('TRUSS_2D', '二维桁架'), ('FRAME_2D', '二维刚架')], default='TRUSS_2D', max_length=20)),
+                ('analysis_type', models.CharField(choices=[('TRUSS_2D', '二維桁架'), ('FRAME_2D', '二維剛架')], default='TRUSS_2D', max_length=20)),
                 ('draft_version', models.PositiveIntegerField(default=0)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
                 ('updated_at', models.DateTimeField(auto_now=True)),

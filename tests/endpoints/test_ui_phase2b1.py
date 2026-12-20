@@ -21,7 +21,7 @@ def test_workspace_has_grouped_labeled_svg_controls_without_duplicate_hooks(clie
     assert response.status_code == 200
     html=response.content.decode();parsed=Controls();parsed.feed(html)
     assert 'ui/controls.css' in html and 'workspace/workspace-ui.css' in html
-    assert 'aria-label="绘图工具"' in html and 'aria-label="编辑工具"' in html
+    assert 'aria-label="繪圖工具"' in html and 'aria-label="編輯工具"' in html
     for hook in ['data-cad-copy','data-cad-move','data-cad-rotate','data-cad-stretch','data-cad-length','data-cad-command-input','data-cad-transform-command','data-cad-grid-visible','data-cad-object-snap','data-cad-ortho','data-cad-shortcuts-open']:
         matches=[(tag,attrs) for tag,attrs in parsed.rows if hook in attrs]
         assert len(matches)==1,hook
@@ -35,10 +35,10 @@ def test_workspace_has_grouped_labeled_svg_controls_without_duplicate_hooks(clie
 def test_preanalysis_tasks_have_labeled_sections_and_engineering_cautions(client, context):
     owner, project, _, _ = context;client.force_login(owner)
     html=client.get(reverse('projects:workspace',kwargs={'project_id':project.pk})).content.decode()
-    assert '构件受力判断' in html and '最大位移位置' in html and '代表性传力路径' in html
-    assert '预测是你的判断，不是计算结果' in html
-    assert '交叉不自动连接' in html
-    assert '箭头为显示尺度，请以数值为准' in html
+    assert '構件受力判斷' in html and '最大位移位置' in html and '代表性傳力路徑' in html
+    assert '預測是你的判斷，不是計算結果' in html
+    assert '交叉不自動連線' in html
+    assert '箭頭為顯示尺度，請以數值為準' in html
     assert 'id="workspace-error"' in html and 'data-legacy-draft-export' not in html
     parsed=Controls();parsed.feed(html)
     for hook in ['data-prediction-start','data-prediction-complete','data-prediction-skip']:

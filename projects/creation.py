@@ -1,4 +1,4 @@
-"""学生自助建立边界；不承担帐号 provisioning 或旧 Draft 转换。"""
+"""學生自助建立邊界；不承擔帳號 provisioning 或舊 Draft 轉換。"""
 from dataclasses import dataclass
 from datetime import datetime
 import time
@@ -45,7 +45,7 @@ def create_or_open_project(*, actor: User, event_id: int, name: str) -> ProjectC
         raise ProjectCreationError('INVALID_PROJECT_NAME', 400)
     if not getattr(actor, 'is_authenticated', False):
         raise ProjectCreationError('PROJECT_CREATE_DENIED', 403)
-    # 快速拒绝无权限请求；锁等待后仍会在事务内再次读取全部资格。
+    # 快速拒絕無許可權請求；鎖等待後仍會在事務內再次讀取全部資格。
     event = CompetitionEvent.objects.filter(pk=event_id).first()
     if event is None:
         raise ProjectCreationError('EVENT_NOT_FOUND', 404)
@@ -68,8 +68,8 @@ def create_or_open_project(*, actor: User, event_id: int, name: str) -> ProjectC
 
 def _create_or_open_once(*, actor_id: int, event_id: int, name: str) -> ProjectCreationResult:
     with transaction.atomic():
-        # SQLite 忽略 select_for_update；先取得写锁再读取 cardinality。
-        # 值不变的 UPDATE 不调用 save()、不更新 Event 时间或状态。
+        # SQLite 忽略 select_for_update；先取得寫鎖再讀取 cardinality。
+        # 值不變的 UPDATE 不呼叫 save()、不更新 Event 時間或狀態。
         if not CompetitionEvent.objects.filter(pk=event_id).update(status=F('status')):
             raise ProjectCreationError('EVENT_NOT_FOUND', 404)
         event = CompetitionEvent.objects.get(pk=event_id)
