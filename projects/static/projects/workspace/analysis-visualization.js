@@ -159,7 +159,7 @@ const element = (tag, attrs = {}, text = null) => {
   return result;
 };
 let instanceNumber = 0;
-const DEFAULT_LAYERS = Object.freeze({loads: true, reactions: true, forceStates: true, deformation: false});
+const DEFAULT_LAYERS = Object.freeze({loads: true, reactions: true, forceStates: true, deformation: true});
 
 export function createAnalysisVisualization({root, onRetry = () => {}}) {
   root.classList.add('av01-view','ui-controls'); root.dataset.av01Root = '';

@@ -74,20 +74,19 @@ export function createResultsWorkspace({ urls, post = postJson, get = requestJso
   let current = { run: null, data: null, predictionId: null };
   const state = () => Object.freeze({ ...current });
   return Object.freeze({
-    async analyze(version, predictionId, draft) {
-      const bound = Number.isInteger(predictionId) ? predictionId : null;
-      const started = await post(urls.analyze, { expected_draft_version: version, prediction_id: bound, draft });
+    async analyze(version, draft) {
+      const started = await post(urls.analyze, { expected_draft_version: version, draft });
       if (!started.response.ok || !started.body?.ok || started.body.status !== "SUCCESS") throw failed(started.body);
       if (started.body.result_data) {
         const data = started.body.result_data;
-        const run = { ...started.body, analysis_run_id: started.body.analysis_run_id, predictionId: bound, source_draft_version: version, free_data: data };
-        current = { run, data, predictionId: bound };
+        const run = { ...started.body, analysis_run_id: started.body.analysis_run_id, source_draft_version: version, free_data: data };
+        current = { run, data, predictionId: null };
         onChange(state());
         return state();
       }
       const data = await get(urlFromTemplate(urls.resultTemplate, { run_id: started.body.analysis_run_id }));
       if (!data.response.ok || !data.body?.ok || data.body.status !== "SUCCESS") throw failed(data.body);
-      current = { run: { ...started.body, analysis_run_id: started.body.analysis_run_id, predictionId: bound, source_draft_version: version }, data: data.body, predictionId: bound };
+      current = { run: { ...started.body, analysis_run_id: started.body.analysis_run_id, source_draft_version: version }, data: data.body, predictionId: null };
       onChange(state());
       return state();
     },
@@ -114,8 +113,7 @@ export function renderLevelOne(root, view, focus = () => {}) {
   const overviewTitle=document.createElement("h4");overviewTitle.textContent="本次结论";overview.append(overviewTitle);
   const contextDetails=document.createElement("details");const contextSummary=document.createElement("summary");contextSummary.textContent="结论说明与构件";contextDetails.append(contextSummary);
   conclusion.append(overview);
-  const prediction = document.createElement("p"); prediction.textContent = view.predictionUsed ? "预测已参与本次分析流程。" : "本次分析未使用预测。"; contextDetails.append(prediction);
-  if (view.comparisonSummary) { const compared = document.createElement("p"); compared.textContent = `构件预测对照：${view.comparisonSummary}。可打开预测对比查看依据。`; contextDetails.append(compared); }
+  if (view.comparisonSummary) { const compared = document.createElement("p"); compared.textContent = `构件对照：${view.comparisonSummary}。`; contextDetails.append(compared); }
   const guidance = document.createElement("p"); guidance.textContent = "值得再看：从荷载位置出发，观察相连构件和支座。这里不推断唯一的传力路径。"; contextDetails.append(guidance);
   const maximum = document.createElement("p");
   if (view.maximum) {
@@ -150,7 +148,7 @@ export function renderResultActions(root, { onCompare, onExplain, onTechnical = 
       button.tabIndex = selected ? 0 : -1;
     }
   };
-  for (const [name, text, handler] of [["conclusion", "结论", () => {}], ["compare", "预测对比", onCompare], ["explain", "为什么", onExplain], ["technical", "技术数据", onTechnical]]) {
+  for (const [name, text, handler] of [["conclusion", "结论", () => {}], ["explain", "为什么", onExplain], ["technical", "技术数据", onTechnical]]) {
     const button = document.createElement("button");
     button.type = "button"; button.setAttribute("role", "tab"); button.dataset.resultView = name;
     // Retain legacy action hooks without sharing the conclusion panel marker.
@@ -159,16 +157,12 @@ export function renderResultActions(root, { onCompare, onExplain, onTechnical = 
     button.addEventListener("click", () => { select(name); handler(); });
     actions.append(button);
   }
-  const comparison = document.createElement("section");
-  comparison.dataset.resultComparison = "";
-  comparison.dataset.resultPanel = "compare";
-  comparison.setAttribute("aria-live", "polite");
   const explanation = document.createElement("section");
   explanation.dataset.resultExplanation = "";
   explanation.dataset.resultPanel = "explain";
   explanation.setAttribute("aria-live", "polite");
   root.prepend(actions);
-  root.append(comparison, explanation);
+  root.append(explanation);
   bindTabKeys(actions);
   select("conclusion");
 }

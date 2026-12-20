@@ -2,7 +2,6 @@ import { renderWorkspace } from "./renderer.js";
 const STAGES = Object.freeze({
   build: ["建模", "选择「构件」，点击起点，再点击终点，绘制第一根构件。"],
   check: ["检查", "检查当前草稿模型"],
-  prediction: ["预测（可选）", "先记录你的判断，也可以直接分析"],
   analyze: ["分析", "分析当前草稿模型"],
   understanding: ["理解", "先看结论，再查看证据"],
   summary: ["总结", "整理这次分析的依据和判断"],
@@ -53,7 +52,7 @@ export function bindStudentShell({ root, canvasController }) {
     const panel = root.querySelector("[data-ux-panel-title]");
     const guidance = root.querySelector("[data-ux-panel-guidance]");
     if (stage !== "build") {
-      const messages = { check: ["模型检查", "检查当前草稿，再根据问题回到建模。"], prediction: ["先做判断", "预测可选；也可以跳过，直接分析。"], analyze: ["开始分析", "先确认当前草稿版本，再查看结果。"], understanding: ["理解结果", "先看结论，再选择预测对比、为什么或技术数据。"], summary: ["总结", "选择一次会话分析，整理计算依据和自己的设计说明。"] };
+      const messages = { check: ["模型检查", "检查当前草稿，再根据问题回到建模。"], analyze: ["开始分析", "先确认当前草稿版本，再查看结果。"], understanding: ["理解结果", "先看结论，再查看工程证据和说明。"], summary: ["总结", "选择一次会话分析，整理计算依据和自己的设计说明。"] };
       if (panel) panel.textContent = messages[stage][0];
       if (guidance) guidance.textContent = messages[stage][1];
     } else {
